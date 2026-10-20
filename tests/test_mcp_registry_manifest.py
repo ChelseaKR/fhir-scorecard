@@ -113,3 +113,118 @@ def test_only_the_publish_job_can_mint_the_oidc_token() -> None:
     assert text.count("id-token: write") == 1
     publish = text.split("\n  publish:\n", 1)[1].split("\n  verify:\n", 1)[0]
     assert "id-token: write" in publish
+
+
+# --- the distribution is live, and the repository says so ------------------------------------
+#
+# 0.3.0 was uploaded to PyPI (run 39371014052 of pypi-publish.yml, 2026-10-20) and the MCP
+# registry lists it. Before that upload this repository said, correctly, that nothing was on
+# PyPI. The record below is what keeps the wording from drifting back to that state, or from
+# claiming a state that is not true.
+
+FIRST_UPLOAD = "0.3.0"
+
+#: Sentences that mean "the package is not on PyPI" or "the registry listing is only prepared".
+NOT_PUBLISHED = re.compile(
+    r"not yet live|not on pypi|nothing is on pypi|nothing has been uploaded"
+    r"|once fhir-scorecard is on pypi|after the pypi upload|prepared in the",
+    re.IGNORECASE,
+)
+
+
+def _distribution() -> dict[str, Any]:
+    meta: dict[str, Any] = _manifest()["_meta"]["dev.chelseakr/distribution"]
+    return meta
+
+
+def _hedge_problems(texts: dict[str, str]) -> list[str]:
+    return [
+        f"{name}: {match.group(0)!r}"
+        for name, text in texts.items()
+        for match in NOT_PUBLISHED.finditer(text)
+    ]
+
+
+def _install_problems(readme: str) -> list[str]:
+    """What the README's install section fails to say now that the package exists."""
+    problems: list[str] = []
+    if "uvx --from fhir-scorecard fhir-scorecard --help" not in readme:
+        problems.append("the README does not lead with the uvx command-line install")
+    if "uvx fhir-scorecard mcp --site" not in readme:
+        problems.append("the README does not give the uvx MCP server command")
+    if "pypi.org/project/fhir-scorecard/" not in readme:
+        problems.append("the README does not link the PyPI project")
+    return problems
+
+
+def _record_problems(record: dict[str, Any]) -> list[str]:
+    """What is wrong with the recorded first upload; empty means it is the one that happened."""
+    expected = {
+        "pypi_first_upload": FIRST_UPLOAD,
+        "tag": f"v{FIRST_UPLOAD}",
+        "workflow_run": "39371014052",
+    }
+    return [
+        f"{key} is {record.get(key)!r}, not {want!r}"
+        for key, want in expected.items()
+        if record.get(key) != want
+    ]
+
+
+def test_the_first_upload_is_recorded() -> None:
+    """A first upload is history: it stays 0.3.0 through later releases, and fails here if it
+    is removed, nulled, or rewritten to another version."""
+    assert _record_problems(_distribution()) == []
+
+
+def test_a_missing_or_changed_record_is_reported() -> None:
+    """Negative control: each way the record can go wrong is reported."""
+    for key, broken in (
+        ("pypi_first_upload", None),
+        ("pypi_first_upload", "0.2.0"),
+        ("tag", "v0.2.0"),
+        ("workflow_run", ""),
+    ):
+        assert _record_problems({**_distribution(), key: broken}) != [], (key, broken)
+    assert _record_problems({}) != []
+
+
+def test_the_recorded_upload_is_not_newer_than_the_declared_version() -> None:
+    """The record cannot name a version this tree has not reached."""
+
+    def numeric(version: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in version.split("."))
+
+    assert numeric(_distribution()["pypi_first_upload"]) <= numeric(_project()["version"])
+
+
+def test_no_document_says_the_package_is_unpublished() -> None:
+    texts = {
+        name: (ROOT / name).read_text(encoding="utf-8")
+        for name in ("README.md", "docs/mcp-registry.md", "docs/ci-action.md")
+    }
+    assert _hedge_problems(texts) == []
+
+
+def test_the_not_published_hedge_is_caught_when_it_returns() -> None:
+    """Negative control: each old sentence is reported, so the check above can fail."""
+    for old in (
+        "Prepared in the 0.3.0 release, not yet live.",
+        "Nothing is on PyPI yet.",
+        "Nothing has been uploaded yet.",
+        "Once fhir-scorecard is on PyPI, `uvx fhir-scorecard` starts the server.",
+        "After the PyPI upload it is also `uvx fhir-scorecard mcp --site <dir>`.",
+    ):
+        assert _hedge_problems({"doc": old}) != [], old
+
+
+def test_the_readme_leads_with_the_pypi_install() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert _install_problems(readme) == []
+    install = readme.index("## Install")
+    assert install < readme.index("## Quick start"), "the PyPI install comes before the checkout"
+
+
+def test_an_install_section_without_the_pypi_commands_is_reported() -> None:
+    """Negative control: a README that went back to checkout-only install does not pass."""
+    assert len(_install_problems("## Install\n\nmake sync\n")) == 3

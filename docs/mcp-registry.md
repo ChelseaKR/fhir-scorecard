@@ -1,30 +1,34 @@
 # MCP registry listing
 
-Last verified: 2026-10-19. Recheck when `server.json` changes, when a release is
+Last verified: 2026-10-20. Recheck when `server.json` changes, when a release is
 cut, and before any `mcp-publisher publish`. The registry's schema and rules move;
 the sources are listed at the end.
 
 ## Status
 
-Prepared in the 0.3.0 release, not yet live. Until the upload described below
-happens, `https://pypi.org/pypi/fhir-scorecard/json` answers 404 (checked
-2026-10-19) and the registry has no entry. Nothing in this repository should say
-otherwise before the upload exists; the README and the other docs still give the
-`uvx --from git+...` install, which works today.
+Live in 0.3.0. [`fhir-scorecard`](https://pypi.org/project/fhir-scorecard/) 0.3.0
+is on PyPI (wheel and sdist, uploaded 2026-10-20 by run 39371014052 of
+`pypi-publish.yml` at tag `v0.3.0`, which read the files back and compared their
+digests), and the MCP Registry lists `io.github.ChelseaKR/fhir-scorecard` 0.3.0
+as active with the package `fhir-scorecard`. `server.json` records the upload
+under `_meta["dev.chelseakr/distribution"]`, and
+`tests/test_mcp_registry_manifest.py` fails if that record is removed or if the
+README or this page goes back to saying the package is not published.
 
 ## Where the server is distributed
 
 `fhir-scorecard mcp --site <dir>` is a subcommand of the `fhir-scorecard`
 package. It speaks MCP over stdio and reads the dataset files under
 `<dir>/api/`. `<dir>` is a site built by `fhir-scorecard grade`; the dataset is
-not bundled in the package. Today it is distributed as:
+not bundled in the package. It is distributed as:
 
+- the PyPI package, run with `uvx fhir-scorecard mcp --site <dir>`
 - a signed `vX.Y.Z` tag, installable with
   `uvx --from "git+https://github.com/ChelseaKR/fhir-scorecard@v0.3.0" fhir-scorecard mcp --site <dir>`
 - the sdist and wheel attached, with build provenance, to the GitHub Release for
   that tag (`.github/workflows/release.yml`)
 
-After the PyPI upload it is also `uvx fhir-scorecard mcp --site <dir>`.
+Use the tag form to run unreleased code, such as a change on `main`.
 
 ## What `server.json` says
 
@@ -38,6 +42,9 @@ After the PyPI upload it is also `uvx fhir-scorecard mcp --site <dir>`.
   `mcp` subcommand as a positional `packageArguments` entry (arguments for the
   program; `runtimeArguments` are flags for the runner) and `--site` defaulting
   to `site`.
+- `_meta["dev.chelseakr/distribution"]` records `pypi_first_upload` (`"0.3.0"`),
+  the date, the workflow run and the tag. It is a historical fact, so later
+  releases leave it alone. The registry drops `_meta` on publish.
 - `version` and `packages[0].version` move with every release.
   `tests/test_mcp_registry_manifest.py` holds them to `pyproject.toml`, and
   `.github/workflows/pypi-publish.yml` refuses to build if they disagree with
@@ -82,8 +89,9 @@ sys.exit(1 if errors else 0)'
    `<!-- mcp-name: io.github.ChelseaKR/fhir-scorecard -->` in the PyPI
    description (the README carries it) to confirm the package belongs to this
    server name.
-5. **Record it.** Once the upload and the listing exist, update the install
-   wording in the README and docs to lead with `uvx fhir-scorecard`.
+5. **Record it.** Done for 0.3.0: `server.json` records the upload and the
+   README and docs lead with `uvx fhir-scorecard`. Later releases repeat steps 2
+   to 4 with the new version; the record does not change.
 
 ## Sources
 

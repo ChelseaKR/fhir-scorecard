@@ -23,6 +23,11 @@ Merged changes land here until the next tag.
   `tests/test_mcp_registry_manifest.py` now fails if the record is removed or the not-published
   wording returns.
 
+### Fixed
+
+- The landing page's dot map no longer runs past the right edge of its panel. A row with many endpoints (the 40 payer patient access APIs) wrapped nowhere and pushed its dots beyond the dark panel, and each row's count landed at a different horizontal position. The dot track now wraps and the dot column is capped at its share of the row, so rows of any length stay inside the panel and the counts line up. `tests/test_signal_map_layout.py` pins both rules.
+
+
 ## [0.3.0] - 2026-10-19
 
 Thirty-eight commits since `v0.2.0`. The distribution now has a path to PyPI and to the MCP

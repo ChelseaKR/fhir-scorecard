@@ -135,7 +135,7 @@ code {
 .signal-map { margin-top: 2.5rem; }
 .signal-row {
   display: grid;
-  grid-template-columns: minmax(12rem, 1.25fr) 2rem 2fr;
+  grid-template-columns: minmax(12rem, 1.25fr) 2rem minmax(0, 2fr);
   gap: 1rem;
   min-height: 3rem;
   align-items: center;
@@ -144,7 +144,14 @@ code {
 .signal-label { color: var(--usa-base-lighter); font-size: .82rem; text-decoration: none; }
 .signal-label:hover { color: #fff; }
 .signal-count { color: var(--usa-base-light); font-family: var(--font-mono); font-size: .75rem; }
-.signal-track { display: flex; align-items: center; gap: clamp(.35rem, 1vw, .8rem); }
+.signal-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  padding-block: .55rem;
+  gap: .6rem clamp(.35rem, 1vw, .8rem);
+}
 .signal {
   display: block;
   width: .75rem;
@@ -389,7 +396,7 @@ li.unanswered .finding-copy { color: var(--usa-ink); }
   .home-hero { padding-bottom: 2rem; }
   .signal-panel-heading { display: block; }
   .signal-totals { margin-top: 1.5rem; }
-  .signal-row { grid-template-columns: minmax(8rem, 1fr) 1.5rem 1fr; }
+  .signal-row { grid-template-columns: minmax(8rem, 1fr) 1.5rem minmax(0, 1fr); }
   .category-grid, .surface-grid, .action-grid, .method-list, .support-paths { grid-template-columns: 1fr; }
   .score-overview { grid-template-columns: 1fr; }
   .category-summary, .cohort-stats { align-items: flex-start; flex-wrap: wrap; }

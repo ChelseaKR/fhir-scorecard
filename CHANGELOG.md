@@ -14,6 +14,13 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- Site search markup from a 2026-10-19 audit: a `BreadcrumbList` on every endpoint page that mirrors
+  the visible breadcrumb, a `WebSite` on the home page, and a branded `404.html` (noindex, no
+  canonical, not in the sitemap) in place of GitHub's default page. The endpoint `WebAPI` names the
+  organization that runs the API as its provider instead of repeating the API's own name, and
+  omits the property when no organization is on record. A title longer than 54 characters no
+  longer gets the " | FHIR Scorecard" suffix, which pushed the endpoint name out of view.
+
 - **A CMS-0057-F readiness report at `/cms-0057-f/` (ADR 0009).** Per payer-side endpoint, what
   its `/metadata` and SMART discovery documents declare about SMART Backend Services and Bulk Data,
   counted in five states that are never merged, plus a grouping by the software name the

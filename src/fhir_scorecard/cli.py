@@ -110,6 +110,7 @@ from fhir_scorecard.site import (
     sitemap,
     status_badge,
     write_assets,
+    write_not_found,
     write_page,
 )
 from fhir_scorecard.snapshot import MANIFEST_NAME
@@ -2059,6 +2060,7 @@ def _write_site(
         (archive_dir / f"{record.endpoint_id}.json").write_text(
             history_json(record, generated_at), encoding="utf-8"
         )
+    write_not_found(out, origin, generated_at)
     (out / "sitemap.xml").write_text(sitemap(pages, origin, written), encoding="utf-8")
     (out / "robots.txt").write_text(robots(origin), encoding="utf-8")
     write_assets(out)

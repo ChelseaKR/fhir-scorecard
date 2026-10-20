@@ -603,8 +603,27 @@ def endpoint_page(
         "name": card.name,
         "url": base_url,
         "documentation": f"{origin}/endpoint/{card.endpoint_id}/",
-        "provider": {"@type": "Organization", "name": card.name},
         "isAccessibleForFree": True,
+    }
+    # The provider is the organization that runs the API, never the API's own name: before this
+    # the markup said an Organization called "<Payer> Provider Directory API" published the API.
+    # With no organization on record the property is left out rather than guessed.
+    if organization is not None:
+        jsonld["provider"] = {"@type": "Organization", "name": organization[0]}
+    breadcrumb_trail = [
+        ("Home", f"{origin}/"),
+        (kind_label, f"{origin}/{_KIND_SLUGS.get(card.kind, 'reference-servers')}/"),
+    ]
+    if organization is not None:
+        breadcrumb_trail.append((organization[0], f"{origin}/org/{organization[1]}/"))
+    breadcrumb_trail.append((card.name, f"{origin}/endpoint/{card.endpoint_id}/"))
+    breadcrumbs: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": url}
+            for i, (name, url) in enumerate(breadcrumb_trail, start=1)
+        ],
     }
     org_crumb = ""
     if organization is not None:
@@ -687,6 +706,7 @@ See <a href="/how-we-grade/">how we grade</a>.</p>
 {record_link}
 </div></div>
 {json_ld(jsonld)}
+{json_ld(breadcrumbs)}
 """
     return Page(
         path=f"endpoint/{card.endpoint_id}",
@@ -1142,6 +1162,44 @@ def write_page(out_dir: Path, page: Page, origin: str, generated_at: str) -> Non
     )
 
 
+def not_found_page() -> Page:
+    """The page GitHub Pages serves, at any depth, for an address that does not exist.
+
+    Without it a visitor who follows a stale link lands on GitHub's own 404 page, with none of
+    this site's navigation. Every link is root-absolute because the same file answers
+    ``/a/b/c/`` as well as ``/c``. Not in the sitemap and marked ``noindex``, with no canonical.
+    """
+    body = """
+<h1>Page not found</h1>
+<p class="lede">No page lives at this address. The grades, the method, and the record are
+reachable from here.</p>
+<ul>
+<li><a href="/">All graded endpoints</a></li>
+<li><a href="/how-we-grade/">How the grades are calculated</a></li>
+<li><a href="/availability/">Availability of public FHIR endpoints</a></li>
+<li><a href="/history/">The record of changes</a></li>
+<li><a href="/claim/">Add, correct, or remove an endpoint listing</a></li>
+</ul>
+"""
+    return Page(
+        path="404",
+        title="Page not found",
+        description="No page lives at this address on FHIR Scorecard.",
+        body=body,
+        noindex=True,
+        changefreq="yearly",
+        priority="0.0",
+    )
+
+
+def write_not_found(out_dir: Path, origin: str, generated_at: str) -> None:
+    """``404.html`` at the site root: the one filename GitHub Pages looks for."""
+    (out_dir / "404.html").write_text(
+        _shell(not_found_page(), canonical="", origin=origin, generated_at=generated_at),
+        encoding="utf-8",
+    )
+
+
 def write_assets(out_dir: Path) -> None:
     """Copy the vendored stylesheet, script, font, and icon files into the site output.
 
@@ -1217,6 +1275,17 @@ def _analytics_head() -> str:
     return f"\n{snippet}" if snippet else ""
 
 
+#: A results page cuts a title near 60 characters. Past this length the " | FHIR Scorecard" suffix
+#: would push the part that names the page further out of view, so it is left off; the
+#: brand is still in ``og:site_name`` and on the page.
+_TITLE_BRAND = " | FHIR Scorecard"
+_TITLE_MAX = 70
+
+
+def _document_title(title: str) -> str:
+    return title if len(title) + len(_TITLE_BRAND) > _TITLE_MAX else title + _TITLE_BRAND
+
+
 def _shell(page: Page, *, canonical: str, origin: str, generated_at: str) -> str:
     prefix = _site_path_prefix(origin)
     card = social_card_url(origin)
@@ -1225,14 +1294,14 @@ def _shell(page: Page, *, canonical: str, origin: str, generated_at: str) -> str
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(page.title)} | FHIR Scorecard</title>
+<title>{html.escape(_document_title(page.title))}</title>
 <meta name="description" content="{html.escape(page.description)}">
 {'<meta name="robots" content="noindex,follow">' if page.noindex else ""}
-<link rel="canonical" href="{html.escape(canonical)}">{_feed_link(page)}
+{f'<link rel="canonical" href="{html.escape(canonical)}">' if canonical else ""}{_feed_link(page)}
 <meta property="og:title" content="{html.escape(page.title)}">
 <meta property="og:description" content="{html.escape(page.description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{html.escape(canonical)}">
+{f'<meta property="og:url" content="{html.escape(canonical)}">' if canonical else ""}
 <meta property="og:site_name" content="FHIR Scorecard">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="{html.escape(card)}">
@@ -1416,6 +1485,14 @@ def home_page(
         ],
         "isAccessibleForFree": True,
     }
+    website: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": f"{origin}/#website",
+        "name": "FHIR Scorecard",
+        "url": f"{origin}/",
+        "inLanguage": "en-US",
+    }
     readiness_item = (
         '\n<li><a href="/cms-0057-f/"><span>REPORT</span>CMS-0057-F readiness <b>→</b></a></li>'
         if readiness_link
@@ -1515,6 +1592,7 @@ the research note and its corrections →</a></div>
 quality, not statements about anyone's regulatory compliance.</p>
 </div></div>
 {json_ld(jsonld)}
+{json_ld(website)}
 """
     return Page(
         path="",

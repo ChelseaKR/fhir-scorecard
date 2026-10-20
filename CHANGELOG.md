@@ -12,8 +12,34 @@ distribution behind it, which consumers pin by tag
 
 Merged changes land here until the next tag.
 
+## [0.3.0] - 2026-10-19
+
+Thirty-eight commits since `v0.2.0`. The distribution now has a path to PyPI and to the MCP
+registry: a publish workflow, a `server.json` that names the PyPI package, and a registry name
+spelled the way the registry compares it. The site gained a CMS-0057-F readiness report, an
+opt-in grade history, per-endpoint reports, resource and interaction pages, Atom feeds, and a
+GA4 loader with a `/privacy/` page; the Fixed list corrects cohort and status wording that
+claimed more than the record supports.
+
 ### Added
 
+- **A PyPI publish workflow (`.github/workflows/pypi-publish.yml`).** Dispatched with an existing
+  signed `vX.Y.Z` tag, like `release.yml`, and never fired by a tag push. It re-runs the shared
+  tag authorization, the `make verify` gate and the secret scan at the authorized commit, then
+  builds the sdist and wheel and checks that the tag, `pyproject.toml` and `server.json` name one
+  version and that `server.json` lists this package on PyPI. It runs `twine check --strict`,
+  confirms the registry's `mcp-name` marker is in the wheel's description, and smoke-tests the
+  installed wheel (the CLI and an MCP `initialize` over stdio). The build job refuses to continue
+  unless the `pypi` environment has a required reviewer; the publish job runs in that
+  environment, holds the one OIDC permission, and uploads with Trusted Publishing, so no token
+  is stored. A last job reads the release back from PyPI and compares file digests. The
+  distribution is `fhir-scorecard`, which the project's name already is; nothing is on PyPI
+  until the maintainer registers the pending publisher and approves the run.
+- **`server.json` lists the PyPI package (`packages[]`), and `README.md` carries the registry's
+  `mcp-name` marker.** The marker is how the registry confirms the PyPI project belongs to the
+  server name, and the README is the PyPI description. `tests/test_mcp_registry_manifest.py`
+  holds the manifest, the marker, `SERVER_INFO`, the package version and the publish workflow to
+  one another, with a negative control for each comparison.
 - Site search markup from a 2026-10-19 audit: a `BreadcrumbList` on every endpoint page that mirrors
   the visible breadcrumb, a `WebSite` on the home page, and a branded `404.html` (noindex, no
   canonical, not in the sitemap) in place of GitHub's default page. The endpoint `WebAPI` names the
@@ -267,6 +293,17 @@ Merged changes land here until the next tag.
   published surface, so a cohort feed built per member reported one declaration change
   twice. Cohort feeds count an endpoint once. The cohort *page* still lists a row per
   member, which is right, because the row is about the plan.
+
+### Changed
+
+- **The MCP server name is `io.github.ChelseaKR/fhir-scorecard`, matching the GitHub login's
+  case.** It was lower case in `server.json` and in `SERVER_INFO`, and the registry's namespace
+  check is case-sensitive (modelcontextprotocol/registry#689, the same finding recorded for
+  `gtfs-scorecard`). A client reading `serverInfo.name` now sees the registry spelling.
+  `docs/mcp-registry.md` describes the listing as prepared, with the order it has to happen in.
+- **Version statements move together to 0.3.0:** `pyproject.toml`, `__init__.py`,
+  `CITATION.cff`, the README Status line, `server.json`, the pinned refs in `docs/ci-action.md`,
+  and `uv.lock`.
 
 ### Fixed
 

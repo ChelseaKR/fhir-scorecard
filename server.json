@@ -33,5 +33,14 @@
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "dev.chelseakr/distribution": {
+      "pypi_first_upload": "0.3.0",
+      "note": "packages[] names the PyPI upload that .github/workflows/pypi-publish.yml makes for the release tag v<version>. pypi_first_upload records the first upload confirmed on pypi.org: 0.3.0, uploaded 2026-10-20 by run 39371014052 of that workflow at tag v0.3.0, which read the release back and compared file digests; the MCP registry lists io.github.ChelseaKR/fhir-scorecard 0.3.0 with the package fhir-scorecard. The install wording in README.md and docs/mcp-registry.md is held to this record by tests/test_mcp_registry_manifest.py, and later releases leave it unchanged. The registry drops this _meta key on publish. Name casing matches the GitHub owner exactly because the registry's namespace check is case-sensitive (modelcontextprotocol/registry#689).",
+      "workflow_run": "39371014052",
+      "tag": "v0.3.0",
+      "dated": "2026-10-20"
+    }
+  }
 }

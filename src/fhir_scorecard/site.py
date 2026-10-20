@@ -67,7 +67,7 @@ KIND_LABELS = {
     "payer": "Payer Patient Access APIs",
     "payer_provider_directory": "Payer Provider Directory APIs",
     "provider": "Provider and health system APIs",
-    "ehr": "EHR vendor sandboxes",
+    "ehr": "EHR vendor APIs and sandboxes",
     "reference": "Reference and test servers",
 }
 _KIND_SLUGS = {
@@ -90,7 +90,7 @@ _KIND_BLURBS = {
     ),
     "provider": "APIs published by health systems and provider organizations.",
     "ehr": (
-        "Sandboxes published by EHR vendors for developers evaluating their platforms. "
+        "APIs and sandboxes that EHR vendors publish for developers evaluating their platforms. "
         "Graded separately from payer APIs, which answer to different expectations."
     ),
     "reference": (

@@ -12,6 +12,25 @@ distribution behind it, which consumers pin by tag
 
 Merged changes land here until the next tag.
 
+### Added
+
+- **Eleven registry entries from organizations' own published base URLs.** Four payer Patient
+  Access APIs (Excellus BlueCross BlueShield, UPMC Health Plan, Health Alliance Plan, and BCBS
+  Minnesota's production environment), two payer Provider Directory APIs (MedStar Family Choice
+  and San Bernardino County Behavioral Health) and five EHR vendor endpoints (NextGen, Elation,
+  Veradigm, and two from Practice Fusion). Each was retrieved on 2026-10-19 with the two
+  discovery requests, and each verification record says whether the conformance document or the
+  organization's own page named the organization.
+  The registry holds 99 endpoints. No individual hospital, clinic or practice was added, and
+  vendor customer lists (Epic, Oracle Health, NextGen) were not used as a source for entries;
+  `data/CANDIDATES.md` (wave fifteen) records what each source was and why.
+
+### Changed
+
+- **The EHR kind is labeled "EHR vendor APIs and sandboxes".** Four of the new entries are
+  production endpoints that a vendor prints for patient-facing apps, so "sandboxes" no longer
+  described the group.
+
 ## [0.3.0] - 2026-10-19
 
 Thirty-eight commits since `v0.2.0`. The distribution now has a path to PyPI and to the MCP

@@ -603,12 +603,12 @@ the grounding fractions.
 v0.3.0, the version this tree declares and the one a consumer pins. Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
-GitHub Action and the distribution behind it, not the daily site rebuild. Eighty-eight
+GitHub Action and the distribution behind it, not the daily site rebuild. Ninety-nine
 endpoints across payers, payer provider directories, a federal provider
-API, EHR vendor sandboxes, and reference servers, in twenty-one curated cohorts (California payers
+API, EHR vendor endpoints, and reference servers, in twenty-one curated cohorts (California payers
 and the marketplace issuers of Texas, Florida, Ohio, Wisconsin, Arizona, Michigan, Missouri,
 Oklahoma, Iowa, Kansas, Louisiana, North Carolina, Nebraska, Alabama, Alaska, Wyoming, West
-Virginia, Delaware, Indiana and Mississippi). Seventy-six were verified from a retrieved
+Virginia, Delaware, Indiana and Mississippi). Eighty-seven were verified from a retrieved
 conformance document; twelve are listed on the organization's own publication of a base URL that does
 not answer, which is a finding about the public record rather than a gap in this one. Registry
 curation continues one roster at a time - see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md) -

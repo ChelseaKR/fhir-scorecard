@@ -94,7 +94,9 @@ WORDS = {
     76: "seventy-six",
     80: "eighty",
     81: "eighty-one",
+    87: "eighty-seven",
     88: "eighty-eight",
+    99: "ninety-nine",
     132: "one hundred and thirty-two",
     160: "one hundred and sixty",
 }

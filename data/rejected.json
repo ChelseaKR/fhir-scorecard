@@ -126,6 +126,27 @@
       "base_url": "https://totalview.healthos.elevancehealth.com/resources/registered/AnthemBlueCross/api/v1/fhir",
       "last_outcome": "HTTP 401 (2026-08-19). Answered three times on 2026-08-07 with a rotating implementation.url; the per-brand paths on this host are now authenticated",
       "source": "developer portal documentation at https://www.wellpoint.com/content/dam/digital/developers-portal/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf"
+    },
+    {
+      "id": "pacificsource-provider-directory",
+      "name": "PacificSource Provider Directory",
+      "base_url": "https://api.apim.pacificsource.com/fhir/provider/R4",
+      "last_outcome": "HTTP 404 (2026-10-19)",
+      "source": "developer portal documentation at https://pacificsource.com/resources/developer-access-instructions"
+    },
+    {
+      "id": "pacificsource-patient-access",
+      "name": "PacificSource Patient Access",
+      "base_url": "https://api.apim.pacificsource.com/fhir/patient/R4",
+      "last_outcome": "HTTP 404 (2026-10-19)",
+      "source": "developer portal documentation at https://pacificsource.com/resources/developer-access-instructions"
+    },
+    {
+      "id": "bcbssc-patient-access",
+      "name": "BlueCross BlueShield of South Carolina Patient Access",
+      "base_url": "https://api.bcbssc.com/interoperability/patient-access",
+      "last_outcome": "HTTP 401 (2026-10-19); the plan's page says production requires onboarding and a client-id header",
+      "source": "developer portal documentation at https://southcarolinablues.com/en/home/universal/interdev/developers/patient-access-api.html"
     }
   ]
 }

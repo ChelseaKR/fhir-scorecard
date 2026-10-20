@@ -616,3 +616,63 @@ over the committed registry and a restored copy of the observation record:
 Neither axis reaches 15 endpoints under one third party, which is the figure the monetization
 question was said to turn on. The platform axis is the one that moved, and it is the one to
 recompute next wave.
+
+## Wave fifteen: vendor-level and payer-level additions from public lists and pages (2026-10-19)
+
+The question this wave answered: can the registry grow past payers by reading **public lists
+that vendors and plans publish themselves**, without grading individual hospitals, clinics or
+practices? The rule applied is the one in `CONTRIBUTING.md`: the conformance document names the
+organization, or the organization's own site prints the base URL, and never a vendor's say-so
+about a customer. One `/metadata` request per candidate, sequential, with the project's
+User-Agent, and no robots.txt on any listed host disallowed the path (the hosts that answered the
+robots.txt request at all returned 403 or 404 error pages, not rules).
+
+**Sources evaluated.**
+
+| Source | What it lists | Verdict |
+|---|---|---|
+| Epic `open.epic.com/Endpoints/R4` | A FHIR Bundle of 478 customer organizations (hospitals, clinics and practices) with base URLs; no license or reuse terms stated; asks that the data be downloaded and re-hosted, not queried at runtime | Not added. Every row is a provider organization. Held for owner review in a separate candidate file; none is graded here |
+| Oracle Health `oracle-samples/ignite-endpoints` | 2,638 Endpoint and Organization entries for Millennium patient access; copyright notice only, no license file; many rows are solo practitioners with home addresses | Not added and not probed. The conformance document does not name the tenant, so attribution would rest on the vendor's list, and the list names individuals |
+| ONC CHPL service base URL lists (45 CFR 170.404(b)(2)) | Per-developer lists of certified API base URLs | Not used. The CHPL API answers `API key must be presented`, and obtaining a key means registering, which the project does not do. The ASTP page links the lists but publishes no license |
+| NextGen customer file (`FhirServiceBaseBundle-R4`) | Per-practice endpoints | Not used. The vendor attaches confidentiality conditions to the download. Its public page's single shared Patient Access URL is used instead |
+| Flexpa endpoint directory | About 91,000 endpoints, mostly individual providers; a commercial aggregator | Not used. Not the organization's own publication, and the directory is dominated by individual providers |
+| HL7 public test-server list | Public FHIR test servers | Not retrievable: the page sits behind a human-verification challenge, which this project does not work around |
+| Payer and vendor developer pages | One organization's own printed base URL | Used. This is the only source that meets the attribution rule |
+
+**Probed 26, answered 19 with a CapabilityStatement, added 11.** Of the 19, eight were left out
+as redundant, out of kind, not attributable, or not gradable by this project's probe; the other
+seven did not answer (below).
+
+| Candidate | Base URL | Outcome |
+|---|---|---|
+| Excellus BlueCross BlueShield | fhir.excellusbcbs.com/fhir/api | **Verified** → registry (`payer`; one base serves Patient Access and Public Access) |
+| UPMC Health Plan | apis.upmchp.com/FHIR/R4 | **Verified** → registry (`payer`) |
+| Independence Blue Cross Patient Access | eapics.ibx.com/patient/v1/fhir | Not listed. Answers a CapabilityStatement with `Accept: application/fhir+json`, but the project's probe sends `application/fhir+json, application/json;q=0.9` and receives HTTP 400, so it would publish as *not observed*. Held for owner decision |
+| Independence Blue Cross Provider Directory | eapics.ibx.com/provider/v1/fhir | Not listed, same reason as the Patient Access row. Held for owner decision |
+| Independence Blue Cross Formulary | eapics.ibx.com/formulary/v1/fhir | Answers; not listed (a formulary is not a kind this registry grades) |
+| Health Alliance Plan Patient Access | fhir-r4.api.hap.org | **Verified** → registry. The 2026-08-05 rejection was `api.hap.org/fhir/r4`, a guessed path; this address is the one the plan prints |
+| BCBS Minnesota (production) | api.bluecrossmn.com/fhir | **Verified** → registry; the preview environment was already listed |
+| MedStar Family Choice Provider Directory | fite.prd.medstar.abacusinsights.ai/provider-directory | **Verified** → registry; the document names an HL7 working group, not MedStar, so the entry says it rests on the plan's own page |
+| San Bernardino County Behavioral Health Provider Directory | fhir.netsmartcloud.com/payer/provider-directory/v2/eb7b73e0-… | **Verified** → registry; the document names Netsmart, so the entry says it rests on the county's own page |
+| Netsmart shared US Core endpoint | fhir.netsmartcloud.com/uscore/v1 | Answers; not listed. Two counties print the same address, and the document names the vendor but only the counties' pages connect it to anyone |
+| NextGen Enterprise shared Patient Access R4 | fhir.nextgen.com/nge/prod/fhir-api-r4/fhir/r4 | **Verified** → registry (`ehr`) |
+| Elation Health (production) | fhir.elationemr.com/fhir | **Verified** → registry (`ehr`) |
+| Elation Health (sandbox) | sandbox.fhir.elationemr.com/fhir | Answers; not listed, redundant with production (same software) |
+| Veradigm EHR R4 sandbox | fhir.fhirpoint.open.allscripts.com/fhirroute/fhir/CP00101 | **Verified** → registry (`ehr`) |
+| Practice Fusion (FollowMyHealth patient apps) | api.practicefusion.com/fhir/fmh/r4/v1/0f4bdecd-… | **Verified** → registry (`ehr`) |
+| Practice Fusion (Patient Fusion patient apps) | api.patientfusion.com/fhir/r4/v1/b930bc01-… | **Verified** → registry (`ehr`) |
+| Practice Fusion (system apps) | api.practicefusion.com/fhir/r4/v1/0f4bdecd-… | Answers; not listed, same tenant and software as the first |
+| athenahealth (production and preview) | api.platform.athenahealth.com/fhir/r4 | Answers, and the document names athenahealth, but no page of the vendor's that prints the address could be retrieved (the developer portal is a script-rendered page). Not listed until a person confirms the vendor's own page |
+| eClinicalWorks open sandbox (guess) | fhir.eclinicalworks.com/ecwopendev | Rejected: HTTP 200 that is not a CapabilityStatement; also a guess, not a printed address |
+| PacificSource Provider Directory and Patient Access | api.apim.pacificsource.com/fhir/{provider,patient}/R4 | Rejected: HTTP 404 on both addresses the plan prints |
+| BlueCross BlueShield of South Carolina Patient Access | api.bcbssc.com/interoperability/patient-access | Rejected: HTTP 401 on `/metadata` |
+| Partnership HealthPlan of California Provider Directory | us120.fhir.edifecsfedcloud.com/php_pdfhir | Rejected: HTTP 404, unchanged from the California cohort review |
+| University of Utah Health Plans Provider Directory | hearth.med.utah.edu:8446/uuhp | Not concluded: TLS certificate verification failed from this vantage, which says nothing yet about the endpoint |
+| University of Utah Health Plans Patient Access | webproxyprd.med.utah.edu/FHIRMyChart/api/FHIR/DSTU2 | Not listed: the plan prints a DSTU2 base, and `/metadata` did not return a CapabilityStatement |
+
+**What did not fit.** HMSA, Regence, BlueCross BlueShield of Tennessee, Sanford Health Plan,
+Select Health, Medica and others on the 43-organization unreviewed frame were looked for. Their
+pages either print no base URL (addresses are emailed after registration), or send developers to a
+vendor portal. That is a dated reading of those pages, not a finding about the plans, and the 43
+organizations remain **not yet reviewed**: this wave added registry entries on their merits and
+did not create cohorts, so no cohort rate moved.

@@ -1,0 +1,286 @@
+name: pypi-publish
+
+# Uploads the fhir-scorecard distribution to PyPI through Trusted Publishing for an existing
+# signed vX.Y.Z tag. Dispatch it with the tag, after `release.yml` has run for the same tag. It
+# never fires on tag push: a PyPI upload cannot be undone, and a workflow that publishes on push
+# publishes whatever was pushed. There is no stored PyPI token anywhere. PyPI accepts the upload
+# from this workflow file, in this repository, running in the `pypi` environment, as registered
+# on pypi.org (docs/mcp-registry.md lists the pending-publisher fields).
+#
+#   authorize     the shared workflow verifies the tag is annotated, stable SemVer, SSH-signed by
+#                 a principal in .github/allowed_signers, and on a commit that is an ancestor of
+#                 main, and returns the commit every later job checks out by.
+#   release-tests re-runs `make verify` at that commit, as release.yml does.
+#   build         checks that the tag, pyproject.toml and server.json name one version, refuses
+#                 to continue unless the `pypi` environment carries a required-reviewers rule,
+#                 builds the sdist and the wheel, checks them, and smoke-tests the wheel. It has
+#                 no upload credential.
+#   publish       runs in the `pypi` environment, so GitHub holds it until a required reviewer
+#                 approves the deployment. It is the single job that can mint the OIDC token
+#                 PyPI trusts.
+#   verify        reads the release back from PyPI and compares its file digests with the ones
+#                 built here.
+#
+# An environment that exists with no protection rule is not a gate: GitHub creates environments
+# implicitly when a job names them, with none. The build job's check is there so a missing rule fails
+# before any upload is possible, instead of the upload proceeding unattended.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing signed stable SemVer tag to publish (vX.Y.Z)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# Never race two uploads, and never silently drop a re-run. PyPI refuses a duplicate file.
+concurrency:
+  group: pypi-publish
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    uses: ChelseaKR/.github/.github/workflows/release-authorize.yml@7be4c3e44e2acf20e8a98eeea4351c1e5d2789bc
+    permissions:
+      contents: read
+    with:
+      tag: ${{ inputs.tag }}
+
+  # Never upload untested code: re-run the merge-blocking gate of record at the tagged commit
+  # rather than trusting a pull request's prior checkmark.
+  release-tests:
+    needs: authorize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RELEASE_REVISION: ${{ needs.authorize.outputs.release-commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_REVISION }}
+          persist-credentials: false
+      - name: Assert the checked-out tree is the authorized commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${RELEASE_REVISION}"
+          test "$(git rev-parse HEAD)" = "${RELEASE_REVISION}"
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          check-latest: false
+      # No cross-run cache on the release path: a poisoned entry would be an unverified input
+      # into an artifact about to be uploaded.
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.12.1"
+          enable-cache: false
+      - name: Install the locked toolchain at the tagged commit
+        run: make sync
+      - name: Run the verification gate at the tagged commit
+        run: make verify
+
+  build:
+    needs: [authorize, release-tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      RELEASE_REVISION: ${{ needs.authorize.outputs.release-commit }}
+    outputs:
+      version: ${{ steps.release_tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_REVISION }}
+          persist-credentials: false
+      - name: Assert the checked-out tree is the authorized commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${RELEASE_REVISION}"
+          test "$(git rev-parse HEAD)" = "${RELEASE_REVISION}"
+
+      - name: Record the authorized tag and version
+        id: release_tag
+        shell: bash
+        env:
+          TAG: ${{ needs.authorize.outputs.release-tag }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Refusing unexpected release tag: ${TAG}"
+            exit 1
+          fi
+          printf 'tag=%s\nversion=%s\n' "${TAG}" "${TAG#v}" >> "${GITHUB_OUTPUT}"
+
+      - name: Refuse to continue without a reviewed pypi environment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Fails closed: a missing environment (404), an unreadable answer, or an environment
+          # with no required reviewer all stop the run here, before anything is built.
+          if ! rules="$(gh api "repos/${GITHUB_REPOSITORY}/environments/pypi" --jq '.protection_rules')"; then
+            echo "::error::Could not read the pypi environment. Create it with a required reviewer before publishing."
+            exit 1
+          fi
+          reviewers="$(jq '[.[]? | select(.type == "required_reviewers") | .reviewers[]?] | length' <<<"${rules}")"
+          if [[ -z "${reviewers}" || "${reviewers}" -lt 1 ]]; then
+            echo "::error::The pypi environment has no required reviewer, so an upload would not wait for approval. Add one in Settings > Environments > pypi."
+            exit 1
+          fi
+          echo "pypi environment requires approval from ${reviewers} reviewer(s)."
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          check-latest: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.12.1"
+          enable-cache: false
+
+      - name: Require the tag, pyproject.toml and server.json to name one version
+        shell: bash
+        env:
+          VERSION: ${{ steps.release_tag.outputs.version }}
+        run: |
+          set -euo pipefail
+          declared="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [[ "${declared}" != "${VERSION}" ]]; then
+            echo "::error::Tag says ${VERSION}, pyproject.toml says ${declared}."
+            exit 1
+          fi
+          jq -e --arg v "${VERSION}" '
+            .version == $v
+            and ([.packages[] | select(.registryType == "pypi" and .identifier == "fhir-scorecard")]
+                 | length == 1 and .[0].version == $v)
+          ' server.json >/dev/null || {
+            echo "::error::server.json does not declare fhir-scorecard ${VERSION} on PyPI."
+            exit 1
+          }
+
+      - name: Build the sdist and the wheel from it
+        # `uv build` builds the sdist, then the wheel from the unpacked sdist, which is the path
+        # a downstream rebuild of the upload takes.
+        run: uv build --out-dir dist
+
+      - name: Check the built files
+        shell: bash
+        env:
+          VERSION: ${{ steps.release_tag.outputs.version }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          wheels=(dist/fhir_scorecard-"${VERSION}"-py3-none-any.whl)
+          sdists=(dist/fhir_scorecard-"${VERSION}".tar.gz)
+          if [[ ${#wheels[@]} -ne 1 || ${#sdists[@]} -ne 1 ]]; then
+            echo "::error::Expected exactly one wheel and one sdist for ${VERSION}."
+            exit 1
+          fi
+          # The MCP registry proves package ownership by finding this exact marker in the PyPI
+          # description, so it has to be in the upload itself.
+          name="$(jq -r .name server.json)"
+          if ! unzip -p "${wheels[0]}" "fhir_scorecard-${VERSION}.dist-info/METADATA" \
+              | grep -qF "mcp-name: ${name} "; then
+            echo "::error::The wheel's description lacks the mcp-name marker for ${name}."
+            exit 1
+          fi
+          uvx --from "twine==7.0.0" twine check --strict dist/*.whl dist/*.tar.gz
+
+      - name: Smoke-test the wheel in a clean environment
+        shell: bash
+        env:
+          VERSION: ${{ steps.release_tag.outputs.version }}
+        run: |
+          set -euo pipefail
+          uv venv "${RUNNER_TEMP}/smoke" --python 3.12
+          VIRTUAL_ENV="${RUNNER_TEMP}/smoke" uv pip install "dist/fhir_scorecard-${VERSION}-py3-none-any.whl"
+          mkdir "${RUNNER_TEMP}/smoke-site"
+          cd "${RUNNER_TEMP}"
+          "${RUNNER_TEMP}/smoke/bin/fhir-scorecard" --help >/dev/null
+          reply="$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize"}' \
+            | "${RUNNER_TEMP}/smoke/bin/fhir-scorecard" mcp --site "${RUNNER_TEMP}/smoke-site")"
+          jq -e --arg v "${VERSION}" '.result.serverInfo.version == $v' <<<"${reply}" >/dev/null || {
+            echo "::error::The installed MCP server did not report version ${VERSION}."
+            exit 1
+          }
+
+      - name: Record the digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -- *.whl *.tar.gz) | tee "${RUNNER_TEMP}/SHA256SUMS"
+          mv "${RUNNER_TEMP}/SHA256SUMS" dist/SHA256SUMS
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: python-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fhir-scorecard/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write # Trusted Publishing; this is the job that can mint the token
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: python-dist
+          path: dist/
+      - name: Keep the digest list out of the upload
+        run: mv dist/SHA256SUMS "${RUNNER_TEMP}/SHA256SUMS"
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: dist/
+
+  verify:
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: python-dist
+          path: dist/
+      - name: Read the release back from PyPI
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          url="https://pypi.org/pypi/fhir-scorecard/${VERSION}/json"
+          body=""
+          for attempt in $(seq 1 30); do
+            if body="$(curl -fsS "${url}")"; then
+              break
+            fi
+            if [[ "${attempt}" -eq 30 ]]; then
+              echo "::error::${url} did not answer within 5 minutes of the upload."
+              exit 1
+            fi
+            sleep 10
+          done
+          expected="$(sort dist/SHA256SUMS)"
+          served="$(jq -r '.urls[] | "\(.digests.sha256)  \(.filename)"' <<<"${body}" | sort)"
+          if [[ "${expected}" != "${served}" ]]; then
+            echo "::error::PyPI serves different files than this run built."
+            printf 'built:\n%s\nserved:\n%s\n' "${expected}" "${served}"
+            exit 1
+          fi
+          echo "PyPI serves the files this run built:"
+          echo "${served}"

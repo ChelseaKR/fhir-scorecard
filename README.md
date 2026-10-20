@@ -598,7 +598,7 @@ the grounding fractions.
 
 ## Status
 
-v0.2.0, the version this tree declares and the one a consumer pins. Changes
+v0.3.0, the version this tree declares and the one a consumer pins. Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
 GitHub Action and the distribution behind it, not the daily site rebuild. Eighty-eight
@@ -649,3 +649,5 @@ are no blank rows and no silent skips.
 
 This is independent, unpaid work. If it has been useful to you, you can
 <a href='https://ko-fi.com/T6T6GMYTU' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+
+<!-- mcp-name: io.github.ChelseaKR/fhir-scorecard -->

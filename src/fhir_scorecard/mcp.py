@@ -25,7 +25,7 @@ PROTOCOL_VERSION = "2024-11-05"
 #: Nothing asserted it, so an assistant asking this server which version it was talking to
 #: would have been told a number that was simply out of date -- a stale value published as a
 #: current fact, with no way for the client to tell.
-SERVER_INFO = {"name": "io.github.chelseakr/fhir-scorecard", "version": __version__}
+SERVER_INFO = {"name": "io.github.ChelseaKR/fhir-scorecard", "version": __version__}
 
 _TOOLS = [
     {

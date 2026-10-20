@@ -14,6 +14,21 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- **Twenty-six large health systems in the Provider and health system APIs kind.** Kaiser
+  Permanente (Southern California), Providence (Washington and Montana), Trinity Health, Atrium
+  Health, Sutter Health, Baylor Scott & White, Texas Health Resources, Cleveland Clinic, Mass
+  General Brigham, Johns Hopkins Medicine, Michigan Medicine, Duke Health, UCSF Health, Stanford
+  Health Care, UW Medicine, Vanderbilt University Medical Center, NYU Langone, Mount Sinai, Yale
+  New Haven Health System, Houston Methodist, Ochsner Health System, OhioHealth, Sanford Health,
+  Geisinger, Parkland and NYC Health + Hospitals. The addresses came from Epic's public endpoint
+  list; the attribution did not. Each entry rests on its own server's CapabilityStatement, whose
+  `implementation.description` names the organization, and each was re-probed with the two
+  discovery requests on 2026-10-19 before it was added. The registry holds 125 endpoints, and the
+  Provider kind goes from one entry to 27. Three of the 29 approved systems (AdventHealth,
+  Cedars-Sinai and Henry Ford) failed certificate verification from this vantage and are not
+  listed, which is a statement about the prober's trust store and not about them.
+  `docs/SAMPLING-FRAME.md` says how these entries were sourced and how a named organization asks
+  for a correction or removal; `data/CANDIDATES.md` (wave sixteen) records every row.
 - **Eleven registry entries from organizations' own published base URLs.** Four payer Patient
   Access APIs (Excellus BlueCross BlueShield, UPMC Health Plan, Health Alliance Plan, and BCBS
   Minnesota's production environment), two payer Provider Directory APIs (MedStar Family Choice

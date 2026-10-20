@@ -8,7 +8,7 @@ get there, and the honest constraints on it.
 
 `gtfs-scorecard` earns organic search because **1,128 agencies means 1,128 indexable pages**,
 each answering a real query ("is my transit agency's GTFS feed any good"). `fhir-scorecard` has
-**99 endpoints** across **twenty-one cohort pages**. Ninety-nine pages is still not an SEO surface,
+**125 endpoints** across **twenty-one cohort pages**. One hundred and twenty-five pages is still not an SEO surface,
 so the conclusion this section used to draw from a smaller number survives on the real one.
 
 Where the numbers in this document come from: they are measured from `data/registry.json`,
@@ -44,7 +44,7 @@ Two ways the registry can realistically grow:
    is how `gtfs-scorecard` grows without the maintainer doing all the work, and it only becomes
    possible once the site is worth landing on.
 
-Ninety-nine endpoints with a defensible method beats two hundred with a guessed registry. The
+One hundred and twenty-five endpoints with a defensible method beats two hundred with a guessed registry. The
 project's credibility is the asset; the page count follows it, not the other way round.
 
 ---

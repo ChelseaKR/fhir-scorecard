@@ -118,13 +118,45 @@ suppressed result, but the two cohorts do not treat the same situation the same 
 would rewrite a dated published finding and the evidence tests that recompute it, so it is left for
 a pass that can do that properly.
 
+## Health systems named in the registry
+
+The Provider and health system APIs kind holds one federal API and 26 large health systems. They
+are not a frame and no cohort rate covers them: they are listed individually, graded against
+each other, and chosen by the owner from Epic's public endpoint list (`open.epic.com/Endpoints/R4`)
+as multi-hospital or major academic systems, spread across regions, plus two public safety-net
+systems, with one entry for each system that runs several regional endpoints.
+
+How they were sourced, so a reader can check it:
+
+- **The list supplied addresses, not attribution.** A vendor's list of its customers is a vendor's
+  say-so. An entry exists where the CapabilityStatement the system's own server returned
+  names the organization in `implementation.description`; the verification record quotes the
+  string. Where a document did not name the organization, nothing was listed.
+- **Two requests and a robots.txt read, per host.** `GET [base]/metadata` and
+  `GET [base]/.well-known/smart-configuration`, sequential, one at a time per host, with the
+  project's User-Agent and no authentication, after a read of the host's `/robots.txt`. This
+  repository documents no robots policy for FHIR hosts, so each entry's record states what that
+  read returned, and a host whose robots.txt disallowed the metadata path would have been held.
+  None did; the hosts answered with HTTP 401, 403, 404 or 503 error pages, which carry no rules.
+- **No individual is named.** The entries are organizations. Nothing here names a clinician,
+  a patient, or the person who administers a server.
+- **Nothing is marked as verified by a person.** Every record says what was retrieved, by what
+  method, on what date. A TLS failure is treated as a question about the prober, as above, which
+  is why three approved systems are not listed yet.
+
+**Corrections and removal.** A grade here is a statement about a named organization, so the route
+to change it is short. Any of these systems can open the
+[dispute or remove an entry](https://github.com/ChelseaKR/fhir-scorecard/issues/new?template=remove-or-dispute.yml)
+issue to correct a fact or ask that its entry be removed. Nothing has to be proved beforehand, and
+a removal request is honored.
+
 ## Frames used so far
 
 | Frame | Roster | Retrieved | Status |
 |---|---|---|---|
 | California payer cohort | DHCS Medi-Cal managed care plan roster + Covered California issuer list, deduplicated to 27 organizations | 2026-08-07 | Published at `/california/` |
 | Federal marketplace frame (national) | CMS/CCIIO **QHP Landscape PY2026 Individual Medical**: every issuer selling an individual-market QHP on HealthCare.gov, in every federally-facilitated-exchange state. 30 states, 176 state-issuer organizations, 183 HIOS issuer IDs, 97,082 plan-county rows; the per-issuer roster is committed at `data/frames/qhp-landscape-py2026-individual-medical.csv` | 2026-08-19 | Reviewed a state at a time. Twenty states reviewed so far: Texas and Florida (15 organizations each), Wisconsin (12), Ohio (11), Arizona, Michigan, Missouri and Oklahoma (7 each), Iowa, Kansas, Louisiana and North Carolina (6 each), Indiana, Mississippi and Nebraska (5 each), Alabama (4), Delaware (3), Alaska, West Virginia and Wyoming (2 each), each at its own `/<state>-marketplace/` page; the other 10 states' 43 state-issuer organizations are **not yet reviewed**, which is a statement about this project's progress and never about what those issuers publish |
-| National and reference surfaces | Not a frame. EHR vendor APIs and sandboxes, reference servers, and one federal API are listed individually for calibration, are graded only within their own kind, and are never counted in a cohort rate | - | `data/registry.json` |
+| National and reference surfaces | Not a frame. EHR vendor APIs and sandboxes, reference servers, one federal API, and 26 large health systems are listed individually for calibration, are graded within their own kind and never across kinds, and are never counted in a cohort rate | - | `data/registry.json` |
 
 A cohort is added by writing its roster and sources into `data/cohorts/`, not by adding endpoints
 and describing them afterwards.

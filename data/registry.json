@@ -1275,6 +1275,292 @@
         "date": "2026-10-19"
       },
       "enabled": true
+    },
+    {
+      "id": "kaiser-permanente-california-southern-fhir",
+      "name": "Kaiser Permanente - California - Southern FHIR API",
+      "kind": "provider",
+      "base_url": "https://fhir.kp.org/service/ptnt_care/EpicEdiFhirRoutingSvc/v2014/esb-envlbl/212/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Kaiser Permanente Southern California FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "providence-health-and-services-washington-montana-fhir",
+      "name": "Providence Health & Services - Washington/Montana FHIR API",
+      "kind": "provider",
+      "base_url": "https://haikuwa.providence.org/fhirproxy/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Providence Health and Services Washington and Montana FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "trinity-health-fhir",
+      "name": "Trinity Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://epic-ext.trinity-health.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Trinity Health FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 403 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "atrium-health-fhir",
+      "name": "Atrium Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicproxy.et0905.epichosted.com/FHIRProxy/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Atrium Health FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "sutter-health-fhir",
+      "name": "Sutter Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://apiservices.sutterhealth.org/ifs/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Sutter Health Affiliates and Community Connect Practices FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 403 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "baylor-scott-and-white-fhir",
+      "name": "Baylor Scott & White FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicproxy.bswhealth.org/FHIR-PRD/BSW/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Baylor Scott & White Health FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "texas-health-resources-fhir",
+      "name": "Texas Health Resources FHIR API",
+      "kind": "provider",
+      "base_url": "https://epproxy.texashealth.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Texas Health Resources FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 401 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "cleveland-clinic-fhir",
+      "name": "Cleveland Clinic FHIR API",
+      "kind": "provider",
+      "base_url": "https://api.ccf.org/mu/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Cleveland Clinic FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 403 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "mass-general-brigham-fhir",
+      "name": "Mass General Brigham FHIR API",
+      "kind": "provider",
+      "base_url": "https://ws-interconnect-fhir.partners.org/Interconnect-FHIR-MU-PRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Mass General Brigham FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "johns-hopkins-medicine-fhir",
+      "name": "Johns Hopkins Medicine FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicproxy.et0842.epichosted.com/FHIRProxyPRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Johns Hopkins Medicine FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "michigan-medicine-fhir",
+      "name": "Michigan Medicine FHIR API",
+      "kind": "provider",
+      "base_url": "https://mcproxyprd.med.umich.edu/FHIR-PRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Michigan Medicine, University of Michigan FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 403 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "duke-health-fhir",
+      "name": "Duke Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://health-apis.duke.edu/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Duke University Health System FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "ucsf-health-fhir",
+      "name": "UCSF Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://unified-api.ucsf.edu/clinical/apex/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'UCSF Health, UCSF Children's, Marin Health, and Affiliates FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 403 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "stanford-health-care-fhir",
+      "name": "Stanford Health Care FHIR API",
+      "kind": "provider",
+      "base_url": "https://sfd.stanfordmed.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Stanford Health Care and Stanford Medicine Partners FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "uw-medicine-washington-fhir",
+      "name": "UW Medicine (Washington) FHIR API",
+      "kind": "provider",
+      "base_url": "https://fhir.epic.medical.washington.edu/FHIR-Proxy/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'UW Medicine - Washington FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "vanderbilt-university-medical-center-fhir",
+      "name": "Vanderbilt University Medical Center FHIR API",
+      "kind": "provider",
+      "base_url": "https://arr01.service.vumc.org/FHIR-PRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Vanderbilt University Medical Center FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "nyu-langone-medical-center-fhir",
+      "name": "NYU Langone Medical Center FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicfhir.nyumc.org/FHIRPRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'NYU Langone Health System FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "mount-sinai-health-system-fhir",
+      "name": "Mount Sinai Health System FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicsoapproxyprd.mountsinai.org/FHIR-PRD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Mount Sinai Health System FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "yale-new-haven-health-system-fhir",
+      "name": "Yale New Haven Health System FHIR API",
+      "kind": "provider",
+      "base_url": "https://patientfhirapis.ynhh.org/pff/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Yale New Haven Health System/Yale Medicine (YNHHS/YM) FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "houston-methodist-fhir",
+      "name": "Houston Methodist FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicproxy.et0922.epichosted.com/FHIRProxy/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Houston Methodist FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "ochsner-health-system-fhir",
+      "name": "Ochsner Health System FHIR API",
+      "kind": "provider",
+      "base_url": "https://myc.ochsner.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Ochsner Health System and Its Subsidiaries and Affiliates FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "ohiohealth-fhir",
+      "name": "OhioHealth FHIR API",
+      "kind": "provider",
+      "base_url": "https://ccpintconfg.ohiohealth.com/Interconnect-PRD-MUAPI/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'OhioHealth FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 503 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "sanford-health-fhir",
+      "name": "Sanford Health FHIR API",
+      "kind": "provider",
+      "base_url": "https://eprescribe.sanfordhealth.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Sanford Health and Affiliates FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "geisinger-fhir",
+      "name": "Geisinger FHIR API",
+      "kind": "provider",
+      "base_url": "https://geisapi.geisinger.edu/FHIR_PROD/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Geisinger FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "parkland-fhir",
+      "name": "Parkland FHIR API",
+      "kind": "provider",
+      "base_url": "https://pmh-vmhaiku-01.pmh.org/FHIR/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Parkland FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "nyc-health-plus-hospitals-fhir",
+      "name": "NYC Health + Hospitals FHIR API",
+      "kind": "provider",
+      "base_url": "https://epicproxypda.nychhc.org/FHIRProxy/api/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'NYC Health and Hospitals FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules.",
+        "date": "2026-10-19"
+      },
+      "enabled": true
     }
   ]
 }

@@ -676,3 +676,79 @@ pages either print no base URL (addresses are emailed after registration), or se
 vendor portal. That is a dated reading of those pages, not a finding about the plans, and the 43
 organizations remain **not yet reviewed**: this wave added registry entries on their merits and
 did not create cohorts, so no cohort rate moved.
+
+## Wave sixteen: twenty-six large health systems, attributed by their own conformance documents (2026-10-19)
+
+The question this wave answered: wave fifteen held Epic's public endpoint list
+(`open.epic.com/Endpoints/R4`) because every row is a provider organization and the list is a
+vendor's say-so about its customers. The owner then approved 29 named large health systems from
+that list, and no others. The list supplied **addresses**. It is not the basis for naming anyone:
+an entry is here because the CapabilityStatement the system's own server returned says, in
+`implementation.description`, whose server it is. That is the attribution rule in
+`CONTRIBUTING.md` applied to a provider organization, and it is why the other 449 rows on the list
+were not touched.
+
+**Selection.** One entry per system (Kaiser Permanente and Providence run several regional
+endpoints; one each was approved), multi-hospital or major academic, spread across regions, plus
+two public safety-net systems. Four groups, as approved: national and multi-state systems (8),
+academic medical centers (12), large regional systems (7), and public and safety-net systems (2);
+the added entries are 7, 12, 5 and 2 of them.
+
+**Method.** Re-probed fresh on 2026-10-19 before adding, since the earlier probe was taken the same
+day but the state of a server can change in hours. For each host: `GET /robots.txt` once,
+`GET [base]/metadata`, `GET [base]/.well-known/smart-configuration`; sequential, one request at a
+time per host, about one and a half seconds between requests, the project's fetcher and
+User-Agent, no authentication. The repository documents no robots policy for FHIR hosts, so this
+note records what each returned: **no host served a robots.txt with rules.** The responses were
+HTTP 404 (13 of the 26 added hosts), 403 (5), 503 (7) and 401 (1), which are error pages and not rules, so
+nothing was held on that ground. A robots.txt that disallowed the metadata path would have held
+the host, and none did. Mass General Brigham's `/metadata` dropped the connection once, then
+answered on the next request.
+
+**Probed 29, answered a CapabilityStatement naming the organization 26, added 26.** Three did not
+conclude (below). Each added entry is `provider`, `live_capability`, FHIR 4.0.1, 59 resource types
+on software `Epic`, with a SMART configuration that also answered.
+
+| Candidate | Base URL | Outcome |
+|---|---|---|
+| Kaiser Permanente - California - Southern | fhir.kp.org/service/ptnt_care/EpicEdiFhirRoutingSvc/v2014... | **Verified** → registry (`provider`; `kaiser-permanente-california-southern-fhir`) |
+| Providence Health & Services - Washington/Montana | haikuwa.providence.org/fhirproxy/api/FHIR/R4 | **Verified** → registry (`provider`; `providence-health-and-services-washington-montana-fhir`) |
+| Trinity Health | epic-ext.trinity-health.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `trinity-health-fhir`) |
+| AdventHealth | mobile.adventhealth.com/oauth2-PRD/api/FHIR/R4 | Not concluded: TLS certificate verification failed from this vantage on both attempts (the served chain leads to a Sectigo root that this trust store did not accept); not listed, and says nothing yet about the endpoint |
+| Atrium Health | epicproxy.et0905.epichosted.com/FHIRProxy/api/FHIR/R4 | **Verified** → registry (`provider`; `atrium-health-fhir`) |
+| Sutter Health | apiservices.sutterhealth.org/ifs/api/FHIR/R4 | **Verified** → registry (`provider`; `sutter-health-fhir`) |
+| Baylor Scott & White | epicproxy.bswhealth.org/FHIR-PRD/BSW/api/FHIR/R4 | **Verified** → registry (`provider`; `baylor-scott-and-white-fhir`) |
+| Texas Health Resources | epproxy.texashealth.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `texas-health-resources-fhir`) |
+| Cleveland Clinic | api.ccf.org/mu/api/FHIR/R4 | **Verified** → registry (`provider`; `cleveland-clinic-fhir`) |
+| Mass General Brigham | ws-interconnect-fhir.partners.org/Interconnect-FHIR-MU-PR... | **Verified** → registry (`provider`; `mass-general-brigham-fhir`) |
+| Johns Hopkins Medicine | epicproxy.et0842.epichosted.com/FHIRProxyPRD/api/FHIR/R4 | **Verified** → registry (`provider`; `johns-hopkins-medicine-fhir`) |
+| Michigan Medicine | mcproxyprd.med.umich.edu/FHIR-PRD/api/FHIR/R4 | **Verified** → registry (`provider`; `michigan-medicine-fhir`) |
+| Duke Health | health-apis.duke.edu/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `duke-health-fhir`) |
+| UCSF Health | unified-api.ucsf.edu/clinical/apex/api/FHIR/R4 | **Verified** → registry (`provider`; `ucsf-health-fhir`) |
+| Stanford Health Care | sfd.stanfordmed.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `stanford-health-care-fhir`) |
+| UW Medicine (Washington) | fhir.epic.medical.washington.edu/FHIR-Proxy/api/FHIR/R4 | **Verified** → registry (`provider`; `uw-medicine-washington-fhir`) |
+| Vanderbilt | arr01.service.vumc.org/FHIR-PRD/api/FHIR/R4 | **Verified** → registry (`provider`; `vanderbilt-university-medical-center-fhir`) |
+| NYU Langone Medical Center | epicfhir.nyumc.org/FHIRPRD/api/FHIR/R4 | **Verified** → registry (`provider`; `nyu-langone-medical-center-fhir`) |
+| Mount Sinai Health System | epicsoapproxyprd.mountsinai.org/FHIR-PRD/api/FHIR/R4 | **Verified** → registry (`provider`; `mount-sinai-health-system-fhir`) |
+| Yale New Haven Health System | patientfhirapis.ynhh.org/pff/api/FHIR/R4 | **Verified** → registry (`provider`; `yale-new-haven-health-system-fhir`) |
+| Cedars-Sinai Health System | cslinkmobile.csmc.edu/fhirproxy/api/FHIR/R4 | Not concluded: TLS certificate verification failed from this vantage on both attempts (the served chain leads to a Sectigo root that this trust store did not accept); not listed, and says nothing yet about the endpoint |
+| Houston Methodist | epicproxy.et0922.epichosted.com/FHIRProxy/api/FHIR/R4 | **Verified** → registry (`provider`; `houston-methodist-fhir`) |
+| Ochsner Health System | myc.ochsner.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `ochsner-health-system-fhir`) |
+| OhioHealth | ccpintconfg.ohiohealth.com/Interconnect-PRD-MUAPI/api/FHI... | **Verified** → registry (`provider`; `ohiohealth-fhir`) |
+| Sanford Health | eprescribe.sanfordhealth.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `sanford-health-fhir`) |
+| Geisinger | geisapi.geisinger.edu/FHIR_PROD/api/FHIR/R4 | **Verified** → registry (`provider`; `geisinger-fhir`) |
+| Henry Ford Health System | fhir.hfhs.org/FHIRProxy/api/FHIR/R4 | Not concluded: TLS certificate verification failed from this vantage on both attempts (the served chain leads to a Sectigo root that this trust store did not accept); not listed, and says nothing yet about the endpoint |
+| Parkland | pmh-vmhaiku-01.pmh.org/FHIR/api/FHIR/R4 | **Verified** → registry (`provider`; `parkland-fhir`) |
+| NYC Health + Hospitals | epicproxypda.nychhc.org/FHIRProxy/api/FHIR/R4 | **Verified** → registry (`provider`; `nyc-health-plus-hospitals-fhir`) |
+
+**Names.** Entries are named as Epic's list names them, plus "FHIR API". Two differ: Vanderbilt is
+listed as "Vanderbilt University Medical Center", which is the name its own document carries and
+which removes the ambiguity with the university. Kaiser Permanente's `provider` entry is the
+Southern California regional endpoint and is a different surface from the existing Kaiser
+Permanente Health Plan payer entry; the two are not merged into one organization page.
+
+**Held, not rejected.** AdventHealth, Cedars-Sinai and Henry Ford failed certificate verification
+from this vantage twice, with a handshake that completes when verification is off. Per
+`docs/SAMPLING-FRAME.md` that is a question about the prober's trust store, so no entry is written
+and nothing is recorded against these systems. They can be added after a retrieval from a vantage
+whose trust store accepts the served chain.

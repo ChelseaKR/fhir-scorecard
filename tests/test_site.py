@@ -529,3 +529,74 @@ def test_each_kind_gets_its_own_page_and_no_page_ranks_across_kinds() -> None:
     assert other.path == _KIND_SLUGS["ehr"]
     assert other.path != page.path
     assert "Alpha Payer" not in other.body
+
+
+def _ld_blocks(body: str) -> list[dict]:
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+    return [json.loads(b) for b in blocks]
+
+
+def test_endpoint_provider_is_the_organization_not_the_api_name() -> None:
+    card = _card(name="Acme Provider Directory API")
+    with_org = endpoint_page(
+        card,
+        base_url="https://a.test/r4",
+        verified="live fetch",
+        origin="https://example.test",
+        organization=("Acme", "acme"),
+    )
+    web_api = _ld_blocks(with_org.body)[0]
+    assert web_api["@type"] == "WebAPI"
+    assert web_api["provider"] == {"@type": "Organization", "name": "Acme"}
+    without_org = endpoint_page(
+        card, base_url="https://a.test/r4", verified="live fetch", origin="https://example.test"
+    )
+    # No organization on record: the property is omitted, never filled with the API's own name.
+    assert "provider" not in _ld_blocks(without_org.body)[0]
+
+
+def test_endpoint_breadcrumb_markup_mirrors_the_visible_breadcrumb() -> None:
+    page = endpoint_page(
+        _card(name="Acme Provider Directory API", kind="payer_provider_directory"),
+        base_url="https://a.test/r4",
+        verified="live fetch",
+        origin="https://example.test",
+        organization=("Acme", "acme"),
+    )
+    crumbs = next(b for b in _ld_blocks(page.body) if b["@type"] == "BreadcrumbList")
+    names = [i["name"] for i in crumbs["itemListElement"]]
+    visible = re.findall(
+        r"usa-breadcrumb__list-item[^>]*>.*?<(?:span)>(.*?)</span>", page.body, re.S
+    )
+    assert names == [v.strip() for v in visible]
+    assert [i["position"] for i in crumbs["itemListElement"]] == list(range(1, len(names) + 1))
+    assert crumbs["itemListElement"][-1]["item"] == "https://example.test/endpoint/acme/"
+    assert crumbs["itemListElement"][-2]["item"] == "https://example.test/org/acme/"
+
+
+def test_long_titles_drop_the_brand_suffix_and_short_ones_keep_it(tmp_path: Path) -> None:
+    from fhir_scorecard.site import Page, write_page
+
+    def title_of(title: str) -> str:
+        page = Page(path="x", title=title, description="d", body="")
+        write_page(tmp_path, page, "https://example.test", "2026-10-19 00:00 UTC")
+        html = (tmp_path / "x" / "index.html").read_text(encoding="utf-8")
+        match = re.search(r"<title>(.*?)</title>", html)
+        assert match
+        return match.group(1)
+
+    assert title_of("Availability") == "Availability | FHIR Scorecard"
+    long_title = "Blue Cross Blue Shield of Michigan Provider Directory API: FHIR API grade C"
+    assert title_of(long_title) == long_title  # the suffix would push it out of view
+    assert len(title_of("A" * 20)) <= 70
+
+
+def test_not_found_page_is_noindex_unlisted_and_has_no_canonical(tmp_path: Path) -> None:
+    from fhir_scorecard.site import not_found_page, write_not_found
+
+    write_not_found(tmp_path, "https://example.test", "2026-10-19 00:00 UTC")
+    html = (tmp_path / "404.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex,follow">' in html
+    assert 'rel="canonical"' not in html and 'property="og:url"' not in html
+    assert 'href="/how-we-grade/"' in html  # root-absolute: it answers any depth
+    assert "https://example.test/404" not in sitemap([not_found_page()], "https://example.test")

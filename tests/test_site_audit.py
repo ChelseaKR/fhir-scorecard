@@ -785,3 +785,15 @@ def test_a_page_pointing_autodiscovery_at_something_that_is_not_a_feed_is_caught
         encoding="utf-8",
     )
     assert "FEED_UNPARSEABLE" in _codes(site)
+
+
+def test_the_build_writes_a_404_page_that_is_noindex_unlisted_and_passes_the_audit(
+    site: Path,
+) -> None:
+    """GitHub Pages serves /404.html for any missing address; without it a visitor gets GitHub's
+    own page. It must stay out of the sitemap and out of the index, and the audit that walks every
+    html file must accept it."""
+    page = (site / "404.html").read_text(encoding="utf-8")
+    assert 'content="noindex,follow"' in page
+    assert "404" not in (site / "sitemap.xml").read_text(encoding="utf-8")
+    assert audit_site(site, DEFAULT_ORIGIN) == []

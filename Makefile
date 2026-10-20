@@ -50,7 +50,7 @@ test:
 # installed, so the audit answers for what CI will install. There are no runtime dependencies,
 # so what this audits is the dev toolchain, which is the whole dependency surface.
 #
-# --no-emit-project drops the local package, which is not on PyPI and cannot be looked up.
+# --no-emit-project drops the local package, which is this project itself and not a dependency to audit.
 # --strict then means what it should: an advisory fails the gate, and so does a dependency
 # that could not be audited at all. No `|| true`, and nothing muted.
 #

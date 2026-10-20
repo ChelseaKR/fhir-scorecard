@@ -70,7 +70,7 @@ jobs:
       - name: Audit the locked dependency set
         # The same target `make verify` runs, so the merge gate and the weekly sweep cannot
         # disagree about what was audited. It exports the locked set (dropping the local
-        # project, which is not on PyPI) and runs pip-audit --strict over it: an advisory
+        # project, which is this repository's own package) and runs pip-audit --strict over it: an advisory
         # fails, and so does a dependency that could not be audited at all.
         shell: bash
         run: |

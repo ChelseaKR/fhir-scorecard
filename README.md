@@ -21,6 +21,21 @@ it in language a non-engineer can act on. This project does for FHIR endpoints w
 data-quality tooling did for GTFS feeds: fetch what is public, run deterministic checks, and
 publish a letter grade with a short, prioritized list of findings and spec citations.
 
+## Install
+
+[`fhir-scorecard`](https://pypi.org/project/fhir-scorecard/) 0.3.0 is on PyPI, and the MCP
+Registry lists `io.github.ChelseaKR/fhir-scorecard` 0.3.0 with that package. Run the command-line
+tool without cloning anything:
+
+```bash
+uvx --from fhir-scorecard fhir-scorecard --help
+pip install fhir-scorecard
+```
+
+To serve a built site's dataset to an assistant over MCP, run `uvx fhir-scorecard mcp --site site`
+(see the MCP paragraph under [Use the data](#use-the-data)). The checkout below is for contributors
+and for running code on `main` that is not released yet.
+
 ## Quick start
 
 ```bash
@@ -557,8 +572,11 @@ a fall would score an absence. Nor does a document this run could not read.
 A read-only MCP server exposes the same data to an assistant:
 
 ```bash
-fhir-scorecard mcp --site site
+uvx fhir-scorecard mcp --site site
 ```
+
+`--site` is a directory written by `fhir-scorecard grade`; the dataset is not bundled in the
+package. From a checkout, `fhir-scorecard mcp --site site` starts the same server.
 
 It reads only the published dataset files. There is deliberately no tool that probes an endpoint:
 a model deciding to fetch arbitrary URLs is a much larger security surface than one reading a
@@ -600,7 +618,8 @@ the grounding fractions.
 
 ## Status
 
-v0.3.0, the version this tree declares and the one a consumer pins. Changes
+v0.3.0, the version this tree declares and the one a consumer pins; it is on
+[PyPI](https://pypi.org/project/fhir-scorecard/0.3.0/). Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
 GitHub Action and the distribution behind it, not the daily site rebuild. Eighty-eight

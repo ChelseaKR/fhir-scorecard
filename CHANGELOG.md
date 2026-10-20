@@ -12,6 +12,17 @@ distribution behind it, which consumers pin by tag
 
 Merged changes land here until the next tag.
 
+### Changed
+
+- **The install wording leads with PyPI, because 0.3.0 is there.** The v0.3.0 run of
+  `pypi-publish.yml` (run 39371014052, 2026-10-20) uploaded `fhir-scorecard` 0.3.0 and read it
+  back, and the MCP Registry lists `io.github.ChelseaKR/fhir-scorecard` 0.3.0 as active with the
+  package `fhir-scorecard`. `server.json` records `pypi_first_upload: "0.3.0"` under `_meta`,
+  `README.md` gains an Install section and `docs/mcp-registry.md` drops "prepared, not yet live",
+  both keeping the tag and checkout installs for code that is not released yet.
+  `tests/test_mcp_registry_manifest.py` now fails if the record is removed or the not-published
+  wording returns.
+
 ## [0.3.0] - 2026-10-19
 
 Thirty-eight commits since `v0.2.0`. The distribution now has a path to PyPI and to the MCP

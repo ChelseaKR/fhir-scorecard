@@ -1,5 +1,7 @@
 # fhir-scorecard
 
+[![CI](https://github.com/ChelseaKR/fhir-scorecard/actions/workflows/verify.yml/badge.svg)](https://github.com/ChelseaKR/fhir-scorecard/actions/workflows/verify.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ChelseaKR/fhir-scorecard/badge)](https://scorecard.dev/viewer/?uri=github.com/ChelseaKR/fhir-scorecard)
 
 **A plain-language operational scorecard for publicly observable FHIR

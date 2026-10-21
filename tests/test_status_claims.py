@@ -58,12 +58,18 @@ NUMBER_WORDS = {
     "eighty-seven": 87,
     "eighty-eight": 88,
     "ninety-nine": 99,
+    "one hundred and thirteen": 113,
+    "one hundred and twenty-five": 125,
     "thirteen": 13,
     "twenty": 20,
     "twenty-one": 21,
 }
 """Only the words this paragraph actually uses, plus enough neighbors that a changed count
 fails on the number rather than on a missing dictionary entry."""
+
+# A count at or above a hundred is spelled "one hundred and twenty-five", so the capture has to
+# take the leading words along with the last hyphenated one.
+COUNT_WORD = r"(?:one hundred and )?[A-Za-z-]+"
 
 
 def readme() -> str:
@@ -90,11 +96,11 @@ def entries() -> list[Endpoint]:
 
 class TestTheStatusParagraphCountsTheRegistry:
     def test_it_states_how_many_endpoints_there_are(self) -> None:
-        assert counted(r"([A-Za-z-]+) endpoints across payers") == len(entries())
+        assert counted(rf"({COUNT_WORD}) endpoints across payers") == len(entries())
 
     def test_it_states_how_many_were_verified_from_a_conformance_document(self) -> None:
         live = [e for e in entries() if e.verification_basis == "live_capability"]
-        assert counted(r"([A-Za-z-]+) were verified from a retrieved") == len(live)
+        assert counted(rf"({COUNT_WORD}) were verified from a retrieved") == len(live)
 
     def test_it_states_how_many_rest_on_the_publisher_s_own_document(self) -> None:
         documented = [e for e in entries() if e.verification_basis == "publisher_documented"]
@@ -104,7 +110,7 @@ class TestTheStatusParagraphCountsTheRegistry:
         """The paragraph splits the registry in two. If a third basis is ever added, the
         two sentences stop adding up and this says so rather than the sum quietly drifting.
         """
-        live = counted(r"([A-Za-z-]+) were verified from a retrieved")
+        live = counted(rf"({COUNT_WORD}) were verified from a retrieved")
         documented = counted(r"([A-Za-z-]+) are listed on the organization's own")
         assert live + documented == len(entries())
 

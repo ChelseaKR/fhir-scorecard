@@ -1154,6 +1154,127 @@
         "source": "https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation"
       },
       "enabled": true
+    },
+    {
+      "id": "excellus-bcbs-fhir-api",
+      "name": "Excellus BlueCross BlueShield FHIR API (Patient Access and Public Access)",
+      "kind": "payer",
+      "base_url": "https://fhir.excellusbcbs.com/fhir/api",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 18 resource types, software 'HAPI FHIR Server', no publisher field); attribution rests on the plan publishing this base URL on its own site (news.excellusbcbs.com/developer-info/interoperability-apis, 'Base request URL for all FHIR Resources'), which the conformance document does not itself establish",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "upmc-health-plan-fhir",
+      "name": "UPMC Health Plan FHIR API",
+      "kind": "payer",
+      "base_url": "https://apis.upmchp.com/FHIR/R4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 7 resource types); publisher confirmed via publisher 'UPMC Health Plan Insurance Services Division' and a description that links upmchealthplan.com/interop; the plan's own page (upmchealthplan.com/interop/api-documentation) prints the same host and path",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "hap-patient-access",
+      "name": "Health Alliance Plan Patient Access API",
+      "kind": "payer",
+      "base_url": "https://fhir-r4.api.hap.org",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 146 resource types, software 'HAPI FHIR Server', publisher 'Not provided'); attribution rests on the plan publishing this base URL on its own developer site (developer.hap.org/patientaccessapi, 'Base URL' production), which the conformance document does not itself establish",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbs-mn-patient-access-production",
+      "name": "BCBS Minnesota Patient Access API (production)",
+      "kind": "payer",
+      "base_url": "https://api.bluecrossmn.com/fhir",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 26 resource types); publisher confirmed via publisher 'BlueCross BlueShield of Minnesota' and implementation description 'CMS Patient Access API'; the plan's developer site (fhir-developer.bluecrossmn.com/node/36) prints the production SMART configuration under this path. The registry already lists the plan's preview environment as bcbs-mn",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "medstar-family-choice-provider-directory",
+      "name": "MedStar Family Choice Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://fite.prd.medstar.abacusinsights.ai/provider-directory",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 8 resource types, 'Plan-Net Capability Statement'); the document names 'HL7 Financial Management Working Group' as publisher and does not name MedStar, so attribution rests on the plan publishing this base URL on its own site (medstarfamilychoicedc.com/Interoperability/Interoperability-for-Developers, Provider Directory API)",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "san-bernardino-bhsd-provider-directory",
+      "name": "San Bernardino County Behavioral Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://fhir.netsmartcloud.com/payer/provider-directory/v2/eb7b73e0-836a-4041-9c0c-753079b3518f",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 9 resource types, publisher 'Netsmart Technologies, Inc.'); the document names the platform vendor and not the county, so attribution rests on the county publishing this base URL on its own site (wp.sbcounty.gov/dbh/developersapis/, Provider Directory API)",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "nextgen-enterprise-patient-access",
+      "name": "NextGen Enterprise Patient Access R4 API (shared production endpoint)",
+      "kind": "ehr",
+      "base_url": "https://fhir.nextgen.com/nge/prod/fhir-api-r4/fhir/r4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 28 resource types); publisher confirmed via publisher 'NextGen' and description 'Nextgen FHIR Server US Core R4 Profile' on a nextgen.com host; the vendor's own page (nextgen.com/api/practice-search) prints this as the shared Patient Access FHIR R4 URL. The per-practice file that page links carries confidentiality terms and was not used",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "elation-fhir-api",
+      "name": "Elation Health FHIR API (production)",
+      "kind": "ehr",
+      "base_url": "https://fhir.elationemr.com/fhir",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 143 resource types, publisher 'EdenLab', software 'Kodjin FHIR Server'); the document names the platform vendor and not Elation, so attribution rests on Elation publishing this base URL on its own site (help.elationhealth.com/articles/fhir/service-base-urls, 'FHIR API Endpoint')",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "veradigm-ehr-sandbox",
+      "name": "Veradigm EHR FHIR R4 sandbox",
+      "kind": "ehr",
+      "base_url": "https://fhir.fhirpoint.open.allscripts.com/fhirroute/fhir/CP00101",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 31 resource types, publisher 'Veradigm', software 'Veradigm FHIR'); the vendor's developer site (developer.veradigm.com/Fhir/FHIR_Sandboxes) prints this as the R4 EHR User/Provider and System Access base URL",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "practice-fusion-fhir-followmyhealth",
+      "name": "Practice Fusion FHIR R4 (FollowMyHealth patient apps)",
+      "kind": "ehr",
+      "base_url": "https://api.practicefusion.com/fhir/fmh/r4/v1/0f4bdecd-1549-4acf-8255-2012323dc667",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 47 resource types, publisher 'MedicaSoft, LLC', software 'NXT'); the document names the platform vendor and not Practice Fusion, so attribution rests on Practice Fusion publishing this base URL on its own site (practicefusion.com/fhir/api-specifications/sandbox-documentation/)",
+        "date": "2026-10-19"
+      },
+      "enabled": true
+    },
+    {
+      "id": "practice-fusion-fhir-patient-fusion",
+      "name": "Practice Fusion FHIR R4 (Patient Fusion patient apps)",
+      "kind": "ehr",
+      "base_url": "https://api.patientfusion.com/fhir/r4/v1/b930bc01-3a8d-4b26-99ba-c1560177876b",
+      "verification": {
+        "method": "live CapabilityStatement fetch (FHIR 4.0.1, 47 resource types, publisher 'MedicaSoft, LLC', software 'NXT'); the document names the platform vendor and not Practice Fusion, so attribution rests on Practice Fusion publishing this base URL on its own site (practicefusion.com/fhir/api-specifications/sandbox-documentation/)",
+        "date": "2026-10-19"
+      },
+      "enabled": true
     }
   ]
 }

@@ -142,7 +142,7 @@ def test_kinds_are_ordered_separately_and_never_against_each_other() -> None:
     ]
     body = page(built, DEFAULT_ORIGIN).body
     assert body.count("<table") == 2
-    assert "EHR vendor sandboxes" in body and "Payer Patient Access APIs" in body
+    assert "EHR vendor APIs and sandboxes" in body and "Payer Patient Access APIs" in body
     text = _text(body)
     # Each kind's own table restarts its positions at one, which is what "within a kind" means.
     assert text.count("1 Vendor Sandbox") == 1

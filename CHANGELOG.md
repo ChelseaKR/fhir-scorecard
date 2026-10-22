@@ -14,6 +14,13 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- **Grade-history recording, built and off.** `pages.yml` can now restore `grade-history.json`
+  from the `capability-history` branch, pass `--grade-history` to the publishing run only, and
+  persist the file in the same commit, behind `RECORD_GRADE_HISTORY`. It is true only when the
+  repository variable `GRADE_HISTORY_RECORDING` is `true` or a manual run ticks
+  `record_grade_history` (default unticked), so merging this changes nothing live. Switching it
+  off carries the existing record forward. Steps, what is stored and a size estimate (assumed):
+  `docs/grade-history-recording.md`.
 - **Twenty-six large health systems in the Provider and health system APIs kind.** Kaiser
   Permanente (Southern California), Providence (Washington and Montana), Trinity Health, Atrium
   Health, Sutter Health, Baylor Scott & White, Texas Health Resources, Cleveland Clinic, Mass

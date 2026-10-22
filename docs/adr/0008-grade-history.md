@@ -2,9 +2,13 @@
 
 ## Status
 
-Proposed - 2026-10-17. Pending the maintainer's sign-off. The code is merged-ready and inert:
-nothing in the daily workflow passes the flag, so accepting this ADR is what turns recording on.
-Rejecting it means removing one module, one flag and one test file.
+Accepted - 2026-10-22. Proposed 2026-10-17. The maintainer accepted it on the condition the
+Enabling it section already states: the flag is passed on the publishing run only, and the
+`probe` jobs never write the record. The code is merged and inert, and acceptance alone does not
+turn recording on: the three `.github/workflows/pages.yml` changes under "Enabling it" are a
+separate change that has not been made, so as of this status line nothing in the daily workflow
+passes the flag and no grade has been recorded. Recording starts on the first publishing run
+after that change merges, and not before.
 
 ## Context
 
@@ -85,8 +89,8 @@ comparison nobody made.
 
 ## Enabling it
 
-Accepting this ADR needs a workflow change in `.github/workflows/pages.yml`, which this change
-deliberately does not make. In the `grade` job:
+Acceptance needs a workflow change in `.github/workflows/pages.yml`, which neither the proposal
+nor the change recording its acceptance makes. It is the next change. In the `grade` job:
 
 1. Restore `grade-history.json` from the `capability-history` branch next to `history.json`,
    treating "branch exists but file absent" as a first run and an unreadable file as a failure,
@@ -101,6 +105,10 @@ these workflows, so the change needs those to stay green.
 
 ## Consequences
 
+- Accepted is not enabled. Until the `pages.yml` change merges, the record does not exist and
+  every statement that the site or the repository keeps no grade history stays true. The
+  decision to enable it is made; the date it starts is the date of the first publishing run
+  after that change.
 - Once enabled, "which endpoints changed letter this week" becomes answerable from a static file,
   starting on the day the first row is written and not before.
 - Until enabled, the flag is dead code on the daily path; its behaviour is covered by tests that

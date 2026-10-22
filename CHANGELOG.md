@@ -42,6 +42,10 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **ADR 0008 (grade history) is accepted, 2026-10-22, and still not enabled.** The ADR, the README
+  row and the roadmap paragraph now say accepted instead of proposed. The daily workflow still does
+  not pass `--grade-history`, so no grade is recorded yet; the three `pages.yml` changes the ADR
+  lists are a separate change.
 - **The EHR kind is labeled "EHR vendor APIs and sandboxes".** Four of the new entries are
   production endpoints that a vendor prints for patient-facing apps, so "sandboxes" no longer
   described the group.

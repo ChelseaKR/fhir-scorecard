@@ -28,7 +28,7 @@ _LIVE_PLAN: dict[str, Any] = {
     "paymentsAvailable": True,
     "setup_api_base": API,
     "currency": "USD",
-    "max_endpoints": 70,
+    "max_endpoints": 100,
     "products": {
         "bundle_15": {
             "label": "One archive, up to 15 endpoints",
@@ -36,8 +36,8 @@ _LIVE_PLAN: dict[str, Any] = {
             "interval": None,
             "checkout_url": "https://buy.stripe.com/test_bundle15",
         },
-        "bundle_70": {
-            "label": "One archive, up to 70 endpoints",
+        "bundle_100": {
+            "label": "One archive, up to 100 endpoints",
             "price": 499,
             "interval": None,
             "checkout_url": "https://buy.stripe.com/test_bundle70",
@@ -141,7 +141,7 @@ def test_a_plan_without_a_payment_link_or_a_price_is_not_sold(field: str, value:
     plan = _live()
     plan["products"]["bundle_15"][field] = value
     offers = site.bundle_offers(plan)
-    assert [o.key for o in offers] == ["bundle_70"]
+    assert [o.key for o in offers] == ["bundle_100"]
     body = site.bundle_page(ORIGIN, plan).body
     assert "$249" not in body
     assert "test_bundle15" not in body
@@ -158,7 +158,7 @@ def test_a_refresh_plan_in_plan_json_is_never_sold() -> None:
         "interval": "quarter",
         "checkout_url": "https://buy.stripe.com/test_refreshqtr",
     }
-    assert [o.key for o in site.bundle_offers(plan)] == ["bundle_15", "bundle_70"]
+    assert [o.key for o in site.bundle_offers(plan)] == ["bundle_15", "bundle_100"]
     body = site.bundle_page(ORIGIN, plan).body
     assert "refresh" not in body.lower()
     assert "$99" not in body

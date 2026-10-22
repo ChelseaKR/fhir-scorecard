@@ -92,9 +92,9 @@ ORDER_REF_RE = re.compile(r"[a-f0-9]{32}")
 #
 # These are ceilings, not entitlements, and the difference is the whole point of
 # `_inherited_cap`. A refresh renews a bundle somebody already bought and covers the endpoints
-# *that bundle* covers, so the 70 on the two refresh rows is only the widest a refresh could
+# *that bundle* covers, so the 100 on the two refresh rows is only the widest a refresh could
 # ever be, never what one buys on its own. Read as an entitlement it made the cheapest product
-# dominate the most expensive one: a quarterly refresh would deliver the same 70-endpoint archive
+# dominate the most expensive one: a quarterly refresh would deliver the same 100-endpoint archive
 # the widest one-time bundle sells, because the caps were equal and nothing required the bundle
 # first (the same arbitrage gtfs-scorecard's own PLAN_AGENCY_CAPS comment documents catching).
 #
@@ -103,13 +103,13 @@ ORDER_REF_RE = re.compile(r"[a-f0-9]{32}")
 # so price_plans() below can never recognize one, and a refresh checkout is refused unread.
 PLAN_ENDPOINT_CAPS: dict[str, int] = {
     "bundle_15": 15,
-    "bundle_70": 70,
-    "refresh_qtr": 70,
-    "refresh_yr": 70,
+    "bundle_100": 100,
+    "refresh_qtr": 100,
+    "refresh_yr": 100,
 }
 # The one-time archives, and the subscriptions that renew one. Every key of PLAN_ENDPOINT_CAPS
 # belongs to exactly one of these two.
-ONE_TIME_PLANS = ("bundle_15", "bundle_70")
+ONE_TIME_PLANS = ("bundle_15", "bundle_100")
 SUBSCRIPTION_PLANS = ("refresh_qtr", "refresh_yr")
 # Key prefixes in the bundles table. A bare bundle id is a capability row; a `session#` row is
 # the setup route's claim on a Checkout Session, and a `checkout#` row is the webhook's note of

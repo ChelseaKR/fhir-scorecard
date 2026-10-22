@@ -48,7 +48,7 @@ from fhir_scorecard import bundle_report
 from fhir_scorecard.bundle_report import DEFAULT_ACCENT, Brand, ReportError, _validate_accent
 from fhir_scorecard.registry import Endpoint, load_registry
 
-MAX_ENDPOINTS = 70
+MAX_ENDPOINTS = 100
 MAX_PROGRAM_NAME = 120
 MAX_LOGO_BYTES = 512 * 1024
 CADENCES = ("one_time", "quarterly")

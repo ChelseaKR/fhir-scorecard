@@ -13,12 +13,13 @@ is missing the setup Lambda refuses every checkout before it reads Stripe.
 ## 0. Two decisions
 
 **Prices.** `data/bundle/plan.json` proposes **$249** for one archive of up to 15 endpoints and
-**$499** for up to 70. They are a starting guess, not research; see "Prices" in
+**$499** for up to 100. They are a starting guess, not research; see "Prices" in
 `docs/compliance-bundle-plan.md` for the reasoning. Edit the two `price` values now if you want
 different ones: `scripts/stripe-setup.sh` reads them from that file, so Stripe and the page
-cannot disagree. The page publishes no price until section 11. The registry now tracks 77
-payer-side endpoints; if the top tier should cover all of them, its cap has to be raised before
-section 2 (the plan's "Prices" section says where).
+cannot disagree. The page publishes no price until section 11. The registry tracks 83
+payer-side endpoints (2026-10-21) and the top tier's cap is 100, so it covers all of them with
+room to grow. The cap was raised from 70 before any Stripe price existed; it cannot be changed on
+a price afterward.
 
 **Stripe account. Recommended: a new account under your existing Stripe login, not new products
 on gtfs-scorecard's account (`acct_1UEJ7fAJdYOJsO05`).**

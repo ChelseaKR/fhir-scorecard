@@ -100,8 +100,8 @@
     // does not know which price was paid; the server does, and answers a list over that cap
     // with the limit of the plan bought before it consumes the checkout, so the buyer can trim
     // and resend. This number must equal MAX_ENDPOINTS (fhir_scorecard/bundle.py).
-    if (ids.split(/[\s,]+/).filter(Boolean).length > 70) {
-      setStatus("No bundle covers more than 70 endpoints. Trim the list and send it again.", "err");
+    if (ids.split(/[\s,]+/).filter(Boolean).length > 100) {
+      setStatus("No bundle covers more than 100 endpoints. Trim the list and send it again.", "err");
       return;
     }
     enable(false);

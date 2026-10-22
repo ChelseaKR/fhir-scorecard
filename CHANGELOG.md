@@ -42,6 +42,9 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **The compliance report bundle's top tier covers up to 100 endpoints, up from 70.** The plan key
+  is renamed `bundle_70` to `bundle_100`; the price stays $499 and the tier stays closed
+  (`paymentsAvailable` is still false). No Stripe price existed, so none was migrated.
 - **The EHR kind is labeled "EHR vendor APIs and sandboxes".** Four of the new entries are
   production endpoints that a vendor prints for patient-facing apps, so "sandboxes" no longer
   described the group.

@@ -1316,7 +1316,7 @@ def _cmd_bundle(args: argparse.Namespace) -> int:
         print("request error: the request file must hold a JSON object", file=sys.stderr)
         return 2
     try:
-        max_endpoints = args.max_endpoints if args.max_endpoints is not None else 70
+        max_endpoints = args.max_endpoints if args.max_endpoints is not None else 100
         request = parse_request(raw, max_endpoints=max_endpoints)
     except BundleError as exc:
         print(f"request error: {exc}", file=sys.stderr)

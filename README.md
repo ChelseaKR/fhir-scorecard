@@ -471,9 +471,11 @@ result JSON, and in the Action's job summary. The published `scorecards.json` do
 What the site promises about itself is checked rather than asserted. `fhir-scorecard
 audit-site site/` reads a built directory and reports every page the sitemap omits, every
 sitemap entry no file answers, every missing or misaddressed canonical, every structured-data
-block that does not parse or omits a field this site promises, every internal link pointing at
+block that does not parse or omits a field this site promises, every sitemap `lastmod` that
+is not a real date or lies in the future, every internal link pointing at
 a path the build never wrote, every page no path of internal links reaches, and every way a
-feed breaks its own contract - not listed in the sitemap, not readable as Atom, two entries
+feed breaks its own contract - listed in the sitemap (which lists pages only), not readable as
+Atom, two entries
 sharing an id, an entry linking at a path the build did not write, or a page pointing feed
 autodiscovery at something that is not a feed. The same command
 also runs twelve mechanical accessibility rules - seven naming the WCAG 2.2 Level A criterion

@@ -187,6 +187,10 @@ class Page:
     #: never collect search traffic it can only turn away. Kept out of the sitemap by the same
     #: flag, in ``sitemap()`` below, so the two can never disagree about one page.
     noindex: bool = False
+    #: ``YYYY-MM-DD`` of the latest change in the data this page is made of, or ``None`` when no
+    #: such date exists. Set by ``lastmod.stamp``; never the build clock. ``sitemap()`` writes a
+    #: ``<lastmod>`` only where this is set.
+    lastmod: str | None = None
 
 
 def org_slug(name: str) -> str:
@@ -1118,31 +1122,38 @@ is not violating anything; it is only not independently checkable from outside.<
     )
 
 
-def sitemap(pages: list[Page], origin: str, feeds: Sequence[str] = ()) -> str:
-    """Every URL this build wrote, pages and feeds alike.
+_LASTMOD_FORMAT = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-    ``feeds`` carries site-relative *file* paths (``endpoint/humana/feed.xml``) rather than the
-    directory URLs a page gets, which is why they cannot be folded into ``pages``: a ``Page``
-    addresses a directory and this addresses a file. Widened rather than bypassed on purpose -
-    ``audit._check_sitemap`` checks the sitemap in both directions, so a feed the sitemap does
-    not list is a finding and a listed feed no file answers is a different one, and leaving
-    feeds out of the sitemap would have made both unreachable.
+
+def sitemap(pages: list[Page], origin: str) -> str:
+    """Every indexable HTML page this build wrote, and nothing else.
+
+    The Atom feeds are deliberately absent. They are not pages: each is a machine-readable
+    copy of an endpoint's recorded changes, found by readers through the
+    ``<link rel="alternate">`` every page that has one carries, and listing 147 of them beside
+    the pages put files in the index queue that Search Console reports as crawled and not
+    indexed. A ``Page`` addresses a directory, so no file path can reach this function.
+
+    ``<lastmod>`` is written only for a page that carries a data date (see ``lastmod``), in
+    the protocol's order (``loc``, ``lastmod``, ``changefreq``, ``priority``). The output is a
+    function of ``pages`` alone, so two builds from the same data are byte-identical.
     """
-    entries = "".join(
-        f"<url><loc>{origin}/{p.path + '/' if p.path else ''}</loc>"
-        f"<changefreq>{p.changefreq}</changefreq>"
-        f"<priority>{p.priority}</priority></url>"
-        for p in pages
-        if not p.noindex
-    ) + "".join(
-        f"<url><loc>{origin}/{path}</loc><changefreq>daily</changefreq>"
-        "<priority>0.3</priority></url>"
-        for path in feeds
-    )
+    entries = []
+    for p in pages:
+        if p.noindex:
+            continue
+        if p.lastmod is not None and not _LASTMOD_FORMAT.fullmatch(p.lastmod):
+            raise ValueError(f"{p.path!r} has lastmod {p.lastmod!r}, which is not YYYY-MM-DD")
+        stamp = f"<lastmod>{p.lastmod}</lastmod>" if p.lastmod is not None else ""
+        entries.append(
+            f"<url><loc>{origin}/{p.path + '/' if p.path else ''}</loc>{stamp}"
+            f"<changefreq>{p.changefreq}</changefreq>"
+            f"<priority>{p.priority}</priority></url>"
+        )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        f"{entries}</urlset>"
+        f"{''.join(entries)}</urlset>"
     )
 
 

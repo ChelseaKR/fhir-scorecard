@@ -405,11 +405,18 @@ def test_the_build_writes_a_site_feed_and_one_per_endpoint(built: Path) -> None:
     assert written == expected
 
 
-def test_the_sitemap_lists_every_feed_the_build_wrote(built: Path) -> None:
+def test_the_sitemap_lists_no_feed_the_build_wrote(built: Path) -> None:
+    """Feeds are found through ``rel="alternate"``, not indexed: the sitemap lists pages only.
+
+    The control is that there are feeds to leave out, so an empty directory cannot pass this.
+    """
+    feeds = sorted(built.rglob("feed.xml"))
+    assert feeds
     sitemap = (built / "sitemap.xml").read_text(encoding="utf-8")
-    for path in sorted(built.rglob("feed.xml")):
+    assert "feed.xml" not in sitemap
+    for path in feeds:
         loc = f"{DEFAULT_ORIGIN}/{path.relative_to(built).as_posix()}"
-        assert f"<loc>{loc}</loc>" in sitemap, loc
+        assert f"<loc>{loc}</loc>" not in sitemap, loc
 
 
 def test_the_pages_point_feed_autodiscovery_at_a_file_that_exists(built: Path) -> None:

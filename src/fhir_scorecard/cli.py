@@ -65,6 +65,7 @@ from fhir_scorecard.intake import ClaimError, assess, claim_from_form
 from fhir_scorecard.intake import build_proposal as build_claim_proposal
 from fhir_scorecard.intake import format_comment as format_claim_comment
 from fhir_scorecard.intake import format_report as format_claim_report
+from fhir_scorecard.lastmod import observed_dates, stamp, valid_date
 from fhir_scorecard.leaderboard import page as availability_page
 from fhir_scorecard.matrix import API_DIR as DECLARATIONS_DIR
 from fhir_scorecard.matrix import SCHEMA_FILE as DECLARATIONS_SCHEMA
@@ -91,6 +92,7 @@ from fhir_scorecard.reverify import (
 )
 from fhir_scorecard.reverify import format_report as format_reverify_report
 from fhir_scorecard.site import (
+    _KIND_SLUGS,
     DEFAULT_ORIGIN,
     Page,
     bundle_page,
@@ -1910,6 +1912,44 @@ def _advertise_feeds(pages: list[Page], written: tuple[str, ...]) -> list[Page]:
     ]
 
 
+def _stamp_lastmod(
+    pages: list[Page],
+    scorecards: list[Scorecard],
+    archive: list[Record],
+    cohorts: tuple[Cohort, ...],
+    declared: dict[str, CapabilityFacts],
+    run_date: str,
+) -> list[Page]:
+    """Give each page the data date it is made of, where there is one (see ``lastmod``).
+
+    ``run_date`` is the ceiling, not a source: no page is dated from it, but a recorded date
+    after it is a damaged record and is dropped.
+    """
+    observed = observed_dates(
+        {record.endpoint_id: [o.date for o in record.observations] for record in archive},
+        not_after=run_date,
+    )
+    groups: dict[str, tuple[str, ...]] = {}
+    by_kind: dict[str, list[str]] = {}
+    for card in scorecards:
+        by_kind.setdefault(card.kind, []).append(card.endpoint_id)
+    for kind, ids in by_kind.items():
+        groups[_KIND_SLUGS.get(kind, kind)] = tuple(ids)
+    by_org, _ = _organizations(scorecards)
+    for cards in by_org.values():
+        if len(cards) > 1:
+            slug = org_slug(org_display_name([c.name for c in cards]))
+            groups[f"org/{slug}"] = tuple(c.endpoint_id for c in cards)
+    for cohort in cohorts:
+        groups[cohort.cohort_id] = tuple(i for m in cohort.included for i in m.endpoint_ids)
+    declared_on = {
+        endpoint_id: run_date
+        for endpoint_id, facts in declared.items()
+        if facts.document_sha256 and valid_date(run_date, not_after=run_date)
+    }
+    return stamp(pages, observed=observed, groups=groups, declared_on=declared_on)
+
+
 #: Read once per site build. A missing or unreadable file is never a build failure: it is the
 #: state every fixture directory and every checkout that has not touched the compliance bundle
 #: is in, and ``site.bundle_offers`` sells nothing for a plan with no products, which is the
@@ -2048,6 +2088,7 @@ def _write_site(
     # Feeds are written before the pages, because a page may only advertise a feed that exists.
     written = _write_feeds(out, archive, cohorts, origin)
     pages = _advertise_feeds(pages, written)
+    pages = _stamp_lastmod(pages, scorecards, archive, cohorts, declared, retrieved_on)
     for page in pages:
         write_page(out, page, origin, generated_at)
     badge_dir = out / "badge"
@@ -2061,7 +2102,7 @@ def _write_site(
             history_json(record, generated_at), encoding="utf-8"
         )
     write_not_found(out, origin, generated_at)
-    (out / "sitemap.xml").write_text(sitemap(pages, origin, written), encoding="utf-8")
+    (out / "sitemap.xml").write_text(sitemap(pages, origin), encoding="utf-8")
     (out / "robots.txt").write_text(robots(origin), encoding="utf-8")
     write_assets(out)
     declarations = _write_declarations(

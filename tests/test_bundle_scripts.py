@@ -154,7 +154,7 @@ def test_without_an_api_base_the_form_is_disabled_and_says_so(run: Any) -> None:
 
 # --- bundle.js ---
 
-LINKS = [{"plan": "bundle_15", "price": "249"}, {"plan": "bundle_70", "price": "499"}]
+LINKS = [{"plan": "bundle_15", "price": "249"}, {"plan": "bundle_100", "price": "499"}]
 
 
 def test_the_purchase_page_announces_the_plans_shown_valued_at_the_first(run: Any) -> None:
@@ -168,7 +168,7 @@ def test_the_purchase_page_announces_the_plans_shown_valued_at_the_first(run: An
                 "value": 249,
                 "items": [
                     {"item_id": "bundle_15", "price": 249},
-                    {"item_id": "bundle_70", "price": 499},
+                    {"item_id": "bundle_100", "price": 499},
                 ],
             },
         }
@@ -183,7 +183,7 @@ def test_a_checkout_click_announces_that_plan_alone(run: Any) -> None:
             "event": "begin_checkout",
             "currency": "USD",
             "value": 499,
-            "items": [{"item_id": "bundle_70", "price": 499}],
+            "items": [{"item_id": "bundle_100", "price": 499}],
         },
     }
 

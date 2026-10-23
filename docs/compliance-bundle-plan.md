@@ -29,7 +29,7 @@ publish letter grades, prioritized findings, or spec-cited compliance reports.**
 subject is the other side of the market entirely: payer Patient Access and Provider Directory
 APIs under the CMS Interoperability and Patient Access Rule (`data/cohorts/*-marketplace.json`,
 the `payer` and `payer_provider_directory` kinds -- 70 of the registry's 81 endpoints when this was
-checked, 77 of 88 on 2026-09-18). README's
+checked, 77 of 88 on 2026-09-18, 83 of 125 on 2026-10-21). README's
 own "How this relates to Inferno and Lantern" section already states this: "Lantern (ONC)
 monitors FHIR endpoints of certified EHRs on the provider side. This project's target registry is
 the payer side, which has no equivalent public monitor." Verified independently for this task via
@@ -111,7 +111,7 @@ buyer value with `::add-mask::` before anything can print it.
 | Plan | Price | What it covers |
 | --- | --- | --- |
 | `bundle_15` | **$249** once | One archive, up to 15 endpoints |
-| `bundle_70` | **$499** once | One archive, up to 70 endpoints (77 payer-side endpoints are tracked today) |
+| `bundle_100` | **$499** once | One archive, up to 100 endpoints (83 payer-side endpoints are tracked as of 2026-10-21) |
 
 These are proposals for the owner to confirm or change in `data/bundle/plan.json` before
 `scripts/stripe-setup.sh` creates the Stripe prices from that file. The evidence behind them:
@@ -122,21 +122,23 @@ These are proposals for the owner to confirm or change in `data/bundle/plan.json
   the content is equally free on the site, which caps what packaging is worth.
 - **The scope of the report.** Every report is the same one a visitor can open free at
   `/endpoint/<id>/report/`. What a buyer pays for is the hand assembly they skip (opening,
-  saving, and branding 15 or 70 reports, with a manifest of what was missing) and a dated,
+  saving, and branding 15 or 100 reports, with a manifest of what was missing) and a dated,
   white-labeled archive to hand a client or a board. At an assumed $150 to $250 an hour for a
-  compliance analyst, 15 reports is an hour or two of that work and 70 is most of a day, which
+  compliance analyst, 15 reports is an hour or two of that work and 100 is most of a day, which
   is where $249 and $499 sit.
 - **The buyer and the channel.** With no outreach, the purchase has to be one a single person
   can make on a company card from the page. Keeping the widest bundle under $500 is meant to
   stay under the line where a purchase order is required. That line varies by organization and
   was not checked; it is an assumption.
-- **The registry's size.** 88 endpoints on 2026-09-18, 77 of them payer-side. The top tier was
-  sized as "the whole payer-side registry" when that was 70; the registry has since grown past
-  it. Raising the cap (to 100, say) is an owner decision with a price attached, and it touches
-  the plan key everywhere it is written (`common.PLAN_ENDPOINT_CAPS`, `site.BUNDLE_PLANS`,
+- **The registry's size.** 125 endpoints on 2026-10-21, 83 of them payer-side. The top tier was
+  sized as "the whole payer-side registry" when that was 70; the registry grew past it, so the
+  cap was raised to 100 (owner decision B, 2026-10-22), with the price held at $499. The plan key
+  is written in several places (`common.PLAN_ENDPOINT_CAPS`, `site.BUNDLE_PLANS`,
   `bundle.MAX_ENDPOINTS`, `main.tf`, `plan.json`, `stripe-setup.sh`), which
-  `tests/test_compliance_bundle_contract.py` holds equal. It must happen before the Stripe
-  prices are created, because a price's plan cannot be changed afterward.
+  `tests/test_compliance_bundle_contract.py` holds equal. The key was renamed from `bundle_70` to
+  `bundle_100` in the same change so the key states the cap; no Stripe price existed, so nothing
+  was migrated. It had to happen before the Stripe prices are created, because a price's plan
+  cannot be changed afterward.
 
 gtfs-scorecard had a verified market anchor for its prices (a single agency's commercial
 on-time-performance module at about $3,000 a year). **No comparable anchor was found for this

@@ -175,3 +175,50 @@ def test_the_workflow_never_publishes_the_archive_or_the_order() -> None:
 def test_the_role_the_workflow_assumes_trusts_main_only() -> None:
     assert '"repo:${var.github_repo}:ref:refs/heads/main"' in MAIN_TF
     assert 'WORKFLOW_REF  = "main"' in MAIN_TF
+
+
+# --- The top tier's cap covers the payer-side registry (owner decision B, 2026-10-22) ---------
+
+PAYER_SIDE_KINDS = ("payer", "payer_provider_directory")
+
+
+def _payer_side_count(registry: dict[str, Any]) -> int:
+    return sum(1 for e in registry["endpoints"] if e.get("kind") in PAYER_SIDE_KINDS)
+
+
+def _registry() -> dict[str, Any]:
+    return json.loads((REPO / "data" / "registry.json").read_text(encoding="utf-8"))
+
+
+def test_the_top_tier_covers_every_payer_side_endpoint_with_room_to_grow() -> None:
+    assert bundle.MAX_ENDPOINTS == 100
+    assert _payer_side_count(_registry()) <= bundle.MAX_ENDPOINTS
+
+
+def test_the_cap_check_fails_when_the_registry_outgrows_the_cap() -> None:
+    """Negative control: the sabotage (padding the registry past the cap) must apply, and the
+    same predicate the test above relies on must then fail."""
+    registry = _registry()
+    before = _payer_side_count(registry)
+    padded = {
+        **registry,
+        "endpoints": registry["endpoints"]
+        + [{"kind": "payer"} for _ in range(bundle.MAX_ENDPOINTS)],
+    }
+    assert _payer_side_count(padded) == before + bundle.MAX_ENDPOINTS, "sabotage did not apply"
+    assert _payer_side_count(padded) > bundle.MAX_ENDPOINTS
+
+
+def test_no_plan_key_or_cap_still_says_seventy() -> None:
+    """The old key and the old cap are gone from everything that sells or enforces a plan."""
+    assert "bundle_70" not in PLAN["products"]
+    assert "bundle_100" in PLAN["products"]
+    assert "bundle_70" not in MAIN_TF
+    assert "up to 70 endpoints" not in json.dumps(PLAN)
+
+
+def test_the_stale_key_check_detects_a_reintroduced_old_key() -> None:
+    """Negative control for the test above: put the old key back and the same assertion trips."""
+    sabotaged = MAIN_TF.replace('"bundle_100"', '"bundle_70"')
+    assert sabotaged != MAIN_TF, "sabotage did not apply"
+    assert "bundle_70" in sabotaged

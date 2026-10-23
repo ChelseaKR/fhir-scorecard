@@ -104,7 +104,7 @@ def test_the_mask_command_accepts_a_well_formed_order(
     ("cap", "expected"),
     [
         (15, 15),
-        (70, 70),
+        (100, 100),
         (500, MAX_ENDPOINTS),
         (0, MAX_ENDPOINTS),
         (True, MAX_ENDPOINTS),

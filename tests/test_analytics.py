@@ -493,7 +493,7 @@ SETUP_PAGE = {
     "hash": "#top",
 }
 PLAN_15 = {"item_id": "bundle_15", "price": 249}
-PLAN_70 = {"item_id": "bundle_70", "price": 499}
+PLAN_100 = {"item_id": "bundle_100", "price": 499}
 #: Everything a page script could conceivably put in an event by mistake. None of it may reach
 #: the dataLayer, whichever event carries it.
 PII = (SESSION, EMAIL, ORG, "deliver_to", "program_name", "session_id", "cms-blue-button-2")
@@ -545,12 +545,12 @@ def test_view_item_and_begin_checkout_carry_the_plan_and_price_and_nothing_else(
         "value": 249,
         "items": [
             {**PLAN_15, "email": EMAIL, "item_name": ORG},
-            {**PLAN_70, "session_id": SESSION},
+            {**PLAN_100, "session_id": SESSION},
         ],
         "deliver_to": EMAIL,
         "program_name": ORG,
     }
-    result = run(commerce=[dirty, {**dirty, "event": "begin_checkout", "items": [PLAN_70]}])
+    result = run(commerce=[dirty, {**dirty, "event": "begin_checkout", "items": [PLAN_100]}])
     assert _events(result) == [
         [
             "event",
@@ -560,7 +560,7 @@ def test_view_item_and_begin_checkout_carry_the_plan_and_price_and_nothing_else(
                 "value": 249,
                 "items": [
                     {"item_id": "bundle_15", "price": 249, "quantity": 1},
-                    {"item_id": "bundle_70", "price": 499, "quantity": 1},
+                    {"item_id": "bundle_100", "price": 499, "quantity": 1},
                 ],
                 "page_location": f"https://{analytics.PRODUCTION_HOST}/",
                 "page_referrer": "",
@@ -572,7 +572,7 @@ def test_view_item_and_begin_checkout_carry_the_plan_and_price_and_nothing_else(
             {
                 "currency": "USD",
                 "value": 249,
-                "items": [{"item_id": "bundle_70", "price": 499, "quantity": 1}],
+                "items": [{"item_id": "bundle_100", "price": 499, "quantity": 1}],
                 "page_location": f"https://{analytics.PRODUCTION_HOST}/",
                 "page_referrer": "",
             },
@@ -582,7 +582,7 @@ def test_view_item_and_begin_checkout_carry_the_plan_and_price_and_nothing_else(
         assert set(params) <= set(analytics.COMMERCE_FIELDS)
     assert _leaks(result) == []
     assert json.loads(result["session"][analytics.CHECKOUT_STORAGE_KEY]) == {
-        "item": {"item_id": "bundle_70", "price": 499, "quantity": 1},
+        "item": {"item_id": "bundle_100", "price": 499, "quantity": 1},
         "currency": "USD",
     }
 

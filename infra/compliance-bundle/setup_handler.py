@@ -20,7 +20,7 @@ Two routes on the compliance-bundle API, both stateless per request:
     **A refresh renews a bundle.** A one-time bundle is its own entitlement, but ``refresh_qtr``
     and ``refresh_yr`` are not: each requires an earlier bundle purchase on the same address and
     covers the endpoints that bundle covered (``_inherited_cap``). Without that rule the two
-    refresh prices carried the 70-endpoint cap in their own right, so one quarter of the
+    refresh prices carried the 100-endpoint cap in their own right, so one quarter of the
     cheapest plan bought the archive the widest one-time bundle sells and then canceled -- the
     cheapest product on the page strictly dominating the most expensive one. A refresh with no
     bundle to renew is refused **before the checkout is claimed**, so the buyer is left holding

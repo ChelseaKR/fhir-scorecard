@@ -36,14 +36,14 @@ MODULE_DIR = REPO / "infra" / "compliance-bundle"
 SIGNING_SECRET = "test-signing-secret"  # noqa: S105 - a test fixture value, not a credential
 
 PRICE_BUNDLE_15 = "price_bundle15example"
-PRICE_BUNDLE_70 = "price_bundle70example"
+PRICE_BUNDLE_100 = "price_bundle100example"
 PRICE_REFRESH_QTR = "price_refreshqtrexample"
 PRICE_REFRESH_YR = "price_refreshyrexample"
 PRICE_FOREIGN = "price_somethingelseexample"
 CONFIGURED_PRICES = json.dumps(
     {
         "bundle_15": PRICE_BUNDLE_15,
-        "bundle_70": PRICE_BUNDLE_70,
+        "bundle_100": PRICE_BUNDLE_100,
         "refresh_qtr": PRICE_REFRESH_QTR,
         "refresh_yr": PRICE_REFRESH_YR,
     }
@@ -570,7 +570,7 @@ def test_setup_refresh_inherits_the_cap_of_the_bundle_it_renews(
         setup_handler, "checkout_plan", lambda session_id: (PRICE_REFRESH_QTR, "refresh_qtr")
     )
 
-    # 20 endpoints is over bundle_15's cap (15) but under refresh_qtr's own ceiling (70): must
+    # 20 endpoints is over bundle_15's cap (15) but under refresh_qtr's own ceiling (100): must
     # still be refused, at 15, because that is what the renewed bundle bought.
     ids = ",".join(f"endpoint-{i}" for i in range(20))
     resp = setup_handler.setup(
@@ -578,7 +578,7 @@ def test_setup_refresh_inherits_the_cap_of_the_bundle_it_renews(
     )
     assert resp["statusCode"] == 400
     assert "at most 15" in json.loads(resp["body"])["error"]
-    assert PLAN_ENDPOINT_CAPS["refresh_qtr"] == 70  # confirms the ceiling really is wider
+    assert PLAN_ENDPOINT_CAPS["refresh_qtr"] == 100  # confirms the ceiling really is wider
 
 
 def test_download_refuses_a_malformed_bundle_id(setup_handler: Any) -> None:

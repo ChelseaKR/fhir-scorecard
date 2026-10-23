@@ -4,7 +4,7 @@
   "setup_api_base": null,
   "currency": "USD",
   "provisioning_business_days": 2,
-  "max_endpoints": 70,
+  "max_endpoints": 100,
   "products": {
     "bundle_15": {
       "label": "One archive, up to 15 endpoints",
@@ -12,8 +12,8 @@
       "interval": null,
       "checkout_url": null
     },
-    "bundle_70": {
-      "label": "One archive, up to 70 endpoints",
+    "bundle_100": {
+      "label": "One archive, up to 100 endpoints",
       "price": 499,
       "interval": null,
       "checkout_url": null

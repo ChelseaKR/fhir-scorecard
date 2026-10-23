@@ -1918,7 +1918,7 @@ If something here is wrong, please
 #: ever rendered for. The quarterly refresh plans are not here: nothing re-dispatches a
 #: subscription's later quarters yet (docs/compliance-bundle-plan.md), and a plan.json entry for
 #: one is ignored rather than sold.
-BUNDLE_PLANS: tuple[str, ...] = ("bundle_15", "bundle_70")
+BUNDLE_PLANS: tuple[str, ...] = ("bundle_15", "bundle_100")
 
 #: Every Payment Link Stripe issues lives under this prefix. A checkout_url anywhere else is not
 #: rendered as a link: a typo in plan.json must not send a buyer's card to an address nobody
@@ -2148,7 +2148,7 @@ def bundle_page(origin: str, plan: Mapping[str, Any]) -> Page:
     """
     offers = bundle_offers(plan)
     currency = _bundle_currency(plan) or "USD"
-    max_endpoints = plan.get("max_endpoints", 70)
+    max_endpoints = plan.get("max_endpoints", 100)
     notice = (
         ""
         if offers

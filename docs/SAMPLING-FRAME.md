@@ -64,7 +64,7 @@ with the plan.
 
 Where a frame is drawn from a program roster, the obligation claim is made per program and no
 further. CMS-0057-F's Provider Access, Payer-to-Payer, and Prior Authorization APIs are not in
-force until January 2027 and are not graded.
+force until January 1, 2027 and are not graded.
 
 ## How an endpoint enters the registry from a frame
 

@@ -1,4 +1,4 @@
-"""The CMS-0057-F readiness report: what the two public files declare, before January 2027.
+"""The CMS-0057-F readiness report: what the two public files declare, before the API dates.
 
 Payers and the vendors who build their APIs are preparing for the additional APIs CMS-0057-F
 introduces. A reader preparing for that wants to know what a payer's public discovery files
@@ -16,13 +16,14 @@ are not graded, and no letter, score, weight or finding on any other page is rea
 by this one. It makes no compliance determination: ``ROADMAP.md`` lists "compliance
 determinations" under what this project does not do, and the page says so in its first screen.
 
-**Regulatory statements are a closed list, and each one is checked against this repository.**
-:data:`CLAIMS` holds every sentence the page says about the regulation, with the file and the
-words in this repository that support it. ``tests/test_readiness.py`` fails if a quoted passage
-stops being present in its file, and fails if the page prints a regulatory sentence that is not
-in the list. None of them is checked against the rule text itself, because this repository does
-not cite or retain the rule text (its only retained legal source is not CMS-0057-F), and the
-page says that in the status column rather than letting it read as verified.
+**Regulatory statements are a closed list, and each one carries how it was checked.**
+:data:`CLAIMS` holds every sentence the page says about the regulation. A sentence about the rule
+is marked :data:`VERIFIED` only if it was read against the Federal Register text
+(:data:`RULE_SOURCE`, retrieved :data:`VERIFIED_ON`); anything not read against it would be marked
+:data:`UNVERIFIED`. ``tests/test_readiness.py`` fails if a quoted passage stops being present in
+its repository file, if the page prints a regulatory sentence that is not in the list, and if a
+verified claim loses its source. The rule text is not retained in this repository, so the
+verification is dated and cited rather than reproducible from the tree.
 
 **Absence is not a negative.** A document no vantage retrieved, or one that could not be read,
 is counted in its own column and never as "not declared". A SMART field the document does not
@@ -30,7 +31,7 @@ contain is reported as absent, not as a refusal: ``token_endpoint_auth_methods_s
 OPTIONAL in the retained SMART App Launch page.
 
 **No date is invented.** The page carries the date of the run it was built from, the word
-"2027" only inside a quoted claim, and no other date.
+years only inside a listed claim or its status, and no other date.
 """
 
 from __future__ import annotations
@@ -79,7 +80,17 @@ SHORT_LABELS: dict[str, str] = {
     "bulk_data_guide": "Bulk Data guide",
 }
 
+#: The rule, as read: Federal Register document 2024-00895 (89 FR 8758), published 2024-02-08.
+RULE_SOURCE = "https://www.federalregister.gov/documents/2024/02/08/2024-00895"
+
+#: The day the rule's full text was read against the claims marked :data:`VERIFIED`.
+VERIFIED_ON = "2026-10-22"
+
 PROJECT_RULE = "This project's own rule, stated in its documents."
+VERIFIED = (
+    f"Checked against the rule text on {VERIFIED_ON}: Federal Register document 2024-00895 "
+    "(89 FR 8758, published 2024-02-08), its summary of major provisions."
+)
 UNVERIFIED = (
     "Stated in this project's documents. The rule text is not cited or retained in this "
     "repository, so it has not been checked against the Federal Register or the eCFR."
@@ -102,6 +113,8 @@ class Claim:
     text: str
     status: str
     sources: tuple[Source, ...]
+    #: The rule text a :data:`VERIFIED` claim was read against; empty for any other status.
+    rule_source: str = ""
 
 
 #: The whole of what the page says about the regulation. See the module docstring.
@@ -109,7 +122,7 @@ CLAIMS: tuple[Claim, ...] = (
     Claim(
         "apis",
         "CMS-0057-F adds Provider Access, Payer-to-Payer, and Prior Authorization APIs.",
-        UNVERIFIED,
+        VERIFIED,
         (
             Source(
                 "data/cohorts/california.json",
@@ -120,19 +133,24 @@ CLAIMS: tuple[Claim, ...] = (
                 "CMS-0057-F's Provider Access, Payer-to-Payer, and Prior Authorization APIs",
             ),
         ),
+        RULE_SOURCE,
     ),
     Claim(
         "date",
-        "Their compliance dates are in January 2027.",
-        UNVERIFIED,
+        "The API compliance dates start on January 1, 2027, and for some payers fall in the "
+        "rating period or plan year beginning on or after that date.",
+        VERIFIED,
         (
-            Source("data/cohorts/california.json", "with compliance dates in January 2027"),
-            Source("docs/SAMPLING-FRAME.md", "are not in force until January 2027"),
+            Source(
+                "data/cohorts/california.json", "with compliance dates starting January 1, 2027"
+            ),
+            Source("docs/SAMPLING-FRAME.md", "are not in force until January 1, 2027"),
         ),
+        RULE_SOURCE,
     ),
     Claim(
         "ungraded",
-        "Because they are not in force yet, this project does not grade them.",
+        "Because those APIs are not in force yet, this project does not grade them.",
         PROJECT_RULE,
         (
             Source("data/cohorts/california.json", "none of it is graded here"),
@@ -151,13 +169,21 @@ CLAIMS: tuple[Claim, ...] = (
         PROJECT_RULE,
         (Source("docs/SAMPLING-FRAME.md", "Membership in a frame is not a compliance obligation"),),
     ),
+    Claim(
+        "operational",
+        "The rule's operational prior authorization provisions, such as decision notices and "
+        "public reporting, have compliance dates starting January 1, 2026.",
+        VERIFIED,
+        (),
+        RULE_SOURCE,
+    ),
 )
 
 #: What the page deliberately does not assert, because nothing in this repository establishes it.
 NOT_ASSERTED: tuple[str, ...] = (
-    "Which organizations the rule applies to.",
+    "Which organizations the rule applies to, or which are outside it.",
     "What each of the new APIs must do, or which implementation guides satisfy it.",
-    "The compliance date of any individual API.",
+    "Which payers may seek an extension, exemption or exception to those dates.",
     "Whether a field listed below is required by the rule. The fields are the ones this project "
     "already reads for SMART Backend Services and Bulk Data, because those are what its "
     "existing app-to-server block reports; none of them is mapped here to a requirement.",
@@ -364,6 +390,9 @@ def _claims_table() -> str:
             f'<a href="{REPO_BLOB}/{_e(s.path)}" rel="nofollow"><code>{_e(s.path)}</code></a>'
             for s in claim.sources
         )
+        if claim.rule_source:
+            rule = f'<a href="{_e(claim.rule_source)}" rel="nofollow">the rule text</a>'
+            sources = f"{sources}; {rule}" if sources else rule
         lines.append(
             f"<tr><td>{_e(claim.text)}</td><td>{_e(claim.status)}</td><td>{sources}</td></tr>"
         )
@@ -455,10 +484,10 @@ failure.</li>
 </div></div>
 {data}
 <h2>What this page says about the regulation</h2>
-<p>These statements are the only ones on this page about the rule. Each is taken from this
-project's own documents. Where the status says the rule text has not been checked, that is
-literal: this repository does not cite or retain the Federal Register notice or the eCFR text,
-so the statement is the project's, not a quotation of the rule.</p>
+<p>These statements are the only ones on this page about the rule. The status column says
+how each was checked. A statement marked as checked was read against the Federal Register text
+on the date shown; a statement that is this project's own rule is not a claim about the rule at
+all. This repository does not retain the rule text.</p>
 {_claims_table()}
 <h2>What this page does not assert</h2>
 <ul>{not_asserted}</ul>
@@ -480,3 +509,22 @@ endpoint, or fetch its two public files yourself.</p>
         body=body,
         priority="0.6",
     )
+
+
+def verification_problems(claims: Sequence[Claim] = CLAIMS) -> list[str]:
+    """What is wrong with how ``claims`` say they were checked; empty when nothing is.
+
+    A claim is verified exactly when it carries the rule source, and a claim that carries the
+    rule source says so in its status, so neither the marker nor the citation can stand alone.
+    """
+    problems: list[str] = []
+    for claim in claims:
+        if claim.status == VERIFIED and claim.rule_source != RULE_SOURCE:
+            problems.append(f"{claim.claim_id}: marked verified without the rule source")
+        if claim.rule_source and claim.status != VERIFIED:
+            problems.append(f"{claim.claim_id}: cites the rule source but is not marked verified")
+        if claim.status not in {PROJECT_RULE, VERIFIED, UNVERIFIED}:
+            problems.append(f"{claim.claim_id}: unknown status")
+        if not claim.sources and not claim.rule_source:
+            problems.append(f"{claim.claim_id}: no source at all")
+    return problems

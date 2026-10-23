@@ -403,8 +403,9 @@ could not be read, not retrieved. It also groups the endpoints by the software n
 CapabilityStatement declares. It is not a grade and not a compliance determination, it changes no
 grade, and it does not grade the APIs CMS-0057-F adds, which are not in force yet. Every sentence
 it says about the regulation is a closed list in `src/fhir_scorecard/readiness.py`, each with the
-words in this repository that support it, and each marked as unverified against the rule text,
-because this repository does not cite or retain that text
+words in this repository that support it. The statements about what the rule adds and when were
+read against the Federal Register text (document 2024-00895) on 2026-10-22 and are marked so;
+the rule text itself is not retained here
 ([ADR 0009](docs/adr/0009-readiness-report-regulatory-statements.md)).
 
 Each record also carries the endpoint's declaration timeline: every recorded change to what its

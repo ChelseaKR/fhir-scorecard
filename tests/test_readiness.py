@@ -12,6 +12,7 @@ Four properties are held from the outside rather than by reading the module:
 
 from __future__ import annotations
 
+import dataclasses
 import html
 import json
 import re
@@ -116,33 +117,64 @@ def _normalized(path: str) -> str:
 def test_every_claim_is_supported_by_words_still_present_in_the_file_it_names() -> None:
     assert readiness.CLAIMS
     for claim in readiness.CLAIMS:
-        assert claim.sources, claim.claim_id
+        assert claim.sources or claim.rule_source, claim.claim_id
         for source in claim.sources:
             assert (ROOT / source.path).is_file(), f"{claim.claim_id}: {source.path}"
             assert source.quote in _normalized(source.path), (claim.claim_id, source)
 
 
-def test_no_claim_is_presented_as_verified_against_the_rule_text() -> None:
-    """The repository does not cite or retain the rule, so nothing about the rule may say it was
-    checked against it. A claim is either this project's own rule or marked unverified."""
-    for claim in readiness.CLAIMS:
-        assert claim.status in {readiness.PROJECT_RULE, readiness.UNVERIFIED}
-    regulatory = [c for c in readiness.CLAIMS if "CMS-0057-F adds" in c.text or "dates" in c.text]
-    assert regulatory
-    assert all(c.status == readiness.UNVERIFIED for c in regulatory)
+def test_verified_claims_carry_the_rule_source_and_nothing_else_is_marked_verified() -> None:
+    """A claim is marked verified only with the citation it was read against. The two statements
+    about what the rule adds and when are the ones that were read against the rule text."""
+    assert readiness.verification_problems() == []
+    by_id = {c.claim_id: c for c in readiness.CLAIMS}
+    for claim_id in ("apis", "date", "operational"):
+        assert by_id[claim_id].status == readiness.VERIFIED
+        assert by_id[claim_id].rule_source == readiness.RULE_SOURCE
+    for claim_id in ("ungraded", "no-determination", "listing"):
+        assert by_id[claim_id].status == readiness.PROJECT_RULE
+        assert by_id[claim_id].rule_source == ""
+    assert "2024-00895" in readiness.VERIFIED
+    assert readiness.VERIFIED_ON in readiness.VERIFIED
+    assert "2024-00895" in readiness.RULE_SOURCE
 
 
-def test_the_repository_does_not_cite_the_rule_text_so_the_unverified_status_is_true() -> None:
-    """If a primary source for CMS-0057-F is ever cited here, this fails and the status words
-    and the claims should be revisited against it."""
-    primary = re.compile(
-        r"federalregister\.gov|ecfr\.gov|cms\.gov/(?:newsroom|files)[^ ]*0057|cms-0057-f[^ ]*\.pdf",
-        re.IGNORECASE,
+def test_negative_control_a_marker_without_its_source_is_caught() -> None:
+    """Sabotage each way the marker can be made dishonest, assert the sabotage applied, and
+    assert the check names it. A check that finds nothing in the sabotaged list proves nothing."""
+    claims = list(readiness.CLAIMS)
+    index = next(i for i, c in enumerate(claims) if c.claim_id == "apis")
+    stripped = dataclasses.replace(claims[index], rule_source="")
+    assert stripped != claims[index]
+    assert any("apis" in p for p in readiness.verification_problems([stripped]))
+    inflated = dataclasses.replace(
+        next(c for c in claims if c.claim_id == "ungraded"), rule_source=readiness.RULE_SOURCE
     )
-    for path in ("README.md", "ROADMAP.md", "docs/SAMPLING-FRAME.md", "CONTRIBUTING.md"):
-        assert not primary.search(_normalized(path)), path
-    for cohort in (ROOT / "data" / "cohorts").glob("*.json"):
-        assert not primary.search(cohort.read_text(encoding="utf-8")), cohort.name
+    assert inflated.rule_source
+    assert any("ungraded" in p for p in readiness.verification_problems([inflated]))
+    bare = dataclasses.replace(
+        next(c for c in claims if c.claim_id == "operational"), rule_source=""
+    )
+    assert not bare.sources and not bare.rule_source
+    assert any("operational" in p for p in readiness.verification_problems([bare]))
+    unknown = dataclasses.replace(claims[index], status="Checked, trust us.")
+    assert unknown.status != claims[index].status
+    assert any("unknown status" in p for p in readiness.verification_problems([unknown]))
+
+
+def test_the_rule_dates_the_page_states_match_what_was_read_in_the_rule() -> None:
+    """The rule (document 2024-00895) says API compliance is "by January 1, 2027" for MA
+    organizations and state Medicaid and CHIP FFS programs, and the rating period or plan year
+    beginning on or after it for the rest; and the prior authorization process provisions start
+    January 1, 2026. The old text said the dates were "in January 2027", which the rating-period
+    and plan-year wording does not support."""
+    by_id = {c.claim_id: c for c in readiness.CLAIMS}
+    date, operational = by_id["date"].text, by_id["operational"].text
+    assert "January 1, 2027" in date and "rating period or plan year" in date
+    assert "January 1, 2026" in operational
+    assert "in January 2027" not in text_of(build_page().body)
+    old = "Their compliance dates are in January 2027."
+    assert old not in text_of(build_page().body)
 
 
 def test_every_sentence_naming_the_rule_is_a_claim_or_a_neutral_title() -> None:
@@ -185,13 +217,31 @@ def test_the_page_says_it_is_not_a_determination_and_not_a_grade() -> None:
         assert forbidden not in body.lower(), forbidden
 
 
+def _scrub_allowed(body: str) -> str:
+    """Remove the run date and the listed claims and their statuses, the only places a year may
+    appear."""
+    allowed = [AS_OF, readiness.RULE_SOURCE, readiness.VERIFIED, readiness.VERIFIED_ON]
+    allowed += [c.text for c in readiness.CLAIMS] + [c.status for c in readiness.CLAIMS]
+    for item in sorted(allowed, key=len, reverse=True):
+        body = body.replace(html.unescape(item), "")
+    return body
+
+
 def test_no_date_appears_that_was_not_passed_in_or_quoted() -> None:
     body = text_of(build_page().body)
-    scrubbed = body.replace(AS_OF, "").replace("January 2027", "")
+    scrubbed = _scrub_allowed(body)
     assert not re.findall(r"\b(?:19|20)\d{2}\b", scrubbed)
     assert not re.search(
         r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d", scrubbed
     )
+
+
+def test_negative_control_the_date_check_sees_a_stray_year() -> None:
+    body = text_of(build_page().body)
+    assert re.findall(r"\b(?:19|20)\d{2}\b", body)  # the unscrubbed page does carry years
+    sabotaged = body + " Enforcement begins in 2031."
+    assert sabotaged != body
+    assert re.findall(r"\b(?:19|20)\d{2}\b", _scrub_allowed(sabotaged)) == ["2031"]
 
 
 # --- the counts ---

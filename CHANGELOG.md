@@ -72,6 +72,12 @@ Merged changes land here until the next tag.
 - **The compliance report bundle's top tier covers up to 100 endpoints, up from 70.** The plan key
   is renamed `bundle_70` to `bundle_100`; the price stays $499 and the tier stays closed
   (`paymentsAvailable` is still false). No Stripe price existed, so none was migrated.
+- **The readiness report's statements about the rule were read against the rule text.** The
+  claims about which APIs CMS-0057-F adds and when are marked as checked against Federal Register
+  document 2024-00895 on 2026-10-22. The compliance date now reads as the rule does (January 1,
+  2027, or the rating period or plan year beginning on or after it), the January 1, 2026
+  operational provisions are stated, and a sentence in `docs/compliance-bundle-plan.md` that
+  listed the Provider Directory API among the additions is corrected.
 - **The EHR kind is labeled "EHR vendor APIs and sandboxes".** Four of the new entries are
   production endpoints that a vendor prints for patient-facing apps, so "sandboxes" no longer
   described the group.

@@ -42,9 +42,10 @@ payers to report their API endpoints for CMS to centralize; no public payer endp
 compliance dashboard exists from CMS today.
 
 **The buyer.** Real compliance dates exist and are binding: the Patient Access API has been
-required since CMS-9115-F (2021); CMS-0057-F adds Provider Directory, Payer-to-Payer, and Prior
-Authorization API obligations with provisions phasing in through January 1, 2026 and 2027, plus a
-new requirement that impacted payers (MA organizations, state Medicaid/CHIP agencies, Medicaid
+required since CMS-9115-F (2021); CMS-0057-F adds Provider Access, Payer-to-Payer, and Prior
+Authorization API obligations with provisions phasing in through January 1, 2026 and 2027 (the
+Provider Directory API is not one of the additions: CMS-9115-F already required it of MA
+organizations and Medicaid and CHIP programs), plus a new requirement that impacted payers (MA organizations, state Medicaid/CHIP agencies, Medicaid
 managed care plans, CHIP managed care entities, and QHP issuers on the FFEs) report Patient Access
 API usage metrics to CMS annually. Enforcement runs through each program's existing authority
 (civil monetary penalties are possible for QHP issuers and MA organizations). The realistic buyer

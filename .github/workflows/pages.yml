@@ -22,6 +22,14 @@ on:
   schedule:
     - cron: "17 14 * * *" # daily; two requests per registry endpoint per probing vantage
   workflow_dispatch:
+    inputs:
+      record_grade_history:
+        description: >-
+          Record the letter this run publishes in data/grade-history.json on the
+          capability-history branch (docs/adr/0008-grade-history.md). Default off; the
+          repository variable GRADE_HISTORY_RECORDING=true turns it on for scheduled runs too.
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -75,6 +83,14 @@ jobs:
     if: always() # publish from whatever vantages did report
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # The one switch for grade-history recording (ADR 0008). OFF unless the repository variable
+      # GRADE_HISTORY_RECORDING is exactly "true" or this run was dispatched with
+      # record_grade_history ticked. An unset variable, a scheduled run with no variable and a
+      # dispatch with the box clear all evaluate to "false", so merging this change records nothing.
+      # It is read by the three steps below and by nothing in the probe job, which grades one
+      # vantage each and must never write the record.
+      RECORD_GRADE_HISTORY: ${{ (vars.GRADE_HISTORY_RECORDING == 'true' || inputs.record_grade_history == true) && 'true' || 'false' }}
     permissions:
       contents: write # persists data/history.json so availability accrues across runs
     steps:
@@ -130,6 +146,30 @@ jobs:
           else
             echo "::notice title=seeding history::$HISTORY_BRANCH does not exist yet; this run seeds it from the copy committed on main"
           fi
+      - name: Restore grade history from its own branch
+        # Only when recording is switched on. The same rule as the step above: this must be the
+        # real prior record or the run stops. A branch that exists without grade-history.json is
+        # a first run (the record starts today and says nothing about earlier days); a file that
+        # exists and cannot be read stops the run, because starting a new record over it would
+        # destroy part of an append-only one.
+        if: env.RECORD_GRADE_HISTORY == 'true'
+        env:
+          HISTORY_BRANCH: capability-history
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$HISTORY_BRANCH" >/dev/null 2>&1; then
+            git fetch --no-tags --depth=1 origin "$HISTORY_BRANCH"
+            if git rev-parse -q --verify "FETCH_HEAD:grade-history.json" >/dev/null; then
+              git show "FETCH_HEAD:grade-history.json" > data/grade-history.json
+              count="$(uv run python -c 'from pathlib import Path; from fhir_scorecard.grade_history import load; print(len([k for k in load(Path("data/grade-history.json")) if k != "_meta"]))')"
+              echo "restored grade history for $count endpoints from $HISTORY_BRANCH"
+            else
+              echo "::notice title=first grade-history run::$HISTORY_BRANCH has no grade-history.json; this run starts the record"
+            fi
+          else
+            echo "::notice title=first grade-history run::$HISTORY_BRANCH does not exist yet; this run starts the record"
+          fi
       - name: Grade and reconcile across vantages
         # This job used to make its own live probe under "github-actions/ubuntu-latest", the
         # same label the ubuntu probe artifact already carried, and reconcile() did not dedupe:
@@ -143,12 +183,20 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
+          # This is the publishing run, the only one that may pass --grade-history. Empty unless
+          # RECORD_GRADE_HISTORY is "true", in which case a run without the flag is byte-identical
+          # to one before ADR 0008.
+          recording=()
+          if [ "$RECORD_GRADE_HISTORY" = "true" ]; then
+            recording=(--grade-history data/grade-history.json)
+          fi
           peers=(probes/*.json)
           if [ ${#peers[@]} -gt 0 ]; then
             uv run python -m fhir_scorecard.cli grade \
               --registry data/registry.json \
               --out site \
               --origin "https://fhir.chelseakr.com" \
+              "${recording[@]}" \
               --from-probes \
               --probes-in "${peers[@]}"
           else
@@ -157,6 +205,7 @@ jobs:
               --registry data/registry.json \
               --out site \
               --origin "https://fhir.chelseakr.com" \
+              "${recording[@]}" \
               --vantage "github-actions/ubuntu-latest"
           fi
       - name: "Audit the built site: contract, accessibility, weight"
@@ -194,19 +243,42 @@ jobs:
         run: |
           set -euo pipefail
           blob="$(git hash-object -w data/history.json)"
+          # grade-history.json rides in the same commit, only when recording is on. When it is off
+          # the branch's existing copy (if any) is carried into the new tree untouched, so
+          # switching recording off never deletes the record.
+          grade_blob=""
+          if [ "$RECORD_GRADE_HISTORY" = "true" ]; then
+            grade_blob="$(git hash-object -w data/grade-history.json)"
+          fi
           parent=""
+          unchanged=true
           if git ls-remote --exit-code --heads origin "$HISTORY_BRANCH" >/dev/null 2>&1; then
             git fetch --no-tags --depth=1 origin "$HISTORY_BRANCH"
             parent="$(git rev-parse FETCH_HEAD)"
             # -q --verify so a branch that somehow lacks the file records a fresh
             # observation instead of wedging the publish behind a manual fix.
             previous="$(git rev-parse -q --verify "FETCH_HEAD:history.json" || true)"
-            if [ "$previous" = "$blob" ]; then
+            previous_grade="$(git rev-parse -q --verify "FETCH_HEAD:grade-history.json" || true)"
+            if [ "$previous" != "$blob" ]; then
+              unchanged=false
+            fi
+            if [ "$RECORD_GRADE_HISTORY" = "true" ]; then
+              if [ "$previous_grade" != "$grade_blob" ]; then
+                unchanged=false
+              fi
+            else
+              grade_blob="$previous_grade"
+            fi
+            if [ "$unchanged" = "true" ]; then
               echo "no capability drift or availability change to record"
               exit 0
             fi
           fi
-          tree="$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)"
+          entries="$(printf '100644 blob %s\thistory.json\n' "$blob")"
+          if [ -n "$grade_blob" ]; then
+            entries="$(printf '%s\n100644 blob %s\tgrade-history.json\n' "$entries" "$grade_blob")"
+          fi
+          tree="$(printf '%s\n' "$entries" | git mktree)"
           message="chore: record capability drift observations ($(date -u +%F))"
           if [ -n "$parent" ]; then
             commit="$(git commit-tree "$tree" -p "$parent" -m "$message")"

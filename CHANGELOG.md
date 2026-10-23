@@ -21,6 +21,11 @@ Merged changes land here until the next tag.
   `record_grade_history` (default unticked), so merging this changes nothing live. Switching it
   off carries the existing record forward. Steps, what is stored and a size estimate (assumed):
   `docs/grade-history-recording.md`.
+- **An owner pack for opening the paid tier (`docs/tier-owner-pack/`).** Click-by-click setup of
+  a second Stripe account, the product, prices, Payment Links and webhook as `stripe-objects.json`,
+  the 28 Terraform resources and the order to apply them, the three SSM secrets and every other
+  name the code expects, the checks before flipping `paymentsAvailable`, and a rollback. Nothing
+  in it has been applied, and `paymentsAvailable` is still false.
 - **Twenty-six large health systems in the Provider and health system APIs kind.** Kaiser
   Permanente (Southern California), Providence (Washington and Montana), Trinity Health, Atrium
   Health, Sutter Health, Baylor Scott & White, Texas Health Resources, Cleveland Clinic, Mass
@@ -49,6 +54,10 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **ADR 0008 (grade history) is accepted, 2026-10-22, and recording is still off.** The ADR, the
+  README row and the roadmap paragraph now say accepted instead of proposed. The wiring is in
+  `pages.yml` behind the repository variable `GRADE_HISTORY_RECORDING`, which defaults to off, so
+  no grade is recorded until the variable is set.
 - **The compliance report bundle's top tier covers up to 100 endpoints, up from 70.** The plan key
   is renamed `bundle_70` to `bundle_100`; the price stays $499 and the tier stays closed
   (`paymentsAvailable` is still false). No Stripe price existed, so none was migrated.

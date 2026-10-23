@@ -2,9 +2,14 @@
 
 ## Status
 
-Proposed - 2026-10-17. Pending the maintainer's sign-off. The code is merged-ready and inert:
-nothing in the daily workflow passes the flag, so accepting this ADR is what turns recording on.
-Rejecting it means removing one module, one flag and one test file.
+Accepted - 2026-10-22. Proposed 2026-10-17. The maintainer accepted it on the condition the
+Enabling it section already states: the flag is passed on the publishing run only, and the
+`probe` jobs never write the record. The code is merged, and so is the wiring in
+`.github/workflows/pages.yml`, behind one switch: the repository variable
+`GRADE_HISTORY_RECORDING`, which defaults to off. Acceptance alone does not turn recording on:
+nothing is recorded until that variable is set to `true`, and no grade has been recorded as of
+this status line. Recording starts on the first publishing run after the variable is set, and
+not before.
 
 ## Context
 
@@ -85,8 +90,8 @@ comparison nobody made.
 
 ## Enabling it
 
-Accepting this ADR needs a workflow change in `.github/workflows/pages.yml`, which this change
-deliberately does not make. In the `grade` job:
+Acceptance needed a workflow change in `.github/workflows/pages.yml`. It is made, and it sits
+behind a switch that defaults to off. In the `grade` job it does three things:
 
 1. Restore `grade-history.json` from the `capability-history` branch next to `history.json`,
    treating "branch exists but file absent" as a first run and an unreadable file as a failure,
@@ -99,8 +104,18 @@ deliberately does not make. In the `grade` job:
 `tests/test_workflow_shell_safety.py` and `tests/test_live_integrity_pending_publish.py` read
 these workflows, so the change needs those to stay green.
 
+The switch is `RECORD_GRADE_HISTORY`, a job-level variable that is `true` only when the
+repository variable `GRADE_HISTORY_RECORDING` is exactly `true` or a manual run ticks
+`record_grade_history` (default unticked). Setting the repository variable is the owner's step
+and is what starts the record. How to turn it on and off: `docs/grade-history-recording.md`.
+
 ## Consequences
 
+- Accepted is not enabled. The wiring exists in `pages.yml` behind `GRADE_HISTORY_RECORDING`,
+  which defaults to off. Until that repository variable is set to `true`, the record does not
+  exist and every statement that the site or the repository keeps no grade history stays true.
+  The decision to enable it is made; the date it starts is the date of the first publishing run
+  after the variable is set.
 - Once enabled, "which endpoints changed letter this week" becomes answerable from a static file,
   starting on the day the first row is written and not before.
 - Until enabled, the flag is dead code on the daily path; its behaviour is covered by tests that

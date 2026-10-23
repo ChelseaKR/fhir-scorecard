@@ -1,2 +1,3 @@
 # A Stripe-key-shaped fixture string in tests/test_tier_owner_pack.py, used by a negative control that checks the secret-pattern test catches a pasted key. It is not a key.
 41bcfbe5ac0e985d698633de980310fe59b2ca0e:tests/test_tier_owner_pack.py:stripe-access-token:158
+2a37f6b56e893abe3f575fe2bf3f3bb59be92bbe:tests/test_tier_owner_pack.py:stripe-access-token:158

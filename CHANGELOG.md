@@ -14,6 +14,13 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **The README no longer says no public monitor covers the payer side.** ONC's Lantern
+  names "Payer endpoints" and a "Medicaid state endpoint file" among its sources, and its
+  2026-10-22 download carries 65 Payer and 36 State Medicaid rows. The README now names Lantern,
+  says what it publishes and what its pages do not (a letter grade), and states the narrower
+  difference with the exact-URL overlap counts and read dates; `docs/compliance-bundle-plan.md`
+  carries a dated correction. `tests/test_lantern_claim.py` fails if the retired sentence returns
+  without that correction.
 - **The sitemap lists pages only, and dates the ones it can.** The 147 Atom `feed.xml` files
   are no longer sitemap entries (they stay on disk, stay linked through `rel="alternate"`, and
   robots rules are unchanged); `audit-site` now reports a feed or any other non-HTML file in

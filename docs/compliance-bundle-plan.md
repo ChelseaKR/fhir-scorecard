@@ -26,16 +26,18 @@ Certified Health IT Product List, i.e. **ONC-certified EHR vendor / provider-sid
 though its dashboard does carry a "Payer" source tag. It is a monitoring and analytics dashboard:
 availability, adoption statistics, and CapabilityStatement validation checkmarks. **It does not
 publish letter grades, prioritized findings, or spec-cited compliance reports.** This registry's
-subject is the other side of the market entirely: payer Patient Access and Provider Directory
-APIs under the CMS Interoperability and Patient Access Rule (`data/cohorts/*-marketplace.json`,
-the `payer` and `payer_provider_directory` kinds -- 70 of the registry's 81 endpoints when this was
-checked, 77 of 88 on 2026-09-18, 83 of 125 on 2026-10-21). README's
-own "How this relates to Inferno and Lantern" section already states this: "Lantern (ONC)
-monitors FHIR endpoints of certified EHRs on the provider side. This project's target registry is
-the payer side, which has no equivalent public monitor." Verified independently for this task via
-Lantern's own documentation and GitHub README (`onc-healthit/lantern-back-end`) before building
-anything: the finding holds. **Genuinely differentiated, not redundant with a free government
-tool.**
+subject is payer Patient Access and Provider Directory APIs under the CMS Interoperability and
+Patient Access Rule (`data/cohorts/*-marketplace.json`, the `payer` and
+`payer_provider_directory` kinds -- 70 of the registry's 81 endpoints when this was checked, 77 of
+88 on 2026-09-18, 83 of 125 on 2026-10-21). **Correction, 2026-10-23:** this section first said
+the README's "How this relates to Inferno and Lantern" section already states that the payer side
+"has no equivalent public monitor". That sentence was wrong and has been removed from the README:
+Lantern's data-sources document names "Payer endpoints" and a "Medicaid state endpoint file"
+among its lists, and its 2026-10-22 download carries 65 Payer rows and 36 State Medicaid rows.
+What survives is narrower: Lantern's pages and download carry no letter grade, and compared by
+exact base URL, none of this registry's 39 payer Provider Directory endpoints and 9 of its 44
+payer Patient Access endpoints appear in that download. The paid-tier plausibility check below
+rests on that narrower difference, not on an absence of any public monitor.
 
 **CMS itself has no equivalent live tool.** CMS is only *proposing* (CMS-0062-P) to require
 payers to report their API endpoints for CMS to centralize; no public payer endpoint directory or

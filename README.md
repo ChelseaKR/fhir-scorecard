@@ -185,10 +185,31 @@ the publisher declined to declare. Same score, no invented claim.
 - **Inferno** (ONC) is a conformance *test kit* run against a server you control, primarily for
   certification. This project runs no test suites and asserts no certification status; it grades
   the public operational surface of endpoints in the wild.
-- **Lantern** (ONC) monitors FHIR endpoints of *certified EHRs* on the provider side. This
-  project's target registry is the payer side, which has no equivalent public monitor.
+- **Lantern** (ONC, [lantern.healthit.gov](https://lantern.healthit.gov/)) describes itself as
+  "an open source tool developed by the Office of the National Coordinator for Health Information
+  Technology (ONC) and Mettle Solutions, LLC. that monitors and provides analytics about the
+  availability and adoption of FHIR API service base URLs (endpoints) across healthcare
+  organizations in the United States." Its data-sources document says most of its endpoint lists
+  come from the Certified Health IT Product List (CHPL), names "Payer endpoints" and a "Medicaid
+  state endpoint file" among the other lists, and says Lantern "queries its list of known FHIR
+  endpoints once every 24 hours." Its daily endpoint download is free as CSV. The download of
+  2026-10-22 had 96,972 rows: 96,831 sourced from CHPL, 65 labeled Payer, 40 Other and 36 State
+  Medicaid. 58 of the 65 Payer rows come from one source list (`patient360.anthem.com`). The
+  Lantern pages and download read on 2026-10-23 report validation results by rule name and
+  carry no letter grade. Lantern is therefore a public monitor that already includes some payer
+  endpoints, and this project does not claim otherwise.
+  What this project adds is narrower: it grades payer Patient Access and payer Provider Directory
+  endpoints with a letter, spec-cited findings and a plain-language explanation, publishes a
+  "not observed" state instead of a failing grade, and has an evidence page for each endpoint.
+  Compared by exact base URL against the 2026-10-22 download, 9 of this registry's 44 payer
+  Patient Access endpoints and none of its 39 payer Provider Directory endpoints appear in
+  Lantern's list; that is a statement about the lists on that date, not about Lantern's
+  quality. Sources, all read 2026-10-23: `https://lantern.healthit.gov/?tab=about_tab`,
+  `https://lantern.healthit.gov/Lantern_Data_Sources_And_Algorithms.pdf` and
+  `https://lantern.healthit.gov/api/daily/download`.
 
-Complementary, not competing. If you need conformance testing, use Inferno.
+Complementary, not competing. If you need conformance testing, use Inferno. If you want the
+government's own daily monitor of FHIR endpoints, use Lantern.
 
 ## Registry honesty
 

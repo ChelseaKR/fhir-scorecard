@@ -1,0 +1,73 @@
+{
+  "_readme": "The Stripe objects the compliance report bundle needs, exactly as scripts/stripe-setup.sh creates them. Nothing here has been applied. Create them either by running that script (docs/compliance-bundle-owner-steps.md, section 2) or by hand from this file in the Dashboard. Amounts are in cents. Do the same in test mode first, then in live mode: object ids differ per mode.",
+  "account": {
+    "public_business_name": "FHIR Scorecard",
+    "statement_descriptor": "FHIR SCORECARD",
+    "website": "https://fhir.chelseakr.com",
+    "terms_of_service_url": "https://fhir.chelseakr.com/bundle/trust/",
+    "privacy_policy_url": "https://fhir.chelseakr.com/privacy/",
+    "support_email": "OWNER_CHOOSES"
+  },
+  "product": {
+    "name": "FHIR Scorecard compliance report bundle",
+    "description": "Branded, self-contained FHIR endpoint compliance evidence reports for the endpoints you name, delivered as one archive. Each endpoint's own evidence page stays free.",
+    "tax_code": null
+  },
+  "prices": [
+    {
+      "plan": "bundle_15",
+      "nickname": "bundle_15",
+      "currency": "usd",
+      "unit_amount": 24900,
+      "type": "one_time",
+      "page_label": "One archive, up to 15 endpoints"
+    },
+    {
+      "plan": "bundle_100",
+      "nickname": "bundle_100",
+      "currency": "usd",
+      "unit_amount": 49900,
+      "type": "one_time",
+      "page_label": "One archive, up to 100 endpoints"
+    }
+  ],
+  "payment_links": [
+    {
+      "plan": "bundle_15",
+      "line_item_quantity": 1,
+      "after_completion_redirect_url": "https://fhir.chelseakr.com/bundle/setup/?session_id={CHECKOUT_SESSION_ID}",
+      "consent_collection_terms_of_service": "required",
+      "custom_text_submit_message": "Delivery, refund, and data terms: https://fhir.chelseakr.com/bundle/trust/",
+      "metadata": { "plan": "bundle_15" }
+    },
+    {
+      "plan": "bundle_100",
+      "line_item_quantity": 1,
+      "after_completion_redirect_url": "https://fhir.chelseakr.com/bundle/setup/?session_id={CHECKOUT_SESSION_ID}",
+      "consent_collection_terms_of_service": "required",
+      "custom_text_submit_message": "Delivery, refund, and data terms: https://fhir.chelseakr.com/bundle/trust/",
+      "metadata": { "plan": "bundle_100" }
+    }
+  ],
+  "restricted_keys": [
+    {
+      "name": "fhir-setup-temp",
+      "lifetime": "delete right after scripts/stripe-setup.sh finishes, once per mode",
+      "permissions": { "Products": "Write", "Prices": "Write", "Payment Links": "Write", "everything else": "None" }
+    },
+    {
+      "name": "fhir-bundle-lambda",
+      "lifetime": "kept; its value goes to SSM as stripe-restricted-key",
+      "permissions": { "Checkout Sessions": "Read", "everything else": "None" }
+    }
+  ],
+  "webhook": {
+    "url_source": "terraform output webhook_url",
+    "events": ["checkout.session.completed", "checkout.session.async_payment_succeeded"],
+    "secret_goes_to": "SSM parameter stripe-webhook-secret"
+  },
+  "not_created": [
+    "refresh_qtr and refresh_yr prices: the quarterly refresh plans are not sold and Terraform refuses a price id for either",
+    "any customer, subscription, coupon, tax rate or invoice"
+  ]
+}

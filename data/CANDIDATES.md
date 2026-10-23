@@ -142,7 +142,7 @@ federally-facilitated exchanges and Covered California is state-based, as the ni
 says.* That is the only obligation claimed anywhere in this work: California's Data
 Exchange Framework runs through the DSA and QHIOs and requires none of these surfaces, and
 CMS-0057-F's Provider Access, Payer-to-Payer, and Prior Authorization APIs are not required until
-January 2027 and are not graded.
+January 1, 2027 and are not graded.
 
 **Eight of the 27 publish a base URL that answers. Eleven endpoints entered the registry.**
 

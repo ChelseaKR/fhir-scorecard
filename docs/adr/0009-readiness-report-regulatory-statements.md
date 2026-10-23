@@ -55,3 +55,18 @@ each API must do, the date of any individual API, and whether any field listed i
 - The disagreement between `docs/compliance-bundle-plan.md` and the other documents about which
   API the rule adds is not resolved here. This page uses only what `README.md`,
   `docs/SAMPLING-FRAME.md` and the cohort notes agree on.
+
+## Update - 2026-10-22: the rule text was read
+
+The full text of Federal Register document 2024-00895 (89 FR 8758, published 2024-02-08) and CMS's
+fact sheet were read against the claims. Three statements are now marked as checked, each with the
+citation: the three APIs the rule adds; the API dates (January 1, 2027 for MA organizations and
+state Medicaid and CHIP FFS programs, the rating period or plan year beginning on or after it for
+the rest); and the January 1, 2026 start of the operational prior authorization provisions. The old
+wording "in January 2027" was narrower than the rule and is replaced. The rule says the Provider
+Directory API was required earlier, by CMS-9115-F, so `docs/compliance-bundle-plan.md` no longer
+lists it among the additions. The rule text is still not retained in the repository, so a claim is
+verified by citation and date and not by a hash; retaining it remains a separate change. The
+page still asserts nothing about which organizations are in or out of scope or who may seek an
+extension, exemption or exception. The date check now allows a year only inside a listed claim or
+its status.

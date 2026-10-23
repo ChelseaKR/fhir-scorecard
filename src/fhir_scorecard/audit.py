@@ -16,8 +16,9 @@ is what the rule cites:
   ``WebAPI`` / ``Organization`` on endpoint pages"*.
 * ROADMAP phase 4: *"no orphan pages"*.
 * The feeds (#101) are published as a subscribable artifact, so they are held to the same
-  shape: every feed the build wrote is listed in the sitemap, reads as an Atom feed, carries
-  no two entries with one id, and links only at files this build wrote. Feeds are discovered
+  shape: every feed the build wrote reads as an Atom feed, carries no two entries with one
+  id, and links only at files this build wrote, and none of them is listed in the sitemap,
+  which lists pages (a feed is found by autodiscovery, not indexed). Feeds are discovered
   by the Atom namespace rather than by a filename, and every ``href`` a page points feed
   autodiscovery at must be one of the feeds found - so a generator that stopped writing feeds,
   or started writing something that is not one, cannot leave this audit examining nothing and
@@ -42,6 +43,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -61,7 +63,10 @@ REQUIRED_JSONLD_FIELDS: dict[str, tuple[str, ...]] = {
 #: asserts, so a new rule cannot ship without a documented name.
 FINDING_CODES: dict[str, str] = {
     "PAGE_MISSING_FROM_SITEMAP": "a built page the sitemap does not list",
-    "FEED_MISSING_FROM_SITEMAP": "a built feed the sitemap does not list",
+    "FEED_IN_SITEMAP": "a feed listed in the sitemap, which lists indexable pages only",
+    "SITEMAP_ENTRY_NOT_HTML": "a sitemap entry that addresses a file other than an HTML page",
+    "SITEMAP_LASTMOD_INVALID": "a sitemap lastmod that is not a real YYYY-MM-DD date",
+    "SITEMAP_LASTMOD_FUTURE": "a sitemap lastmod later than today",
     "FEED_UNPARSEABLE": "a feed file that is not readable as an Atom feed",
     "FEED_ENTRY_INCOMPLETE": "a feed entry missing an element Atom requires of every entry",
     "FEED_ENTRY_ID_DUPLICATED": "two entries in one feed sharing an id",
@@ -238,7 +243,7 @@ def feed_paths(root: Path) -> list[str]:
 
     A separate walk from :func:`page_paths` because a feed is a file and a page is a directory,
     and the two contracts differ: a page must be reachable by internal links, a feed must be
-    listed in the sitemap and every entry in it must address something the build wrote.
+    kept out of the sitemap, and every entry in it must address something the build wrote.
 
     ``sitemap.xml`` is an XML file and is not in here, because it does not carry the Atom
     namespace. A file that carries it and is malformed *is* in here, and is reported as
@@ -298,6 +303,9 @@ def _normalize(path: str) -> str:
 
 
 _LOC = re.compile(r"<loc>(.*?)</loc>", re.DOTALL)
+_URL = re.compile(r"<url>(.*?)</url>", re.DOTALL)
+_LASTMOD = re.compile(r"<lastmod>(.*?)</lastmod>", re.DOTALL)
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def _sitemap_locs(root: Path) -> list[str] | None:
@@ -308,6 +316,33 @@ def _sitemap_locs(root: Path) -> list[str] | None:
     if "<urlset" not in text:
         return None
     return [loc.strip() for loc in _LOC.findall(text)]
+
+
+def _sitemap_lastmods(root: Path) -> list[tuple[str, str]]:
+    """Each ``(loc, lastmod)`` pair in the sitemap, for the entries that carry a lastmod."""
+    sitemap_file = root / "sitemap.xml"
+    if not sitemap_file.is_file():
+        return []
+    found = []
+    for entry in _URL.findall(sitemap_file.read_text(encoding="utf-8")):
+        loc, mod = _LOC.search(entry), _LASTMOD.search(entry)
+        if loc is not None and mod is not None:
+            found.append((loc.group(1).strip(), mod.group(1).strip()))
+    return found
+
+
+def _lastmod_findings(root: Path, today: str) -> list[SiteFinding]:
+    findings = []
+    for loc, mod in _sitemap_lastmods(root):
+        try:
+            real = _DATE.fullmatch(mod) is not None and date.fromisoformat(mod) is not None
+        except ValueError:
+            real = False
+        if not real:
+            findings.append(SiteFinding("SITEMAP_LASTMOD_INVALID", "sitemap.xml", f"{loc}: {mod}"))
+        elif mod > today:
+            findings.append(SiteFinding("SITEMAP_LASTMOD_FUTURE", "sitemap.xml", f"{loc}: {mod}"))
+    return findings
 
 
 def _page_is_noindex(root: Path, page: str) -> bool:
@@ -352,6 +387,8 @@ def _check_sitemap(root: Path, origin: str, pages: list[str]) -> list[SiteFindin
         target = _resolve(loc, "", origin)
         if target is None or not (root / target).is_file():
             findings.append(SiteFinding("SITEMAP_ENTRY_NOT_BUILT", "sitemap.xml", loc))
+        elif not target.endswith(".html"):
+            findings.append(SiteFinding("SITEMAP_ENTRY_NOT_HTML", "sitemap.xml", loc))
     return findings
 
 
@@ -421,7 +458,7 @@ def _check_feeds(
 ) -> list[SiteFinding]:
     """The feed half of the contract, in both directions.
 
-    Every feed the build wrote has to be listed in the sitemap and has to parse; and every
+    Every feed the build wrote has to parse and has to stay out of the sitemap; and every
     ``href`` a page points feed autodiscovery at has to be one of the feeds found. The second
     direction is the floor under the first: :func:`feed_paths` discovers by content, so a
     generator that started writing something that is not a feed would produce an empty set and
@@ -432,8 +469,8 @@ def _check_feeds(
     findings = []
     for path in feeds:
         url = f"{origin}/{path}"
-        if url not in listed:
-            findings.append(SiteFinding("FEED_MISSING_FROM_SITEMAP", path, f"{url} is not listed"))
+        if url in listed:
+            findings.append(SiteFinding("FEED_IN_SITEMAP", path, f"{url} is listed"))
         findings += _feed_findings(root, origin, path)
     known = set(feeds)
     for page, references in sorted(advertised.items()):
@@ -656,7 +693,7 @@ def _unreachable(pages: list[str], outgoing: dict[str, set[str]]) -> list[str]:
     return [page for page in pages if page not in reached]
 
 
-def audit_site(root: Path, origin: str) -> list[SiteFinding]:
+def audit_site(root: Path, origin: str, today: str | None = None) -> list[SiteFinding]:
     """Every way the built site under ``root`` breaks the contract, in a stable order.
 
     An empty list means the site satisfies every rule in :data:`FINDING_CODES`. It does not
@@ -665,7 +702,9 @@ def audit_site(root: Path, origin: str) -> list[SiteFinding]:
     pages = page_paths(root)
     if not pages:
         return [SiteFinding("SITEMAP_UNPARSEABLE", "", "no pages were built, so nothing was read")]
+    today = today or datetime.now(UTC).date().isoformat()
     findings = _check_sitemap(root, origin, pages) + _check_robots(root, origin)
+    findings += _lastmod_findings(root, today)
     outgoing: dict[str, set[str]] = {}
     advertised: dict[str, set[str]] = {}
     for page in pages:

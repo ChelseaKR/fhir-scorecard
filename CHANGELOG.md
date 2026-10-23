@@ -12,6 +12,17 @@ distribution behind it, which consumers pin by tag
 
 Merged changes land here until the next tag.
 
+### Changed
+
+- **The sitemap lists pages only, and dates the ones it can.** The 147 Atom `feed.xml` files
+  are no longer sitemap entries (they stay on disk, stay linked through `rel="alternate"`, and
+  robots rules are unchanged); `audit-site` now reports a feed or any other non-HTML file in
+  the sitemap instead of requiring feeds there. Pages that are made of recorded data carry a
+  `<lastmod>` taken from the latest recorded observation (or the retrieval date a
+  declared-capabilities page prints), never the build clock; pages with no data date carry
+  none, and `audit-site` also reports a `lastmod` that is not a real date or lies in the
+  future. Two builds of the same data write a byte-identical sitemap.
+
 ### Added
 
 - **Grade-history recording, built and off.** `pages.yml` can now restore `grade-history.json`

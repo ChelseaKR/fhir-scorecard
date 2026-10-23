@@ -708,14 +708,15 @@ def test_the_audit_examines_every_feed_the_build_wrote(site: Path) -> None:
     assert "sitemap.xml" not in feed_paths(site)
 
 
-def test_a_feed_the_sitemap_does_not_list_is_caught(site: Path) -> None:
+def test_a_feed_listed_in_the_sitemap_is_caught(site: Path) -> None:
     text = (site / "sitemap.xml").read_text(encoding="utf-8")
-    dropped = re.sub(
-        r"<url><loc>[^<]*/endpoint/cms-blue-button-2/feed\.xml</loc>.*?</url>", "", text, count=1
+    sabotaged = text.replace(
+        "</urlset>",
+        f"<url><loc>{DEFAULT_ORIGIN}/endpoint/cms-blue-button-2/feed.xml</loc></url></urlset>",
     )
-    assert dropped != text
-    (site / "sitemap.xml").write_text(dropped, encoding="utf-8")
-    assert "FEED_MISSING_FROM_SITEMAP" in _codes(site)
+    assert sabotaged != text
+    (site / "sitemap.xml").write_text(sabotaged, encoding="utf-8")
+    assert "FEED_IN_SITEMAP" in _codes(site)
 
 
 def test_a_feed_that_is_not_well_formed_is_caught(site: Path) -> None:

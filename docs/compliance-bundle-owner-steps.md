@@ -10,6 +10,10 @@ with `paymentsAvailable: false`. While any one of `paymentsAvailable`, `setup_ap
 plan's `checkout_url` is missing, `/bundle/` shows no price and no Buy link, and while any secret
 is missing the setup Lambda refuses every checkout before it reads Stripe.
 
+The folder `docs/tier-owner-pack/` adds to this checklist: the second Stripe account click by
+click, the Stripe objects as JSON, a reading of the 28 Terraform resources, every secret and name
+in one place, the checks before the flag flip, and a rollback.
+
 ## 0. Two decisions
 
 **Prices.** `data/bundle/plan.json` proposes **$249** for one archive of up to 15 endpoints and

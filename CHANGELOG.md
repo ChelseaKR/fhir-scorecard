@@ -58,6 +58,17 @@ Merged changes land here until the next tag.
   README row and the roadmap paragraph now say accepted instead of proposed. The wiring is in
   `pages.yml` behind the repository variable `GRADE_HISTORY_RECORDING`, which defaults to off, so
   no grade is recorded until the variable is set.
+- **Search-result copy for three endpoint pages, and a test that holds the limit.** The BCBS
+  Michigan provider directory, Epic sandbox and Oracle Health (Cerner) pages now have titles
+  of 60 characters or fewer and descriptions of 155 or fewer, with the grade filled in from the
+  page's own data. The BCBS page also says, once and without a link, that its grade is for the
+  developer FHIR API and not the member provider search, and the availability page defines
+  "FHIR endpoint" in one sentence. The suffix rule now drops " | FHIR Scorecard" from any title
+  that would pass 60 characters with it (it was 70), so some titles of 44 to 53 characters
+  lose the suffix. No grade, score or method changed. `tests/test_page_titles.py` fails on an
+  over-long title or description, a duplicate title, or a grade in a title that differs from
+  the page's grade; pages already over a limit are named there and the list can only shrink.
+
 - **The compliance report bundle's top tier covers up to 100 endpoints, up from 70.** The plan key
   is renamed `bundle_70` to `bundle_100`; the price stays $499 and the tier stays closed
   (`paymentsAvailable` is still false). No Stripe price existed, so none was migrated.

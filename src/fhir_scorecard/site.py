@@ -523,6 +523,60 @@ def _findings_html(card: Scorecard) -> str:
     return "".join(out)
 
 
+#: Search-result copy for the few endpoint pages measured to be cut off or mis-read in results
+#: (growth/striking-distance-2026-10-23.md). Each template carries a ``{grade}`` placeholder and
+#: nothing else that changes: the letter is filled from the card being rendered, so the title can
+#: never say a grade the page does not. A template is used only when the endpoint has a letter;
+#: an unobserved endpoint keeps the default copy, which names no grade.
+_ENDPOINT_COPY: dict[str, tuple[str, str]] = {
+    "bcbsm-provider-directory": (
+        "BCBS Michigan Provider Directory API: FHIR grade {grade}",
+        "Blue Cross Blue Shield of Michigan's public provider directory FHIR API, graded "
+        "{grade}. This is the developer API, not the member provider search.",
+    ),
+    "epic-sandbox": (
+        "Epic on FHIR sandbox: CapabilityStatement and API grade {grade}",
+        "{name} {summary}. Graded on reachability, transparency, and interoperability.",
+    ),
+    "oracle-health-open": (
+        "Oracle Health (Cerner) FHIR endpoint: open sandbox, grade {grade}",
+        "{name} {summary}. Graded on reachability, transparency, and interoperability.",
+    ),
+}
+
+#: One visible sentence on an endpoint page that a searcher is likely to misread. It restates what
+#: the page already is; it makes no claim about the publisher.
+_ENDPOINT_NOTES: dict[str, str] = {
+    "bcbsm-provider-directory": (
+        "This grade is for the developer FHIR API that the insurer publishes for its provider "
+        "directory, not for the member provider search; people looking for a doctor should use "
+        "the plan's own provider search."
+    ),
+}
+
+
+def endpoint_copy(card: Scorecard, summary: str) -> tuple[str, str]:
+    """The ``(title, description)`` for one endpoint page."""
+    unobserved = card.grade == NOT_OBSERVED
+    template = None if unobserved else _ENDPOINT_COPY.get(card.endpoint_id)
+    if template is not None:
+        title, description = template
+        fields = {"grade": card.grade, "name": card.name, "summary": summary}
+        return title.format(**fields), description.format(**fields)
+    title = (
+        f"{card.name}: FHIR endpoint not observed"
+        if unobserved
+        else f"{card.name}: FHIR API grade {card.grade}"
+    )
+    description = f"{card.name} {summary}." + (
+        ""
+        if unobserved
+        else " Public FHIR CapabilityStatement graded on "
+        "reachability, transparency, and interoperability readiness."
+    )
+    return title, description
+
+
 def endpoint_page(
     card: Scorecard,
     base_url: str,
@@ -551,6 +605,9 @@ def endpoint_page(
     """
     kind_label = KIND_LABELS.get(card.kind, card.kind)
     summary = _status_words(card)
+    title, description = endpoint_copy(card, summary)
+    note = _ENDPOINT_NOTES.get(card.endpoint_id)
+    note_html = f'<p class="endpoint-note">{html.escape(note)}</p>\n' if note else ""
     declared_link = (
         f'<p><a class="usa-link" href="/endpoint/{html.escape(card.endpoint_id)}/capabilities/">'
         "What its CapabilityStatement declares, resource by resource →</a></p>"
@@ -649,7 +706,7 @@ def endpoint_page(
 <p class="eyebrow">Public surface / {html.escape(kind_label)}</p>
 <h1>{html.escape(card.name)}</h1>
 <p class="lede">This endpoint {html.escape(summary)}.</p>
-</div>
+{note_html}</div>
 <div class="hero-grade"><span>{"Current status" if unobserved else "Current grade"}</span>
 {grade_badge(card.grade)}</div>
 </header>
@@ -710,20 +767,8 @@ See <a href="/how-we-grade/">how we grade</a>.</p>
 """
     return Page(
         path=f"endpoint/{card.endpoint_id}",
-        title=(
-            f"{card.name}: FHIR endpoint not observed"
-            if unobserved
-            else f"{card.name}: FHIR API grade {card.grade}"
-        ),
-        description=(
-            f"{card.name} {summary}."
-            + (
-                ""
-                if unobserved
-                else " Public FHIR CapabilityStatement graded on "
-                "reachability, transparency, and interoperability readiness."
-            )
-        ),
+        title=title,
+        description=description,
         body=body,
         priority="0.8",
     )
@@ -1277,9 +1322,10 @@ def _analytics_head() -> str:
 
 #: A results page cuts a title near 60 characters. Past this length the " | FHIR Scorecard" suffix
 #: would push the part that names the page further out of view, so it is left off; the
-#: brand is still in ``og:site_name`` and on the page.
+#: brand is still in ``og:site_name`` and on the page. This was 70, which let the suffix carry a
+#: 54-character title to 70 characters in the document's ``<title>``.
 _TITLE_BRAND = " | FHIR Scorecard"
-_TITLE_MAX = 70
+_TITLE_MAX = 60
 
 
 def _document_title(title: str) -> str:

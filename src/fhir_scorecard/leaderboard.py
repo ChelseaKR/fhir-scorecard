@@ -135,6 +135,8 @@ def page(built: list[Record], origin: str) -> Page:
 </ol></nav>
 <p class="eyebrow">Availability</p>
 <h1>Which public FHIR endpoints answered, and how often</h1>
+<p class="lede">A FHIR endpoint is the web address where a health system, insurer, or software
+vendor publishes its FHIR API.</p>
 <p class="lede">{len(eligible)} of {len(built)} endpoints have enough recorded observations to
 state a share. Each kind is ordered on its own; an EHR vendor's sandbox and a payer's
 production Patient Access API are not the same kind of thing, and one table over both would be

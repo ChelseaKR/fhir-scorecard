@@ -54,6 +54,10 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **ADR 0008 (grade history) is accepted, 2026-10-22, and recording is still off.** The ADR, the
+  README row and the roadmap paragraph now say accepted instead of proposed. The wiring is in
+  `pages.yml` behind the repository variable `GRADE_HISTORY_RECORDING`, which defaults to off, so
+  no grade is recorded until the variable is set.
 - **The compliance report bundle's top tier covers up to 100 endpoints, up from 70.** The plan key
   is renamed `bundle_70` to `bundle_100`; the price stays $499 and the tier stays closed
   (`paymentsAvailable` is still false). No Stripe price existed, so none was migrated.

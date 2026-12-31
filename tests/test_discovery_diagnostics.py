@@ -39,11 +39,11 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures"
 
 
-def _cap_with_oauth_and_cors(
+def _sample_capability_bytes(
     *,
     cors: bool | None = True,
-    authorize: str | None = "https://auth.payer.org/authorize",
-    exchange_uri: str | None = "https://auth.payer.org/token",
+    first_endpoint: str | None = "https://idp.payer.org/authorize",
+    second_endpoint: str | None = "https://idp.payer.org/token",
 ) -> bytes:
     doc = good_capability()
     rest = doc["rest"][0]  # type: ignore[index]
@@ -51,10 +51,10 @@ def _cap_with_oauth_and_cors(
     if cors is not None:
         security["cors"] = cors
     subs = []
-    if authorize is not None:
-        subs.append({"url": "authorize", "valueUri": authorize})
-    if exchange_uri is not None:
-        subs.append({"url": "token", "valueUri": exchange_uri})
+    if first_endpoint is not None:
+        subs.append({"url": "authorize", "valueUri": first_endpoint})
+    if second_endpoint is not None:
+        subs.append({"url": "token", "valueUri": second_endpoint})
     if subs:
         security["extension"] = [
             {
@@ -65,12 +65,12 @@ def _cap_with_oauth_and_cors(
     return json.dumps(doc).encode()
 
 
-def _smart(
-    authorize: str = "https://auth.payer.org/authorize",
-    exchange_uri: str = "https://auth.payer.org/token",
+def _sample_smart_bytes(
+    first_endpoint: str = "https://idp.payer.org/authorize",
+    second_endpoint: str = "https://idp.payer.org/token",
 ) -> bytes:
     return json.dumps(
-        {"authorization_endpoint": authorize, "token_endpoint": exchange_uri}
+        {"authorization_endpoint": first_endpoint, "token_endpoint": second_endpoint}
     ).encode()
 
 
@@ -93,8 +93,8 @@ def test_every_question_cites_a_retained_corpus_url() -> None:
 
 
 def test_all_green_when_cors_headers_present_and_oauth_uris_match() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=True))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=True))
+    smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(
         headers_captured=True, metadata_acao="*", smart_acao="*", smart_status_ok=True
     )
@@ -103,8 +103,8 @@ def test_all_green_when_cors_headers_present_and_oauth_uris_match() -> None:
 
 
 def test_cors_claim_true_without_http_header_is_flagged_as_mismatch() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=True))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=True))
+    smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(
         headers_captured=True, metadata_acao=None, smart_acao=None, smart_status_ok=True
     )
@@ -116,8 +116,8 @@ def test_cors_claim_true_without_http_header_is_flagged_as_mismatch() -> None:
 
 
 def test_cors_claim_false_with_wildcard_header_is_flagged_as_mismatch() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=False))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=False))
+    smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(
         headers_captured=True, metadata_acao="*", smart_acao="*", smart_status_ok=True
     )
@@ -127,16 +127,16 @@ def test_cors_claim_false_with_wildcard_header_is_flagged_as_mismatch() -> None:
 
 
 def test_cors_claim_false_without_header_is_consistent() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=False))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=False))
+    smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(headers_captured=True, metadata_acao=None, smart_status_ok=True)
     res = _map(smart, cap, hdrs)
     assert res["cors_declaration_agreement"].answer == VERIFIED
 
 
 def test_restricted_cors_origin_is_reported_as_mismatch() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=None))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=None))
+    smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(
         headers_captured=True,
         metadata_acao="https://portal.only.org",
@@ -150,8 +150,8 @@ def test_restricted_cors_origin_is_reported_as_mismatch() -> None:
 
 
 def test_offline_fixtures_never_invent_a_missing_cors_header_claim() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=True))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=True))
+    smart = parse_smart(_sample_smart_bytes())
     res = _map(smart, cap, HeaderFacts(headers_captured=False))
     assert res["metadata_cors"].answer == HEADERS_NOT_CAPTURED
     assert res["smart_cors"].answer == HEADERS_NOT_CAPTURED
@@ -161,38 +161,42 @@ def test_offline_fixtures_never_invent_a_missing_cors_header_claim() -> None:
 @pytest.mark.parametrize(
     "bad_uri",
     [
-        "http://auth.payer.org/token",
+        "http://idp.payer.org/token",
         "https://localhost:8443/token",
         "https://127.0.0.1/token",
         "https://10.0.0.8/token",
-        "https://auth.internal/token",
+        "https://idp.internal/token",
         "https:///token",
     ],
 )
 def test_unsafe_or_non_https_oauth_uris_are_caught(bad_uri: str) -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=None, authorize=None, exchange_uri=None))
-    smart = parse_smart(_smart(exchange_uri=bad_uri))
+    cap = parse_capability(
+        _sample_capability_bytes(cors=None, first_endpoint=None, second_endpoint=None)
+    )
+    smart = parse_smart(_sample_smart_bytes(second_endpoint=bad_uri))
     res = _map(smart, cap)
     assert res["oauth_uri_hygiene"].answer == MISMATCH
 
 
 def test_cross_document_oauth_disagreement_names_both_uris() -> None:
     cap = parse_capability(
-        _cap_with_oauth_and_cors(
-            authorize="https://old-auth.payer.org/authorize",
-            exchange_uri="https://old-auth.payer.org/token",
+        _sample_capability_bytes(
+            first_endpoint="https://old-idp.payer.org/authorize",
+            second_endpoint="https://old-idp.payer.org/token",
         )
     )
     smart = parse_smart(
-        _smart(
-            authorize="https://new-auth.payer.org/authorize/",
-            exchange_uri="https://new-auth.payer.org/token",
+        _sample_smart_bytes(
+            first_endpoint="https://new-idp.payer.org/authorize/",
+            second_endpoint="https://old-idp.payer.org/token",
         )
     )
     res = _map(smart, cap)
     assert res["cross_document_oauth_agreement"].answer == MISMATCH
-    assert "old-auth.payer.org" in res["cross_document_oauth_agreement"].detail
-    assert "new-auth.payer.org" in res["cross_document_oauth_agreement"].detail
+    assert res["cross_document_oauth_agreement"].detail == (
+        "authorize differs (CapabilityStatement 'https://old-idp.payer.org/authorize' vs "
+        "SMART 'https://new-idp.payer.org/authorize/')"
+    )
 
 
 def test_unretrieved_and_unreadable_states_stay_distinct() -> None:
@@ -206,17 +210,17 @@ def test_unretrieved_and_unreadable_states_stay_distinct() -> None:
     assert unreadable["oauth_uri_hygiene"].answer == UNREADABLE
     assert unreadable["cross_document_oauth_agreement"].answer == UNREADABLE
 
-    not_served = _map(SMART_NOT_SERVED, parse_capability(_cap_with_oauth_and_cors()))
+    not_served = _map(SMART_NOT_SERVED, parse_capability(_sample_capability_bytes()))
     assert not_served["smart_cors"].answer == NOT_RETRIEVED
     assert not_served["cross_document_oauth_agreement"].answer == FIELD_ABSENT
 
-    empty_smart = _map(parse_smart(b"{}"), parse_capability(_cap_with_oauth_and_cors()))
+    empty_smart = _map(parse_smart(b"{}"), parse_capability(_sample_capability_bytes()))
     assert empty_smart["cross_document_oauth_agreement"].answer == FIELD_ABSENT
 
 
 def test_html_and_json_blocks_render_every_answer_cleanly() -> None:
-    cap = parse_capability(_cap_with_oauth_and_cors(cors=True))
-    smart = parse_smart(_smart())
+    cap = parse_capability(_sample_capability_bytes(cors=True))
+    smart = parse_smart(_sample_smart_bytes())
     data = block_json(
         smart,
         cap,
@@ -239,7 +243,7 @@ def test_cli_check_and_offline_site_wire_discovery_diagnostics_without_changing_
                 ok=True,
                 status=200,
                 elapsed_ms=25,
-                body=_cap_with_oauth_and_cors(cors=True),
+                body=_sample_capability_bytes(cors=True),
                 error=None,
                 access_control_allow_origin="*",
                 headers_captured=True,
@@ -249,7 +253,7 @@ def test_cli_check_and_offline_site_wire_discovery_diagnostics_without_changing_
             ok=True,
             status=200,
             elapsed_ms=25,
-            body=_smart(),
+            body=_sample_smart_bytes(),
             error=None,
             access_control_allow_origin="*",
             headers_captured=True,

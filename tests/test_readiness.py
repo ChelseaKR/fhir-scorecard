@@ -373,7 +373,7 @@ def site(tmp_path: Path) -> Path:
 def test_the_build_writes_the_page_lists_it_and_links_it_from_home(site: Path) -> None:
     assert (site / readiness.READINESS_PATH / "index.html").is_file()
     assert f"/{readiness.READINESS_PATH}/" in (site / "sitemap.xml").read_text(encoding="utf-8")
-    assert f'href="/{readiness.READINESS_PATH}/"' in (site / "index.html").read_text(
+    assert f'href="/fhir-scorecard/{readiness.READINESS_PATH}/"' in (site / "index.html").read_text(
         encoding="utf-8"
     )
 

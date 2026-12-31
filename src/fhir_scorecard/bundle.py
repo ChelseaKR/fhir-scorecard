@@ -255,7 +255,7 @@ STATUS_DISABLED = "disabled"
 STATUS_NOT_PUBLISHED = "not_published"
 
 _STATUS_DETAIL = {
-    STATUS_UNKNOWN: "not a tracked registry id; check the id at fhir.chelseakr.com",
+    STATUS_UNKNOWN: "not a tracked registry id; check the id at chelseakr.github.io/fhir-scorecard",
     STATUS_DISABLED: "in the registry but currently disabled; see its history for why",
     STATUS_NOT_PUBLISHED: "tracked and enabled, but no scorecard is published for it yet",
 }
@@ -368,7 +368,7 @@ def _readme(request: BundleRequest, manifest: dict[str, Any]) -> str:
     lines += [
         "",
         "Every number comes from the endpoint's published scorecard at",
-        "https://fhir.chelseakr.com/endpoint/<id>/. The generator computes nothing new, and the",
+        "https://chelseakr.github.io/fhir-scorecard/endpoint/<id>/. The generator computes nothing new, and the",
         "free evidence page for one endpoint is the same document. Purchase buys no influence",
         "over grades, methodology, or which endpoints are listed.",
         "",

@@ -7,11 +7,12 @@
 **A plain-language operational scorecard for publicly observable FHIR
 (Fast Healthcare Interoperability Resources) endpoints.**
 
-**Live site: [fhir.chelseakr.com](https://fhir.chelseakr.com/)** — every endpoint in the registry
+**Live site: [chelseakr.github.io/fhir-scorecard](https://chelseakr.github.io/fhir-scorecard/)** - every endpoint in the registry
 rescored daily, each grade with the findings and spec citations behind it, plus the machine-readable
-[dataset](https://fhir.chelseakr.com/dataset.csv) and [API](https://fhir.chelseakr.com/api/).
+[dataset](https://chelseakr.github.io/fhir-scorecard/dataset.csv), [API](https://chelseakr.github.io/fhir-scorecard/api/),
+and [IG readiness matrix](https://chelseakr.github.io/fhir-scorecard/ig-readiness/).
 Published by `.github/workflows/pages.yml`; `tools/verify_live_site.py` fails if what is
-served stops matching what this checkout builds — unless no publish has run since the change,
+served stops matching what this checkout builds, unless no publish has run since the change,
 which it reports as pending rather than as a fault.
 
 CMS interoperability rules require regulated payers to stand up FHIR R4 APIs (Patient Access,
@@ -20,6 +21,37 @@ reachable, honestly documented, and interop-ready* is publicly observable today,
 it in language a non-engineer can act on. This project does for FHIR endpoints what transit
 data-quality tooling did for GTFS feeds: fetch what is public, run deterministic checks, and
 publish a letter grade with a short, prioritized list of findings and spec citations.
+
+## Architecture and operational scale
+
+```mermaid
+flowchart LR
+    M["3-Vantage GitHub Runner Matrix (Linux / macOS / Windows)"] --> R["Consensus Reconciler (vantage.py)"]
+    R --> G["Deterministic Spec-Cited Grader and IG Readiness Analyzer"]
+    G --> H["capability-history Drift and Availability Branch"]
+    G --> S["Static Public Observatory and Citable CSV / JSON API"]
+    S --> P["Read-Only MCP Server (stdio JSON-RPC 2.0)"]
+```
+
+| Operational boundary | Enforced invariant |
+|---|---|
+| **Registry scale** | `125` enabled endpoints across `5` categories (`44` Payer Patient Access APIs, `39` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `21` curated cohorts |
+| **Discovery requests** | `2` unauthenticated GET discovery paths per endpoint (`[base]/metadata` and `[base]/.well-known/smart-configuration`); redirect-guarded ceiling of `8` GETs/run and `24`/day across `3` probing vantages (`0` probes during publish) |
+| **Zero PHI / zero auth** | Zero patient data, zero authentication headers or cookies, HTTPS enforced on every hop, and fail-closed redirect confinement (`DiscoveryRedirectHandler`) |
+| **IG readiness surface** | Ungraded detection across `CapabilityStatement` and SMART discovery for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, and FHIR Bulk Data (`$export` and SMART `system/` Backend Services) |
+| **Publishing gates** | `12` mechanical accessibility checks (`7` WCAG 2.2 Level A + `5` project rules), `2` transfer-weight budgets (`65,536` B per page, `655,360` B shared assets), site-contract and cross-surface grade audits, and `95%` branch-coverage floor |
+
+## Field findings
+
+Every figure below is computed directly from committed artifacts in this repository (`data/registry.json`, `data/cohorts/`, `data/frames/qhp-landscape-py2026-individual-medical.csv`, `data/history.json`, and `tests/fixtures/`) and gated by `tests/test_field_findings.py` so no count or claim can drift silently.
+
+- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `125` enabled endpoints (`44` `payer`, `39` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `113` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `12` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `20` marketplace cohorts have reviewed `133` organizations (`80` verified live, `6` documented unreachable, `47` publishing no public base URL to an unregistered visitor) and `43` remain explicitly marked not yet reviewed.
+- **Seed availability and capability-drift history (`data/history.json`, observations `2026-08-05` to `2026-08-07`):** Across the `2026-08-05` to `2026-08-07` seed window covering `19` endpoints and `38` recorded checks (`38` of `38` answering `/metadata`), `2` surfaces recorded `3` forward software-version drift events (`cms-blue-button-2` moving `2.259.0 -> 2.260.0` on `2026-08-07`; `medplum` advancing `5.1.27-042f741 -> 5.1.28-9e40e9c -> 5.1.28-cc10540` across `2026-08-05` and `2026-08-07`). In those `2026-08-07` fingerprints, `5` of `19` surfaces declare `0` `rest.resource.supportedProfile` canonicals and `8` of `19` omit `software.name` or `software.version`.
+- **Dated production discovery captures (`tests/fixtures/`, captured `2026-08-14` and `2026-09-12`; dated fixture snapshots, not live claims about today):**
+  - `oracle-health-open` (captured `2026-08-14`): answers `/metadata` with a `42`-resource R4 `CapabilityStatement` (`48` `supportedProfile` canonicals, `1` `instantiates` canonical, `6` operations) while returning HTTP `404` on `/.well-known/smart-configuration` and omitting OAuth security declarations (`declares_oauth_security: false`).
+  - `cms-blue-button-2` (captured `2026-08-14`): serves a deliberately narrow `3`-resource surface (`Coverage`, `ExplanationOfBenefit`, `Patient`, `3/3` documenting interactions) that places `3` base FHIR `StructureDefinition` canonicals in singular `rest.resource.profile` (`0` in `rest.resource.supportedProfile`) while referencing CARIN Blue Button (`C4BB-Coverage`) only inside `_profile` search-parameter prose documentation.
+  - `inferno-reference` (captured `2026-08-14`): declares US Core and FHIR Bulk Data (`hl7.fhir.uv.bulkdata`) in both `instantiates` and `implementationGuide` across `26` resources, exposes server-level `$export`, and advertises SMART Backend Services (`private_key_jwt`, `client_credentials`, `client-confidential-asymmetric`, and `system/` scopes).
+  - `aspirus-patient-access` and `bcbs-arizona-patient-access` (captured `2026-09-12` across `3` GitHub-hosted runner vantages): capture unauthenticated discovery refusals (`failure_kind: tls` with no HTTP response vs `failure_kind: forbidden` HTTP `403`), demonstrating why unreached endpoints publish as `not observed` with their condition rather than `F`.
 
 ## Install
 
@@ -497,7 +529,7 @@ every page.
 
 **Analytics.** The HTML pages use Google Analytics 4 to count visits
 ([ADR 0006](docs/adr/0006-google-analytics-4.md)); `/privacy/` on the site says what it records.
-The loader in `src/fhir_scorecard/analytics.py` runs only on `fhir.chelseakr.com`, never in a
+The loader in `src/fhir_scorecard/analytics.py` runs only on `chelseakr.github.io`, never in a
 local, test or CI build, and loads nothing when the browser sends Global Privacy Control or Do Not
 Track or the visitor has used the footer's "Opt out of analytics" control. Google signals and ad
 personalization are off, the advertising consent settings are denied everywhere, and analytics

@@ -140,7 +140,7 @@ def test_every_page_carries_one_guarded_loader_in_head_and_one_footer_control(
         assert text.count(analytics.FOOTER_CONTROL) == 1, where
         assert text.count(">Opt out of analytics</button>") == 1, where
         assert text.index(analytics.FOOTER_CONTROL) > text.index("<footer"), where
-        assert 'href="/privacy/"' in text, where
+        assert 'href="/fhir-scorecard/privacy/"' in text, where
         # Nothing names Google as a static subresource: gtag.js is only ever appended by the
         # guarded loader, never by a <script src> a browser would fetch unconditionally.
         assert not re.search(r"<script[^>]+src=\"https?://[^\"]*google", text), where
@@ -326,7 +326,7 @@ def _loaded(result: dict[str, Any]) -> bool:
 
 KEY = analytics.OPT_OUT_STORAGE_KEY
 NOTHING_LOADS = {
-    "another host": {"hostname": "chelseakr.github.io"},
+    "another host": {"hostname": "elsewhere.example"},
     "localhost": {"hostname": "localhost"},
     "127.0.0.1": {"hostname": "127.0.0.1"},
     "GPC": {"navigator": {"globalPrivacyControl": True}},

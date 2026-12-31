@@ -28,7 +28,7 @@ from fhir_scorecard.grading import (
     Scorecard,
 )
 
-DEFAULT_ORIGIN = "https://fhir.chelseakr.com"
+DEFAULT_ORIGIN = "https://chelseakr.github.io/fhir-scorecard"
 
 #: Media type of an Atom document, used for the ``alternate`` links the pages carry and for the
 #: feed files ``feeds.render`` writes. Declared here rather than in ``feeds`` because ``archive``
@@ -589,6 +589,7 @@ def endpoint_page(
     organization: tuple[str, str] | None = None,
     declared: bool = False,
     app_to_server: str = "",
+    ig_readiness: str = "",
 ) -> Page:
     """One endpoint's page.
 
@@ -744,6 +745,7 @@ patient data, authenticated behavior, or clinical quality.</p>
 {_findings_html(card)}
 {drift}
 {app_to_server}
+{ig_readiness}
 <section class="verification">
 <p class="eyebrow">Registry provenance</p>
 <h2>How this entry was verified</h2>
@@ -1275,18 +1277,15 @@ def _site_path_prefix(origin: str) -> str:
     """The path component of the origin, so internal links follow the hosting shape.
 
     Internal links are written site-root-relative (``/endpoint/...``), which is correct
-    when the site is served at a domain root, as the canonical
-    ``https://fhir.chelseakr.com`` is. An origin that carries a path - the project-page
-    shape this site was served under until 2026-08-19, where root-relative links would
-    escape the site - gets that path prepended to every internal href and src at render
-    time. Hardcoding the project path was a live bug: the day the custom domain started
-    serving, every internal link on it pointed at ``/fhir-scorecard/...``, a path that
-    exists only on the old host.
+    when the site is served at a domain root. An origin that carries a path, such as the
+    GitHub Pages project path ``https://chelseakr.github.io/fhir-scorecard`` where
+    root-relative links would escape the site, gets that path prepended to every internal
+    href, src, and form action at render time.
     """
     return urlsplit(origin).path.rstrip("/")
 
 
-_INTERNAL_LINK = re.compile(r'\b(href|src)="/(?!/)')
+_INTERNAL_LINK = re.compile(r'\b(href|src|action)="/(?!/)')
 
 
 #: The social card `write_assets` copies into every build, relative to the site root.
@@ -1455,6 +1454,7 @@ def home_page(
     cohorts: tuple[Cohort, ...] = (),
     coverage_link: bool = False,
     readiness_link: bool = False,
+    ig_readiness_link: bool = False,
 ) -> Page:
     """Landing page: what this is, what it found, where to go next.
 
@@ -1555,6 +1555,11 @@ def home_page(
         if readiness_link
         else ""
     )
+    ig_readiness_item = (
+        '\n<li><a href="/ig-readiness/"><span>MATRIX</span>IG readiness <b>→</b></a></li>'
+        if ig_readiness_link
+        else ""
+    )
     cohort_section = ""
     coverage_note = (
         '<p><a href="/coverage/">How much of the federal marketplace frame has a publicly '
@@ -1622,12 +1627,26 @@ implementation guides and public behavior that apply to it.</p></div>
 <ul class="category-grid">{sections}</ul>
 </section>
 {cohort_section}
-<section class="home-section evidence-callout">
-<div><p class="eyebrow">What the curation found</p>
-<h2>The URL is often the first barrier.</h2></div>
-<div><p>Most payers with a base URL on a public developer portal expose a readable
-CapabilityStatement, and most grade well. The difficult part is locating that URL at all: payer
-base URLs are not predictable, so the registry is verified one portal at a time.</p>
+<section class="home-section evidence-callout" id="field-findings">
+<div><p class="eyebrow">Field findings</p>
+<h2>What the committed record and captures show.</h2></div>
+<div><p><strong>Registry coverage (<code>data/registry.json</code>, 21 cohorts):</strong>
+125 enabled endpoints (44 payer Patient Access APIs, 39 payer Provider Directory APIs,
+27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 113 verified from a live
+CapabilityStatement and 12 listed from publisher documentation where the base URL did not
+answer.</p>
+<p><strong>Seed observation history (<code>data/history.json</code>, 2026-08-05 to
+2026-08-07):</strong> 19 endpoints across 38 recorded checks (38 of 38 answered), 3 forward
+software-version drift events across <code>cms-blue-button-2</code> and <code>medplum</code>, and
+5 of 19 carrying zero <code>supportedProfile</code> canonicals.</p>
+<p><strong>Dated discovery captures (<code>tests/fixtures/</code>, captured 2026-08-14 and
+2026-09-12, not live claims today):</strong> <code>oracle-health-open</code> serves a 42-resource
+R4 <code>/metadata</code> document while returning HTTP 404 on
+<code>/.well-known/smart-configuration</code>; <code>cms-blue-button-2</code> declares 3 base FHIR
+profiles in singular <code>rest.resource.profile</code> (0 in <code>supportedProfile</code>) on a
+3-resource surface; and 2026-09-12 captures record TLS (<code>aspirus-patient-access</code>) and
+HTTP 403 (<code>bcbs-arizona-patient-access</code>) refusals published as
+<code>not observed</code>, never <code>F</code>.</p>
 <a class="usa-link" href="https://github.com/ChelseaKR/fhir-scorecard/blob/main/docs/payer-verifiability.md">Read
 the research note and its corrections →</a></div>
 </section>
@@ -1641,7 +1660,7 @@ the research note and its corrections →</a></div>
 <li><a href="https://github.com/ChelseaKR/fhir-scorecard"><span>SOURCE</span>Code and registry
 <b>↗</b></a></li>
 <li><a href="/claim/"><span>CORRECT</span>Add or dispute an endpoint
-<b>→</b></a></li>{readiness_item}
+<b>→</b></a></li>{readiness_item}{ig_readiness_item}
 </ul>
 </section>
 <div class="usa-alert usa-alert--info usa-alert--slim site-caveat"><div class="usa-alert__body">
@@ -2385,7 +2404,7 @@ placeholder="https://.../logo.svg"></div>
 <div class="usa-form-group"><label class="usa-label" for="endpoint_ids">Endpoint ids (required)</label>
 <span class="usa-hint" id="endpoint_ids-hint">Comma or line separated, up to the number your
 plan covers. The id is the last part of an endpoint's address on this site:
-fhir.chelseakr.com/endpoint/<strong>cms-blue-button-2</strong>/. An id we do not track is listed
+chelseakr.github.io/fhir-scorecard/endpoint/<strong>cms-blue-button-2</strong>/. An id we do not track is listed
 in the manifest with the reason, never silently dropped.</span>
 <textarea class="usa-textarea" id="endpoint_ids" name="endpoint_ids" rows="6" required
 aria-describedby="endpoint_ids-hint" placeholder="cms-blue-button-2, ..."></textarea></div>

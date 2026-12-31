@@ -41,6 +41,7 @@ _TOOLS = [
                 "kind": {"type": "string", "description": "Filter by endpoint category"},
                 "grade": {"type": "string", "description": "Filter by letter grade A-F"},
             },
+            "additionalProperties": False,
         },
     },
     {
@@ -53,6 +54,7 @@ _TOOLS = [
             "type": "object",
             "properties": {"endpoint_id": {"type": "string"}},
             "required": ["endpoint_id"],
+            "additionalProperties": False,
         },
     },
     {
@@ -67,6 +69,7 @@ _TOOLS = [
             "type": "object",
             "properties": {"endpoint_id": {"type": "string"}},
             "required": ["endpoint_id"],
+            "additionalProperties": False,
         },
     },
     {
@@ -82,6 +85,7 @@ _TOOLS = [
             "type": "object",
             "properties": {"endpoint_id": {"type": "string"}},
             "required": ["endpoint_id"],
+            "additionalProperties": False,
         },
     },
     {
@@ -91,9 +95,21 @@ _TOOLS = [
             "documented limits of the dataset. Read this before characterizing "
             "any grade."
         ),
-        "inputSchema": {"type": "object", "properties": {}},
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
     },
 ]
+
+_ALLOWED_ARGUMENTS: dict[str, frozenset[str]] = {
+    "list_endpoints": frozenset({"kind", "grade"}),
+    "get_endpoint": frozenset({"endpoint_id"}),
+    "cited_passages": frozenset({"endpoint_id"}),
+    "declared_capabilities": frozenset({"endpoint_id"}),
+    "grading_method": frozenset(),
+}
 
 _METHOD_NOTE = {
     "dimensions": {
@@ -147,15 +163,51 @@ def _text(payload: object) -> dict[str, Any]:
     return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}
 
 
+def _error(message: str) -> dict[str, Any]:
+    return {
+        "isError": True,
+        "content": [{"type": "text", "text": json.dumps({"error": message}, indent=2)}],
+    }
+
+
 def _bare_id(arguments: dict[str, Any]) -> str | None:
     """The requested endpoint id, or ``None`` if it could address anything but one file.
 
-    Path traversal guard, shared by every tool that turns an id into a filename.
+    Path traversal and type guard, shared by every tool that turns an id into a filename.
     """
-    endpoint_id = str(arguments.get("endpoint_id") or "").strip()
-    if not endpoint_id or "/" in endpoint_id or "\\" in endpoint_id or ".." in endpoint_id:
+    raw = arguments.get("endpoint_id")
+    if not isinstance(raw, str):
+        return None
+    endpoint_id = raw.strip()
+    if (
+        not endpoint_id
+        or "/" in endpoint_id
+        or "\\" in endpoint_id
+        or ".." in endpoint_id
+        or any(ord(ch) < 0x20 for ch in endpoint_id)
+    ):
         return None
     return endpoint_id
+
+
+def _validate_arguments(name: str, arguments: Any) -> str | None:
+    if not isinstance(arguments, dict):
+        return "arguments must be a JSON object"
+    allowed = _ALLOWED_ARGUMENTS.get(name)
+    if allowed is None:
+        return f"unknown tool {name!r}"
+    extra = sorted(str(key) for key in arguments if key not in allowed)
+    if extra:
+        return f"unexpected argument(s) for {name}: {', '.join(extra)}"
+    if name == "list_endpoints":
+        for key in ("kind", "grade"):
+            if (
+                key in arguments
+                and arguments[key] is not None
+                and not isinstance(arguments[key], str)
+            ):
+                return f"{key} must be a string"
+    return None
 
 
 def _declared_capabilities(site_dir: Path, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -164,16 +216,20 @@ def _declared_capabilities(site_dir: Path, arguments: dict[str, Any]) -> dict[st
 
     endpoint_id = _bare_id(arguments)
     if endpoint_id is None:
-        return _text({"error": "endpoint_id must be a bare identifier"})
+        return _error("endpoint_id must be a bare identifier")
     path = site_dir / API_DIR / f"{endpoint_id}.json"
     if not path.is_file():
-        return _text({"error": f"no declaration is published for {endpoint_id!r}"})
+        return _error(f"no declaration is published for {endpoint_id!r}")
     return _text(json.loads(path.read_text(encoding="utf-8")))
 
 
 def call_tool(
     site_dir: Path, name: str, arguments: dict[str, Any], *, root: Path | None = None
 ) -> dict[str, Any]:
+    problem = _validate_arguments(name, arguments)
+    if problem is not None:
+        return _error(problem)
+
     if name == "grading_method":
         return _text(_METHOD_NOTE)
 
@@ -199,19 +255,16 @@ def call_tool(
     if name == "declared_capabilities":
         return _declared_capabilities(site_dir, arguments)
 
-    if name in {"get_endpoint", "cited_passages"}:
-        endpoint_id = _bare_id(arguments)
-        if endpoint_id is None:
-            return _text({"error": "endpoint_id must be a bare identifier"})
-        path = site_dir / "api" / "endpoint" / f"{endpoint_id}.json"
-        if not path.is_file():
-            return _text({"error": f"unknown endpoint {endpoint_id!r}"})
-        record = json.loads(path.read_text(encoding="utf-8"))
-        if name == "get_endpoint":
-            return _text(record)
-        return _text(cited_passages(record, site_dir.parent if root is None else root))
-
-    return _text({"error": f"unknown tool {name!r}"})
+    endpoint_id = _bare_id(arguments)
+    if endpoint_id is None:
+        return _error("endpoint_id must be a bare identifier")
+    path = site_dir / "api" / "endpoint" / f"{endpoint_id}.json"
+    if not path.is_file():
+        return _error(f"unknown endpoint {endpoint_id!r}")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if name == "get_endpoint":
+        return _text(record)
+    return _text(cited_passages(record, site_dir.parent if root is None else root))
 
 
 def cited_passages(record: dict[str, Any], root: Path) -> dict[str, Any]:
@@ -273,10 +326,30 @@ def cited_passages(record: dict[str, Any], root: Path) -> dict[str, Any]:
     }
 
 
+def _call_params(request: dict[str, Any]) -> tuple[str, dict[str, Any]] | str:
+    raw_params = request.get("params")
+    if raw_params is not None and not isinstance(raw_params, dict):
+        return "params must be a JSON object"
+    params = raw_params or {}
+    name = params.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return "tool name must be a non-empty string"
+    raw_arguments = params.get("arguments")
+    if raw_arguments is not None and not isinstance(raw_arguments, dict):
+        return "arguments must be a JSON object"
+    return name, (raw_arguments if raw_arguments is not None else {})
+
+
 def handle(
     site_dir: Path, request: dict[str, Any], *, root: Path | None = None
 ) -> dict[str, Any] | None:
-    method = request.get("method")
+    if not isinstance(request, dict) or not isinstance(request.get("method"), str):
+        return {
+            "jsonrpc": "2.0",
+            "id": request.get("id") if isinstance(request, dict) else None,
+            "error": {"code": -32600, "message": "invalid request"},
+        }
+    method = request["method"]
     request_id = request.get("id")
     if method == "initialize":
         result: dict[str, Any] = {
@@ -287,9 +360,15 @@ def handle(
     elif method == "tools/list":
         result = {"tools": _TOOLS}
     elif method == "tools/call":
-        params = request.get("params") or {}
-        arguments = params.get("arguments") or {}
-        result = call_tool(site_dir, str(params.get("name") or ""), arguments, root=root)
+        parsed = _call_params(request)
+        if isinstance(parsed, str):
+            return {
+                "jsonrpc": "2.0",
+                "id": request_id,
+                "error": {"code": -32602, "message": parsed},
+            }
+        tool_name, arguments = parsed
+        result = call_tool(site_dir, tool_name, arguments, root=root)
     elif request_id is None:
         return None  # a notification we do not act on
     else:
@@ -333,11 +412,11 @@ def serve(
             sink.flush()
             continue
         try:
-            response = handle(site_dir, request if isinstance(request, dict) else {}, root=root)
+            response = handle(site_dir, request, root=root)
         except Exception as exc:  # a bad request must not kill the server
             response = {
                 "jsonrpc": "2.0",
-                "id": (request or {}).get("id"),
+                "id": request.get("id") if isinstance(request, dict) else None,
                 "error": {"code": -32603, "message": f"{type(exc).__name__}: {exc}"},
             }
         if response is not None:

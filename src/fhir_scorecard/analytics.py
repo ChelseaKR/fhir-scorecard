@@ -70,7 +70,7 @@ GA4_DATA_RETENTION = "14 months"
 
 #: The only hostname the loader runs on. ``tests/test_analytics.py`` holds it equal to the host
 #: of ``site.DEFAULT_ORIGIN``, so the two cannot drift apart.
-PRODUCTION_HOST = "fhir.chelseakr.com"
+PRODUCTION_HOST = "chelseakr.github.io"
 
 #: GA4 web-stream measurement IDs are ``G-`` then uppercase letters and digits. Checked strictly
 #: because the value is interpolated into an inline script.

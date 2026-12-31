@@ -283,7 +283,7 @@ def test_a_built_cohort_carries_its_census_pages_and_passes_every_gate(tmp_path:
     for kind in {kinds["cms-blue-button-2"], kinds["inferno-reference"]}:
         page = site / "fixture-cohort" / "capabilities" / kind / "index.html"
         assert page.is_file(), page
-        assert f'href="/fixture-cohort/capabilities/{kind}/"' in (
+        assert f'href="/fhir-scorecard/fixture-cohort/capabilities/{kind}/"' in (
             site / "fixture-cohort" / "index.html"
         ).read_text(encoding="utf-8")
     assert audit_site(site, DEFAULT_ORIGIN) == []

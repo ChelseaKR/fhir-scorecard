@@ -39,8 +39,10 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fhir_scorecard.audit import SiteFinding, page_file, page_paths
+from fhir_scorecard.site import DEFAULT_ORIGIN
 
 #: Ceiling on one page's own bytes: its HTML plus any subresource no other page links.
 #: Measured maximum on the published site, 2026-08-27: 23,306 bytes (the home page). See the
@@ -72,18 +74,35 @@ WEIGHT_CODES: dict[str, str] = {
 _SUBRESOURCE = re.compile(rb'(?:href|src)="(/[^"]+\.(?:css|js|svg|png|jpe?g|webp|gif|woff2?))"')
 
 
-def subresources(root: Path, page: str) -> set[str]:
+def _origin_prefix(origin: str) -> str:
+    return urlsplit(origin).path.rstrip("/")
+
+
+def subresources(root: Path, page: str, origin: str = DEFAULT_ORIGIN) -> set[str]:
     """Site-relative paths of the subresources one page names."""
+    prefix = _origin_prefix(origin)
     body = (root / page_file(page)).read_bytes()
-    return {match.decode().lstrip("/") for match in _SUBRESOURCE.findall(body)}
+    found: set[str] = set()
+    for match in _SUBRESOURCE.findall(body):
+        raw = match.decode()
+        if prefix:
+            if raw.startswith(prefix + "/"):
+                found.add(raw[len(prefix) + 1 :])
+            else:
+                found.add(f".escaped-origin-prefix/{raw.lstrip('/')}")
+        else:
+            found.add(raw.lstrip("/"))
+    return found
 
 
-def _usage(root: Path) -> tuple[dict[str, set[str]], list[SiteFinding]]:
+def _usage(
+    root: Path, origin: str = DEFAULT_ORIGIN
+) -> tuple[dict[str, set[str]], list[SiteFinding]]:
     """Which pages link each subresource, and a finding for each one the build did not write."""
     usage: dict[str, set[str]] = {}
     missing = []
     for page in page_paths(root):
-        for reference in sorted(subresources(root, page)):
+        for reference in sorted(subresources(root, page, origin)):
             if (root / reference).is_file():
                 usage.setdefault(reference, set()).add(page)
             else:
@@ -93,13 +112,13 @@ def _usage(root: Path) -> tuple[dict[str, set[str]], list[SiteFinding]]:
     return usage, missing
 
 
-def audit_weight(root: Path) -> list[SiteFinding]:
+def audit_weight(root: Path, origin: str = DEFAULT_ORIGIN) -> list[SiteFinding]:
     """Every page over its budget, plus the shared-subresource total if it is over.
 
     An empty list means both budgets hold for this build. Both are ceilings on bytes this
     build writes; neither says anything about how long a page takes to render.
     """
-    usage, findings = _usage(root)
+    usage, findings = _usage(root, origin)
     own: dict[str, int] = {}
     for reference, pages in usage.items():
         if len(pages) == 1:

@@ -375,7 +375,7 @@ def test_the_build_writes_the_coverage_page_when_it_has_a_frame(tmp_path: Path) 
         == 0
     )
     assert (out / COVERAGE_PATH / "index.html").is_file()
-    assert 'href="/coverage/"' in (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/fhir-scorecard/coverage/"' in (out / "index.html").read_text(encoding="utf-8")
 
 
 def test_a_build_with_no_frame_omits_the_page_and_does_not_link_it(tmp_path: Path) -> None:
@@ -403,7 +403,9 @@ def test_a_build_with_no_frame_omits_the_page_and_does_not_link_it(tmp_path: Pat
         == 0
     )
     assert not (out / COVERAGE_PATH).exists()
-    assert 'href="/coverage/"' not in (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/fhir-scorecard/coverage/"' not in (out / "index.html").read_text(
+        encoding="utf-8"
+    )
 
 
 def test_the_coverage_page_satisfies_every_gate(tmp_path: Path) -> None:

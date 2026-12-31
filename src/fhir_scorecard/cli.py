@@ -78,6 +78,7 @@ from fhir_scorecard.operator import (
 )
 from fhir_scorecard.over_time import page as over_time_page
 from fhir_scorecard.published import audit_published_grades
+from fhir_scorecard.readiness import ig_block_html, ig_block_json, ig_matrix_page
 from fhir_scorecard.readiness import page as readiness_page
 from fhir_scorecard.registry import EXPECTS, KINDS, Endpoint, load_registry, version_prefix
 from fhir_scorecard.report import to_json
@@ -1488,7 +1489,7 @@ def _cmd_audit_site(args: argparse.Namespace) -> int:
     findings = (
         audit_site(args.directory, args.origin.rstrip("/"))
         + audit_accessibility(args.directory)
-        + audit_weight(args.directory)
+        + audit_weight(args.directory, args.origin.rstrip("/"))
         + audit_published_grades(args.directory)
     )
     for finding in sorted(findings, key=lambda f: (f.where, f.code, f.detail)):
@@ -1675,6 +1676,7 @@ def main(argv: list[str] | None = None) -> int:
             feeds=written.feeds,
             declarations=written.declarations,
             app_to_server=written.app_to_server,
+            ig_readiness=written.ig_readiness,
             grades=grades,
         )
     except OSError as exc:
@@ -1787,6 +1789,8 @@ class _Written:
     declarations: tuple[str, ...]
     #: Each endpoint's declared app-to-server block (#97) as data, for its API file.
     app_to_server: dict[str, dict[str, object]]
+    #: Each endpoint's declared healthcare IG readiness block as data, for its API file.
+    ig_readiness: dict[str, dict[str, object]]
 
 
 def _declaration_pages(
@@ -1829,6 +1833,24 @@ def _cohort_census_pages(
         for item in items:
             pages.extend(census_pages(item))
     return linked, pages
+
+
+def _ig_readiness_blocks(
+    scorecards: list[Scorecard],
+    declared: dict[str, CapabilityFacts],
+    smart_declared: dict[str, SmartFacts],
+) -> dict[str, tuple[str, dict[str, object]]]:
+    """Each endpoint's declared IG readiness block, as page HTML and as API data."""
+    blocks: dict[str, tuple[str, dict[str, object]]] = {}
+    for card in scorecards:
+        smart = smart_declared.get(card.endpoint_id)
+        facts = declared.get(card.endpoint_id)
+        if smart is None or facts is None:
+            raise ValueError(
+                f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
+            )
+        blocks[card.endpoint_id] = (ig_block_html(facts, smart), ig_block_json(facts, smart))
+    return blocks
 
 
 def _app_to_server_blocks(
@@ -1997,6 +2019,7 @@ def _write_site(
             cohorts,
             coverage_link=coverage is not None,
             readiness_link=True,
+            ig_readiness_link=True,
         ),
         how_we_grade_page(origin),
         claim_page(origin),
@@ -2026,8 +2049,12 @@ def _write_site(
     pages.extend(census_page_list)
 
     blocks = _app_to_server_blocks(scorecards, declared, smart_declared)
+    ig_blocks = _ig_readiness_blocks(scorecards, declared, smart_declared)
     pages.append(
         readiness_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
+    )
+    pages.append(
+        ig_matrix_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
     )
     by_org, org_of = _organizations(scorecards)
     for card in scorecards:
@@ -2043,6 +2070,7 @@ def _write_site(
                 # without one, so this link cannot point at a page the build did not write.
                 declared=True,
                 app_to_server=blocks[card.endpoint_id][0],
+                ig_readiness=ig_blocks[card.endpoint_id][0],
             )
         )
 
@@ -2117,6 +2145,7 @@ def _write_site(
         feeds=written,
         declarations=declarations,
         app_to_server={eid: data for eid, (_, data) in blocks.items()},
+        ig_readiness={eid: data for eid, (_, data) in ig_blocks.items()},
     )
 
 

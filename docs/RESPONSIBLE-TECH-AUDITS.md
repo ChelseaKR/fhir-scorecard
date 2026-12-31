@@ -92,7 +92,7 @@ the last item below.
 - The site is static GitHub Pages output. Since 2026-09-17 the HTML pages carry Google
   Analytics 4 ([ADR 0006](adr/0006-google-analytics-4.md)), so reading the site now sends Google
   a page view with the usual browser, device and approximate-location data, and in most regions
-  sets the `_ga` cookies. What limits it: the loader runs only on `fhir.chelseakr.com`; it loads
+  sets the `_ga` cookies. What limits it: the loader runs only on `chelseakr.github.io`; it loads
   nothing under Global Privacy Control, Do Not Track, or the footer's "Opt out of analytics"
   control; Google signals and ad personalization are off and the advertising consent settings
   are denied everywhere; analytics storage is denied by default in the EEA, the UK and

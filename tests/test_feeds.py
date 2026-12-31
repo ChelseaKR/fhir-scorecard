@@ -422,12 +422,12 @@ def test_the_sitemap_lists_no_feed_the_build_wrote(built: Path) -> None:
 def test_the_pages_point_feed_autodiscovery_at_a_file_that_exists(built: Path) -> None:
     home = (built / "index.html").read_text(encoding="utf-8")
     assert '<link rel="alternate" type="application/atom+xml"' in home
-    assert 'href="/feed.xml"' in home
+    assert 'href="/fhir-scorecard/feed.xml"' in home
     endpoint = (built / "endpoint" / "cms-blue-button-2" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/endpoint/cms-blue-button-2/feed.xml"' in endpoint
+    assert 'href="/fhir-scorecard/endpoint/cms-blue-button-2/feed.xml"' in endpoint
     # The record page is where every entry in that feed links, so it advertises the same feed.
     record = (built / "history" / "cms-blue-button-2" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/endpoint/cms-blue-button-2/feed.xml"' in record
+    assert 'href="/fhir-scorecard/endpoint/cms-blue-button-2/feed.xml"' in record
 
 
 def test_api_index_names_the_feeds_and_only_the_feeds_that_exist(built: Path) -> None:
@@ -465,7 +465,7 @@ def test_a_build_with_cohorts_writes_a_feed_per_cohort(tmp_path: Path) -> None:
     feed = built / "fixture-cohort" / "feed.xml"
     assert feed.is_file()
     page = (built / "fixture-cohort" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/fixture-cohort/feed.xml"' in page
+    assert 'href="/fhir-scorecard/fixture-cohort/feed.xml"' in page
 
 
 def test_the_feeds_carry_no_build_stamp_although_the_pages_do(tmp_path: Path) -> None:

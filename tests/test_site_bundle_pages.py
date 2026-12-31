@@ -20,7 +20,7 @@ import pytest
 
 from fhir_scorecard import analytics, site
 
-ORIGIN = "https://fhir.chelseakr.com"
+ORIGIN = "https://chelseakr.github.io/fhir-scorecard"
 API = "https://abc123.execute-api.us-west-2.amazonaws.com"
 REPO = Path(__file__).resolve().parents[1]
 

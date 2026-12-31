@@ -1,0 +1,1158 @@
+{
+  "22-health-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "22-health-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "_meta": {
+    "mode": "live",
+    "schema_version": 1
+  },
+  "aetna-demo": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "ambetter-centene-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-de-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-de-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-la-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-la-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-nc-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-nc-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "amerihealth-caritas-next-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "aspirus-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "aspirus-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "atrium-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "avmed-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "avmed-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "baylor-scott-and-white-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbs-alabama-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "bcbs-alabama-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbs-arizona-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "bcbs-kansas-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbs-louisiana-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbs-mn": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbs-mn-patient-access-production": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbsm-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "bcbsnc-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "bcbsnc-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "bcbsnd-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "bcbsnd-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "bcbsne-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "bcbsri-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "bcbsri-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "F"
+      }
+    ]
+  },
+  "bcbssc-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "bcbssc-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "bluekc-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "bluekc-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "capital-bluecross": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "caresource-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "caresource-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ccah-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "cdphp-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "chg-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "chpw-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "christus-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "cigna-patientaccess": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "cigna-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "cleveland-clinic-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "cms-blue-button-2": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "communitycare-provider-directory-commercial": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "communitycare-provider-directory-qhp": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "cox-healthplans-interoperability": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "duke-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "elation-fhir-api": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "elevance-anthem-bcbs-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "elevance-shared-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "epic-sandbox": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "excellus-bcbs-fhir-api": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "fallon-health-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "firely-public": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "firely-r5": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "florida-blue-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "florida-blue-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "geisinger-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ghcscw-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ghcscw-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "hap-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "hapi-fhir-r4": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "hapi-fhir-r5": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "hcsc-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "healthpartners": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "houston-methodist-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "hpsm-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "humana": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "F"
+      }
+    ]
+  },
+  "iehp-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "iehp-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "imperial-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "imperial-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "D"
+      }
+    ]
+  },
+  "independent-health-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "inferno-reference": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "jefferson-health-plans-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "jefferson-health-plans-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "johns-hopkins-medicine-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "kaiser-permanente-california-southern-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "kaiser-permanente-health-plan": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "la-care-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "mass-general-brigham-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "medmutual-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "medplum": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "medstar-family-choice-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "mercycare-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "mercycare-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "michigan-medicine-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "mount-sinai-health-system-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "mvp-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "mvp-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "network-health-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "network-health-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "nextgen-enterprise-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "nyc-health-plus-hospitals-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "nyu-langone-medical-center-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ochsner-health-system-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ohiohealth-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "oracle-health-open": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "pacificsource-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "pacificsource-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "D"
+      }
+    ]
+  },
+  "paramount-interoperability": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "parkland-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "practice-fusion-fhir-followmyhealth": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "practice-fusion-fhir-patient-fusion": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "premera-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "premera-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "priority-health-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "priority-health-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "providence-health-and-services-washington-montana-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "quartz-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "quartz-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "san-bernardino-bhsd-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "sanford-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "scfhp-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "scfhp-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "D"
+      }
+    ]
+  },
+  "security-health-plan-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "security-health-plan-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "sentara-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "sentara-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "sharp-health-plan-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "sharp-health-plan-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "not observed"
+      }
+    ]
+  },
+  "smart-health-it-r4": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "smart-health-it-stu3": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "stanford-health-care-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "stlukes-health-plan-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "sutter-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "texas-health-resources-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "trinity-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "ucsf-health-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "unitedhealthcare-provider-directory": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "C"
+      }
+    ]
+  },
+  "upmc-health-plan-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "uw-medicine-washington-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "va-lighthouse": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "vanderbilt-university-medical-center-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "veradigm-ehr-sandbox": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  },
+  "wellmark-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "wellpoint-patient-access": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "B"
+      }
+    ]
+  },
+  "yale-new-haven-health-system-fhir": {
+    "grades": [
+      {
+        "date": "2026-12-31",
+        "grade": "A"
+      }
+    ]
+  }
+}

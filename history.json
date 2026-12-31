@@ -6875,6 +6875,30 @@
       }
     ]
   },
+  "bcbsnd-patient-access": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
+      }
+    ]
+  },
+  "bcbsnd-provider-directory": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
+      }
+    ]
+  },
   "bcbsne-patient-access": {
     "events": [
       {
@@ -7074,6 +7098,84 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "bcbsri-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 4,
+      "profile_digest": "0e9ee2ae1c7ff933",
+      "resource_count": 45,
+      "resources_with_interactions": 45,
+      "software_name": "CMS Interoperability ",
+      "software_version": "1.0.0"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "58314403eebae84a",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "bcbsri-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 7,
+      "resources_with_interactions": 0,
+      "software_name": "BCBSRI FHIR Plan-Net Server",
+      "software_version": null
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "66acc1e2ca0697bf",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "bcbssc-patient-access": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
+      }
+    ]
+  },
+  "bcbssc-provider-directory": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
       }
     ]
   },
@@ -8799,6 +8901,18 @@
       }
     ]
   },
+  "cdphp-provider-directory": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      }
+    ]
+  },
   "chg-provider-directory": {
     "events": [],
     "fingerprint": {
@@ -9127,6 +9241,18 @@
       {
         "digest": "e3e234086cbb3a6a",
         "first_seen": "2026-08-08"
+      }
+    ]
+  },
+  "chpw-patient-access": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -10329,6 +10455,12 @@
           "software_version: '2.275.0' -> '2.298.0'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '2.298.0' -> '2.299.0'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -10339,7 +10471,7 @@
       "resource_count": 3,
       "resources_with_interactions": 3,
       "software_name": "Blue Button API: Direct",
-      "software_version": "2.298.0"
+      "software_version": "2.299.0"
     },
     "first_seen": "2026-08-05",
     "last_seen": "2026-12-31",
@@ -10720,6 +10852,10 @@
       },
       {
         "digest": "93d273b16c64e11d",
+        "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "a893e13b30b08eb0",
         "first_seen": "2026-12-31"
       }
     ]
@@ -12617,6 +12753,33 @@
       {
         "digest": "cf31a631ccf2ac78",
         "first_seen": "2026-10-21"
+      }
+    ]
+  },
+  "fallon-health-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 37,
+      "profile_digest": "ddeec79541ef2a78",
+      "resource_count": 144,
+      "resources_with_interactions": 144,
+      "software_name": "1up FHIR Server",
+      "software_version": "4.0.1 1.11.0"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "562255e14e9e2563",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -18513,6 +18676,18 @@
       }
     ]
   },
+  "independent-health-provider-directory": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      }
+    ]
+  },
   "inferno-reference": {
     "events": [],
     "fingerprint": {
@@ -18849,6 +19024,60 @@
       {
         "digest": "11ed31254a4be339",
         "first_seen": "2026-08-05"
+      }
+    ]
+  },
+  "jefferson-health-plans-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 22,
+      "resources_with_interactions": 22,
+      "software_name": "Smile CDR",
+      "software_version": "2024.02.R05"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "3d96bde8f20c73e5",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "jefferson-health-plans-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 8,
+      "resources_with_interactions": 8,
+      "software_name": "Smile CDR",
+      "software_version": "2026.02.R02"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "63981e49eeeae2d0",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -19344,8 +19573,8 @@
         ],
         "digest": "fd27f793f6196414",
         "first_return": "2026-08-11",
-        "last_return": "2026-10-22",
-        "returns": 27,
+        "last_return": "2026-12-31",
+        "returns": 28,
         "state_first_seen": "2026-08-08"
       }
     ],
@@ -19365,7 +19594,7 @@
       "resource_count": 24,
       "resources_with_interactions": 24,
       "software_name": "HAPI FHIR Server",
-      "software_version": "5.4.1.13_edfx"
+      "software_version": "5.4.1.11_edfx"
     },
     "first_seen": "2026-08-08",
     "last_seen": "2026-12-31",
@@ -19971,12 +20200,6 @@
     "events": [
       {
         "changes": [
-          "software_version: '5.1.43-dfbf43c' -> '5.2.0-30b2a62'"
-        ],
-        "date": "2026-10-01"
-      },
-      {
-        "changes": [
           "software_version: '5.2.0-30b2a62' -> '5.2.0-4e9a937'"
         ],
         "date": "2026-10-02"
@@ -20088,6 +20311,12 @@
           "software_version: '5.2.7-7e139c3' -> '5.3.1-61b6a6f'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '5.3.1-61b6a6f' -> '5.3.1-3d7ef28'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -20098,7 +20327,7 @@
       "resource_count": 146,
       "resources_with_interactions": 146,
       "software_name": "medplum",
-      "software_version": "5.3.1-61b6a6f"
+      "software_version": "5.3.1-3d7ef28"
     },
     "first_seen": "2026-08-05",
     "last_seen": "2026-12-31",
@@ -20422,10 +20651,6 @@
     ],
     "states": [
       {
-        "digest": "a762d55b45195b55",
-        "first_seen": "2026-09-26"
-      },
-      {
         "digest": "cc84021168e6f6db",
         "first_seen": "2026-09-28"
       },
@@ -20515,6 +20740,10 @@
       },
       {
         "digest": "d7351c6e9a205a14",
+        "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "b6233e4620090015",
         "first_seen": "2026-12-31"
       }
     ]
@@ -21099,6 +21328,60 @@
       },
       {
         "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "mvp-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 16,
+      "profile_digest": "74c6f17a71bfc1fe",
+      "resource_count": 25,
+      "resources_with_interactions": 25,
+      "software_name": "MVP FHIR Server",
+      "software_version": "2023"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "18c611226075ec06",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "mvp-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 2,
+      "profile_digest": "4dde120f91168809",
+      "resource_count": 8,
+      "resources_with_interactions": 8,
+      "software_name": "MVP FHIR Server",
+      "software_version": "2023"
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "f36ec86a787377f2",
         "first_seen": "2026-12-31"
       }
     ]
@@ -22243,6 +22526,45 @@
       {
         "digest": "f1419fc4bded33af",
         "first_seen": "2026-08-05"
+      }
+    ]
+  },
+  "pacificsource-patient-access": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      }
+    ]
+  },
+  "pacificsource-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 11,
+      "profile_digest": "a1c5a2c6e6a4a1fd",
+      "resource_count": 11,
+      "resources_with_interactions": 11,
+      "software_name": null,
+      "software_version": null
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "28d16f29da61ac93",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -25326,6 +25648,30 @@
       }
     ]
   },
+  "sentara-patient-access": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
+      }
+    ]
+  },
+  "sentara-provider-directory": {
+    "first_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      }
+    ]
+  },
   "sharp-health-plan-patient-access": {
     "events": [],
     "fingerprint": {
@@ -26946,6 +27292,33 @@
       },
       {
         "digest": "0ade5a6bc074c189",
+        "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "stlukes-health-plan-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 7,
+      "resources_with_interactions": 7,
+      "software_name": null,
+      "software_version": null
+    },
+    "first_seen": "2026-12-31",
+    "last_seen": "2026-12-31",
+    "observations": [
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "9cbb8a5cea276ff5",
         "first_seen": "2026-12-31"
       }
     ]

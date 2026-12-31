@@ -12,7 +12,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -273,6 +273,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -295,7 +299,7 @@
       "software_version": "3.2.1"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -556,6 +560,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -581,7 +589,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -893,6 +901,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -1222,6 +1234,13 @@
           "forbidden"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "forbidden"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -1232,19 +1251,27 @@
     ]
   },
   "amerihealth-caritas-next-de-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 22 -> 146",
+          "resources_with_interactions: 22 -> 146"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 0,
       "profile_digest": "e3b0c44298fc1c14",
-      "resource_count": 22,
-      "resources_with_interactions": 22,
+      "resource_count": 146,
+      "resources_with_interactions": 146,
       "software_name": "AmeriHealth Caritas",
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -1389,12 +1416,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "50246b48e28560aa",
         "first_seen": "2026-09-18"
+      },
+      {
+        "digest": "c1be2ddd4da57da2",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -1422,7 +1457,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -1567,6 +1602,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -1581,19 +1620,27 @@
     ]
   },
   "amerihealth-caritas-next-la-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 22 -> 146",
+          "resources_with_interactions: 22 -> 146"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 0,
       "profile_digest": "e3b0c44298fc1c14",
-      "resource_count": 22,
-      "resources_with_interactions": 22,
+      "resource_count": 146,
+      "resources_with_interactions": 146,
       "software_name": "AmeriHealth Caritas",
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -1803,12 +1850,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "50246b48e28560aa",
         "first_seen": "2026-09-04"
+      },
+      {
+        "digest": "c1be2ddd4da57da2",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -1836,7 +1891,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2040,6 +2095,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -2054,19 +2113,27 @@
     ]
   },
   "amerihealth-caritas-next-nc-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 22 -> 146",
+          "resources_with_interactions: 22 -> 146"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 0,
       "profile_digest": "e3b0c44298fc1c14",
-      "resource_count": 22,
-      "resources_with_interactions": 22,
+      "resource_count": 146,
+      "resources_with_interactions": 146,
       "software_name": "AmeriHealth Caritas",
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2267,12 +2334,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "50246b48e28560aa",
         "first_seen": "2026-09-04"
+      },
+      {
+        "digest": "c1be2ddd4da57da2",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -2300,7 +2375,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2501,6 +2576,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -2515,19 +2594,27 @@
     ]
   },
   "amerihealth-caritas-next-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 22 -> 146",
+          "resources_with_interactions: 22 -> 146"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 0,
       "profile_digest": "e3b0c44298fc1c14",
-      "resource_count": 22,
-      "resources_with_interactions": 22,
+      "resource_count": 146,
+      "resources_with_interactions": 146,
       "software_name": "AmeriHealth Caritas",
       "software_version": "1.0.0"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -2788,12 +2875,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "50246b48e28560aa",
         "first_seen": "2026-08-20"
+      },
+      {
+        "digest": "c1be2ddd4da57da2",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -2821,7 +2916,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -3081,6 +3176,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -3418,6 +3517,13 @@
           "tls"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "unclassified"
+        ],
+        "up": false
       }
     ]
   },
@@ -3744,23 +3850,39 @@
           "tls"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "unclassified"
+        ],
+        "up": false
       }
     ]
   },
   "atrium-health-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -3773,12 +3895,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -4056,6 +4186,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -4447,6 +4584,13 @@
           "not_found"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -4463,7 +4607,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -4476,6 +4620,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -4486,19 +4634,26 @@
     ]
   },
   "bcbs-alabama-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "declared profiles: 11 -> 17"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
-      "profile_count": 11,
-      "profile_digest": "b7d928206ce7598e",
+      "profile_count": 17,
+      "profile_digest": "82580151f5f77532",
       "resource_count": 6,
       "resources_with_interactions": 6,
       "software_name": null,
       "software_version": null
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -4643,12 +4798,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "3baa0b059b1f14d9",
         "first_seen": "2026-09-18"
+      },
+      {
+        "digest": "0319d1e92d8060f2",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -4665,7 +4828,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-21",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -4816,6 +4979,10 @@
           "unclassified"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -5147,6 +5314,13 @@
           "forbidden"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "forbidden"
+        ],
+        "up": false
       }
     ]
   },
@@ -5163,7 +5337,7 @@
       "software_version": "2025.1.0HSPD.1005.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -5375,6 +5549,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -5386,19 +5564,28 @@
     ]
   },
   "bcbs-louisiana-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'May 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "May 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -5599,12 +5786,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-09-04"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -5621,7 +5816,7 @@
       "software_version": "0.5.0"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -5934,6 +6129,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -5956,7 +6155,7 @@
       "software_version": "0.5.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -5968,6 +6167,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -5991,7 +6194,7 @@
       "software_version": "7.6.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6191,6 +6394,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -6214,7 +6421,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6414,6 +6621,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -6425,19 +6636,28 @@
     ]
   },
   "bcbsnc-provider-directory": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 6 -> 11",
+          "resources_with_interactions: 6 -> 11",
+          "declared profiles: 1 -> 6"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": false,
       "fhir_version": "4.0.1",
-      "profile_count": 1,
-      "profile_digest": "39395f566c57829b",
-      "resource_count": 6,
-      "resources_with_interactions": 6,
+      "profile_count": 6,
+      "profile_digest": "70f60a69ac1fabfa",
+      "resource_count": 11,
+      "resources_with_interactions": 11,
       "software_name": null,
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6638,12 +6858,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "e622c747446e1725",
         "first_seen": "2026-09-04"
+      },
+      {
+        "digest": "e7ff1f2aa43d387d",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -6660,6 +6888,12 @@
           "software_version: '4.0.1 3.11.2 v1.0.0-rc+202609291200 22bf7ee' -> '4.0.1 3.11.3 main c68e2e1'"
         ],
         "date": "2026-10-10"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -6670,10 +6904,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 main c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -6818,6 +7052,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -6832,6 +7070,10 @@
       {
         "digest": "f1e1b6795a0b6dd9",
         "first_seen": "2026-10-10"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -6848,7 +7090,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -7048,6 +7290,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -7079,7 +7325,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -7279,6 +7525,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -7631,6 +7881,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -7665,6 +7922,14 @@
           "software_version: '0.59.0' -> '0.60.1'"
         ],
         "date": "2026-10-23"
+      },
+      {
+        "changes": [
+          "software_version: '0.60.1' -> '0.66.0'",
+          "resource_count: 45 -> 47",
+          "resources_with_interactions: 45 -> 47"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -7672,13 +7937,13 @@
       "fhir_version": "4.0.1",
       "profile_count": 67,
       "profile_digest": "2bd7ab6d6573364f",
-      "resource_count": 45,
-      "resources_with_interactions": 45,
+      "resource_count": 47,
+      "resources_with_interactions": 47,
       "software_name": "Orchestrate Server",
-      "software_version": "0.60.1"
+      "software_version": "0.66.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -7879,6 +8144,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -7901,6 +8170,10 @@
       {
         "digest": "a5f6e0bec62d847f",
         "first_seen": "2026-10-23"
+      },
+      {
+        "digest": "36ce311e94a02fef",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -7929,6 +8202,14 @@
           "software_version: '0.59.0' -> '0.60.1'"
         ],
         "date": "2026-10-23"
+      },
+      {
+        "changes": [
+          "software_version: '0.60.1' -> '0.66.0'",
+          "resource_count: 45 -> 47",
+          "resources_with_interactions: 45 -> 47"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -7936,13 +8217,13 @@
       "fhir_version": "4.0.1",
       "profile_count": 67,
       "profile_digest": "2bd7ab6d6573364f",
-      "resource_count": 45,
-      "resources_with_interactions": 45,
+      "resource_count": 47,
+      "resources_with_interactions": 47,
       "software_name": "Orchestrate Server",
-      "software_version": "0.60.1"
+      "software_version": "0.66.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -8142,6 +8423,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -8165,6 +8450,10 @@
       {
         "digest": "a5f6e0bec62d847f",
         "first_seen": "2026-10-23"
+      },
+      {
+        "digest": "36ce311e94a02fef",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -8181,7 +8470,7 @@
       "software_version": "5.4.1.13_edfx"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -8485,6 +8774,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -8508,7 +8801,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -8812,6 +9105,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -9209,6 +9506,13 @@
           "not_found"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -9225,7 +9529,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -9537,6 +9841,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -9560,7 +9868,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -9873,6 +10181,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -9895,7 +10207,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -9907,6 +10219,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -9996,6 +10312,12 @@
           "software_version: '2.273.0' -> '2.275.0'"
         ],
         "date": "2026-10-15"
+      },
+      {
+        "changes": [
+          "software_version: '2.275.0' -> '2.298.0'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -10006,10 +10328,10 @@
       "resource_count": 3,
       "resources_with_interactions": 3,
       "software_name": "Blue Button API: Direct",
-      "software_version": "2.275.0"
+      "software_version": "2.298.0"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -10322,6 +10644,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -10380,6 +10706,10 @@
       {
         "digest": "ecb5c5df7af27710",
         "first_seen": "2026-10-15"
+      },
+      {
+        "digest": "93d273b16c64e11d",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -10390,6 +10720,12 @@
           "software_version: '4.0.1 3.6.1 v1.0.0-rc+202507231200 459de5a' -> '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1'"
         ],
         "date": "2026-10-13"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -10400,10 +10736,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -10604,6 +10940,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -10614,6 +10954,10 @@
       {
         "digest": "ba4326cd0c94439a",
         "first_seen": "2026-10-13"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -10624,6 +10968,12 @@
           "software_version: '4.0.1 3.6.1 v1.0.0-rc+202507231200 459de5a' -> '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1'"
         ],
         "date": "2026-10-13"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -10634,10 +10984,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -10838,6 +11188,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -10848,6 +11202,10 @@
       {
         "digest": "ba4326cd0c94439a",
         "first_seen": "2026-10-13"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -10864,6 +11222,12 @@
           "software_version: '4.0.1 3.11.2 v1.0.0-rc+202609291200 22bf7ee' -> '4.0.1 3.11.3 main c68e2e1'"
         ],
         "date": "2026-10-10"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -10874,10 +11238,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 main c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -11078,6 +11442,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -11092,6 +11460,10 @@
       {
         "digest": "f1e1b6795a0b6dd9",
         "first_seen": "2026-10-10"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -11108,7 +11480,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -11120,6 +11492,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -11131,19 +11507,27 @@
     ]
   },
   "elation-fhir-api": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'v5.9.0' -> 'v5.12.0'",
+          "declared profiles: 59 -> 32"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
-      "profile_count": 59,
-      "profile_digest": "539de6e6e86c592a",
+      "profile_count": 32,
+      "profile_digest": "d0e12fdfdd58fb2b",
       "resource_count": 143,
       "resources_with_interactions": 143,
       "software_name": "Kodjin FHIR Server",
-      "software_version": "v5.9.0"
+      "software_version": "v5.12.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -11156,17 +11540,37 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "1dd7eca27db321a4",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "5afd7b8a074b9987",
+        "first_seen": "2026-12-31"
       }
     ]
   },
   "elevance-anthem-bcbs-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 36,
+      "resources_with_interactions": 36,
+      "software_name": "hos-fhir-server",
+      "software_version": "1.0.0"
+    },
     "first_seen": "2026-09-04",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -11488,6 +11892,16 @@
           "authentication_required"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "51f2947ac13c84d0",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -11512,7 +11926,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-19",
@@ -11777,6 +12191,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -11799,6 +12217,12 @@
           "resources_with_interactions: 59 -> 60"
         ],
         "date": "2026-08-12"
+      },
+      {
+        "changes": [
+          "software_version: 'August 2026' -> 'November 2026'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -11809,10 +12233,10 @@
       "resource_count": 60,
       "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "August 2026"
+      "software_version": "November 2026"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -12125,6 +12549,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -12135,6 +12563,10 @@
       {
         "digest": "65957f89e7164cd4",
         "first_seen": "2026-08-12"
+      },
+      {
+        "digest": "1c15d928d425e756",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -12151,7 +12583,7 @@
       "software_version": "8.6.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -12163,6 +12595,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -12214,6 +12650,12 @@
           "software_version: '6.10.0+85497ec0fbbebba6d026fcb7f8ca70efc9955b69' -> '6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9'"
         ],
         "date": "2026-10-22"
+      },
+      {
+        "changes": [
+          "software_version: '6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9' -> '6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -12224,10 +12666,10 @@
       "resource_count": 146,
       "resources_with_interactions": 146,
       "software_name": "Firely Server",
-      "software_version": "6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9"
+      "software_version": "6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -12540,6 +12982,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -12558,6 +13004,10 @@
       {
         "digest": "6b559e25f279baff",
         "first_seen": "2026-10-22"
+      },
+      {
+        "digest": "66f2185ceba03ece",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -12574,6 +13024,12 @@
           "software_version: '6.10.0+85497ec0fbbebba6d026fcb7f8ca70efc9955b69' -> '6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9'"
         ],
         "date": "2026-10-22"
+      },
+      {
+        "changes": [
+          "software_version: '6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9' -> '6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -12584,10 +13040,10 @@
       "resource_count": 158,
       "resources_with_interactions": 158,
       "software_name": "Firely Server",
-      "software_version": "6.11.0+e93203938317a9e660c7c512c20e3dcd0ec7dbe9"
+      "software_version": "6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -12904,6 +13360,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -12918,6 +13378,10 @@
       {
         "digest": "681d39471f286a70",
         "first_seen": "2026-10-22"
+      },
+      {
+        "digest": "3288bb962a7cfa51",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -12934,7 +13398,7 @@
       "software_version": "5.4.1.12_edfx"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -13194,6 +13658,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -13217,7 +13685,7 @@
       "software_version": "5.4.1.12_edfx"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-20",
@@ -13478,6 +13946,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -13488,19 +13960,28 @@
     ]
   },
   "geisinger-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -13513,12 +13994,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -13542,7 +14031,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -13742,6 +14231,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -14078,6 +14571,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -14094,7 +14594,7 @@
       "software_version": "5.4.2"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -14106,6 +14606,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -14521,6 +15025,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "timeout"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -14919,6 +15430,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "timeout"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -15326,6 +15844,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -15388,6 +15913,12 @@
           "software_version: '5.0.92' -> '5.1.2'"
         ],
         "date": "2026-10-20"
+      },
+      {
+        "changes": [
+          "software_version: '5.1.2' -> '5.3.36'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -15398,10 +15929,10 @@
       "resource_count": 24,
       "resources_with_interactions": 24,
       "software_name": "Azure Healthcare APIs",
-      "software_version": "5.1.2"
+      "software_version": "5.3.36"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -15714,6 +16245,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -15756,6 +16291,10 @@
       {
         "digest": "a61ee22c4f103d47",
         "first_seen": "2026-10-20"
+      },
+      {
+        "digest": "6bf94e18cd290d31",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -15772,7 +16311,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -15784,6 +16323,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -15813,6 +16356,12 @@
           "software_version: '4.0.1 3.11.2 v1.0.0-rc+202609291200 22bf7ee' -> '4.0.1 3.11.3 main c68e2e1'"
         ],
         "date": "2026-10-10"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -15823,10 +16372,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 main c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -16131,6 +16680,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -16149,6 +16702,10 @@
       {
         "digest": "f1e1b6795a0b6dd9",
         "first_seen": "2026-10-10"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -16484,6 +17041,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -16817,6 +17378,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "forbidden"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -17150,6 +17718,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "redirect_refused"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -17545,6 +18120,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "dns"
+        ],
+        "up": false
       }
     ]
   },
@@ -17591,6 +18173,12 @@
           "software_version: '5.0.92' -> '5.1.2'"
         ],
         "date": "2026-10-20"
+      },
+      {
+        "changes": [
+          "software_version: '5.1.2' -> '5.3.36'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -17601,10 +18189,10 @@
       "resource_count": 146,
       "resources_with_interactions": 145,
       "software_name": "Azure Healthcare APIs",
-      "software_version": "5.1.2"
+      "software_version": "5.3.36"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-19",
@@ -17869,6 +18457,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -17903,6 +18495,10 @@
       {
         "digest": "739867e211b2e7cc",
         "first_seen": "2026-10-20"
+      },
+      {
+        "digest": "c1d763aaa1500325",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -17919,7 +18515,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -18232,6 +18828,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -18242,19 +18842,28 @@
     ]
   },
   "johns-hopkins-medicine-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'May 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "May 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -18267,12 +18876,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -18289,7 +18906,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -18301,6 +18918,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -18320,6 +18941,13 @@
           "declared profiles: 15 -> 0"
         ],
         "date": "2026-09-02"
+      },
+      {
+        "changes": [
+          "resource_count: 12 -> 15",
+          "resources_with_interactions: 12 -> 15"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -18327,13 +18955,13 @@
       "fhir_version": "4.0.1",
       "profile_count": 0,
       "profile_digest": "e3b0c44298fc1c14",
-      "resource_count": 12,
-      "resources_with_interactions": 12,
+      "resource_count": 15,
+      "resources_with_interactions": 15,
       "software_name": null,
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -18662,6 +19290,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -18672,6 +19304,10 @@
       {
         "digest": "1a6174e399ad1f11",
         "first_seen": "2026-09-02"
+      },
+      {
+        "digest": "ac8be0bd355ddefb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -18721,7 +19357,7 @@
       "software_version": "5.4.1.13_edfx"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -19026,6 +19662,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -19040,7 +19680,14 @@
     ]
   },
   "mass-general-brigham-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'August 2025' -> 'May 2026'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -19049,10 +19696,10 @@
       "resource_count": 59,
       "resources_with_interactions": 59,
       "software_name": "Epic",
-      "software_version": "August 2025"
+      "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -19065,12 +19712,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "ba88bb24c0d569e2",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "0ade5a6bc074c189",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -19087,7 +19742,7 @@
       "software_version": "5.4.1.14_edfx"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -19288,6 +19943,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -19299,12 +19958,6 @@
   },
   "medplum": {
     "events": [
-      {
-        "changes": [
-          "software_version: '5.1.42-2ec3843' -> '5.1.43-dfbf43c'"
-        ],
-        "date": "2026-09-30"
-      },
       {
         "changes": [
           "software_version: '5.1.43-dfbf43c' -> '5.2.0-30b2a62'"
@@ -19418,6 +20071,12 @@
           "software_version: '5.2.7-dbaac8c' -> '5.2.7-7e139c3'"
         ],
         "date": "2026-10-23"
+      },
+      {
+        "changes": [
+          "software_version: '5.2.7-7e139c3' -> '5.3.1-61b6a6f'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -19428,10 +20087,10 @@
       "resource_count": 146,
       "resources_with_interactions": 146,
       "software_name": "medplum",
-      "software_version": "5.2.7-7e139c3"
+      "software_version": "5.3.1-61b6a6f"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -19744,13 +20403,13 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
-      {
-        "digest": "60613366d79c21f0",
-        "first_seen": "2026-09-25"
-      },
       {
         "digest": "a762d55b45195b55",
         "first_seen": "2026-09-26"
@@ -19842,6 +20501,10 @@
       {
         "digest": "7dc770186d93d8d4",
         "first_seen": "2026-10-23"
+      },
+      {
+        "digest": "d7351c6e9a205a14",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -19858,7 +20521,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -19870,6 +20533,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -19893,7 +20560,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -20093,6 +20760,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -20116,7 +20787,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -20316,6 +20987,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -20339,7 +21014,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -20351,6 +21026,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -20362,19 +21041,28 @@
     ]
   },
   "mount-sinai-health-system-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'May 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "May 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -20387,29 +21075,46 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
   "network-health-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -20610,12 +21315,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-09-04"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -20941,11 +21654,25 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
   "nextgen-enterprise-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: '5.0.1.698' -> '5.0.1.709'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -20954,10 +21681,10 @@
       "resource_count": 28,
       "resources_with_interactions": 28,
       "software_name": "Nextgen FHIR Server",
-      "software_version": "5.0.1.698"
+      "software_version": "5.0.1.709"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -20970,12 +21697,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "ed32cf71a155eb9e",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "85625dd6cd4fde90",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -20992,7 +21727,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21004,6 +21739,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -21015,19 +21754,28 @@
     ]
   },
   "nyu-langone-medical-center-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21039,6 +21787,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -21046,23 +21798,36 @@
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
   "ochsner-health-system-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'May 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "May 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21075,12 +21840,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -21097,7 +21870,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21109,6 +21882,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -21132,7 +21909,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -21445,6 +22222,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -21499,7 +22280,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -21700,6 +22481,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -21726,7 +22511,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21738,6 +22523,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -21761,7 +22550,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21773,6 +22562,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -21796,7 +22589,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21809,6 +22602,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -21819,19 +22616,28 @@
     ]
   },
   "premera-patient-access": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "resource_count: 33 -> 23",
+          "resources_with_interactions: 33 -> 23",
+          "declared profiles: 78 -> 54"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
-      "profile_count": 78,
-      "profile_digest": "a099a941c9d94644",
-      "resource_count": 33,
-      "resources_with_interactions": 33,
+      "profile_count": 54,
+      "profile_digest": "216b99237a6f7243",
+      "resource_count": 23,
+      "resources_with_interactions": 23,
       "software_name": "Opala",
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -21976,12 +22782,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "8440aaab9057ff3a",
         "first_seen": "2026-09-18"
+      },
+      {
+        "digest": "084481a2914676ce",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -21998,7 +22812,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-18",
@@ -22142,6 +22956,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -22171,6 +22989,12 @@
           "software_version: '4.0.1 3.11.2 v1.0.0-rc+202609291200 22bf7ee' -> '4.0.1 3.11.3 main c68e2e1'"
         ],
         "date": "2026-10-10"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -22181,10 +23005,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.11.3 main c68e2e1"
+      "software_version": "4.0.1 3.13.1 main e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -22385,6 +23209,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -22403,6 +23231,10 @@
       {
         "digest": "f1e1b6795a0b6dd9",
         "first_seen": "2026-10-10"
+      },
+      {
+        "digest": "c1cf158d46a350eb",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -22728,11 +23560,25 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
   "providence-health-and-services-washington-montana-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'May 2026'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -22741,10 +23587,10 @@
       "resource_count": 59,
       "resources_with_interactions": 59,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22757,12 +23603,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "0ade5a6bc074c189",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -22786,7 +23640,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -22986,6 +23840,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -23013,7 +23871,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -23214,6 +24072,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -23224,7 +24086,14 @@
     ]
   },
   "san-bernardino-bhsd-provider-directory": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: '1.2.21' -> '1.2.24'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": false,
       "fhir_version": "4.0.1",
@@ -23233,10 +24102,10 @@
       "resource_count": 9,
       "resources_with_interactions": 9,
       "software_name": "Netsmart CareConnect FHIR Connector",
-      "software_version": "1.2.21"
+      "software_version": "1.2.24"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -23248,6 +24117,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -23255,23 +24128,36 @@
       {
         "digest": "ea06220a7e763aa0",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "b066cf4ba9341f15",
+        "first_seen": "2026-12-31"
       }
     ]
   },
   "sanford-health-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'February 2026' -> 'August 2026'",
+          "resource_count: 59 -> 60",
+          "resources_with_interactions: 59 -> 60"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
       "profile_count": 47,
       "profile_digest": "e55449568eb40a17",
-      "resource_count": 59,
-      "resources_with_interactions": 59,
+      "resource_count": 60,
+      "resources_with_interactions": 60,
       "software_name": "Epic",
-      "software_version": "February 2026"
+      "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -23284,12 +24170,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "13005aebfa24ceec",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "65957f89e7164cd4",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -23306,7 +24200,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -23610,6 +24504,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -23641,7 +24539,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-08",
@@ -23946,6 +24844,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -23972,7 +24874,7 @@
       "software_version": "HealthShare Unified Care Record 2024.1.1 Build: 1004 Adhoc: 24053 [HealthShare Modules: Core:27.0 + Patient Index:27.0] - IRIS for Windows (x86-64) 2023.1.2 (Build 450_0_23727U) Thu Oct 17 2024 13:08:07 EDT"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -24172,6 +25074,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -24195,7 +25101,7 @@
       "software_version": "2020.2"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -24395,6 +25301,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -24826,6 +25736,13 @@
         "date": "2026-10-23",
         "kinds": [
           "server_error"
+        ],
+        "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "dns"
         ],
         "up": false
       }
@@ -25260,6 +26177,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "kinds": [
+          "dns"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -25282,7 +26206,7 @@
       "software_version": "2019.08.PRE"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -25603,6 +26527,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -25626,7 +26554,7 @@
       "software_version": "2019.08.PRE"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -25948,6 +26876,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -25958,7 +26890,14 @@
     ]
   },
   "stanford-health-care-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'November 2025' -> 'May 2026'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -25967,10 +26906,10 @@
       "resource_count": 59,
       "resources_with_interactions": 59,
       "software_name": "Epic",
-      "software_version": "November 2025"
+      "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -25983,12 +26922,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "259bad523facfe64",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "0ade5a6bc074c189",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -26005,7 +26952,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26017,6 +26964,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26040,7 +26991,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26052,6 +27003,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26075,7 +27030,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26087,6 +27042,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26110,7 +27069,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26122,6 +27081,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26145,6 +27108,12 @@
           "software_version: '4.5.0.9' -> '4.6.1.7'"
         ],
         "date": "2026-09-23"
+      },
+      {
+        "changes": [
+          "software_version: '4.6.1.7' -> '4.8.2.17'"
+        ],
+        "date": "2026-12-31"
       }
     ],
     "fingerprint": {
@@ -26155,10 +27124,10 @@
       "resource_count": 9,
       "resources_with_interactions": 9,
       "software_name": "optum-flex-server-default",
-      "software_version": "4.6.1.7"
+      "software_version": "4.8.2.17"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-19",
@@ -26426,6 +27395,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -26440,6 +27413,10 @@
       {
         "digest": "6612525a2905e55b",
         "first_seen": "2026-09-23"
+      },
+      {
+        "digest": "690cf111e03ea527",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -26456,7 +27433,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26468,6 +27445,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26491,7 +27472,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26503,6 +27484,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26526,7 +27511,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-05",
@@ -26839,6 +27824,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -26861,7 +27850,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26873,6 +27862,10 @@
       },
       {
         "date": "2026-10-23",
+        "up": true
+      },
+      {
+        "date": "2026-12-31",
         "up": true
       }
     ],
@@ -26884,7 +27877,14 @@
     ]
   },
   "veradigm-ehr-sandbox": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: '4.23.0.55' -> '4.23.0.77'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -26893,10 +27893,10 @@
       "resource_count": 31,
       "resources_with_interactions": 31,
       "software_name": "Veradigm FHIR",
-      "software_version": "4.23.0.55"
+      "software_version": "4.23.0.77"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -26909,12 +27909,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "2a88974e03501b9f",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "ecbe5ddcd0ad6df5",
+        "first_seen": "2026-12-31"
       }
     ]
   },
@@ -26931,7 +27939,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-09-04",
@@ -27132,6 +28140,10 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
@@ -27142,7 +28154,19 @@
     ]
   },
   "wellpoint-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 0,
+      "profile_digest": "e3b0c44298fc1c14",
+      "resource_count": 36,
+      "resources_with_interactions": 36,
+      "software_name": "hos-fhir-server",
+      "software_version": "1.0.0"
+    },
     "first_seen": "2026-08-19",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-08-19",
@@ -27529,11 +28553,28 @@
           "authentication_required"
         ],
         "up": false
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "51f2947ac13c84d0",
+        "first_seen": "2026-12-31"
       }
     ]
   },
   "yale-new-haven-health-system-fhir": {
-    "events": [],
+    "events": [
+      {
+        "changes": [
+          "software_version: 'November 2025' -> 'May 2026'"
+        ],
+        "date": "2026-12-31"
+      }
+    ],
     "fingerprint": {
       "declares_oauth_security": true,
       "fhir_version": "4.0.1",
@@ -27542,10 +28583,10 @@
       "resource_count": 59,
       "resources_with_interactions": 59,
       "software_name": "Epic",
-      "software_version": "November 2025"
+      "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-10-23",
+    "last_seen": "2026-12-31",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27558,12 +28599,20 @@
       {
         "date": "2026-10-23",
         "up": true
+      },
+      {
+        "date": "2026-12-31",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "259bad523facfe64",
         "first_seen": "2026-10-21"
+      },
+      {
+        "digest": "0ade5a6bc074c189",
+        "first_seen": "2026-12-31"
       }
     ]
   }

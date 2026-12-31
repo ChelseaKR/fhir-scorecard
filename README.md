@@ -26,26 +26,28 @@ publish a letter grade with a short, prioritized list of findings and spec citat
 
 ```mermaid
 flowchart LR
-    M["3-Vantage GitHub Runner Matrix (Linux / macOS / Windows)"] --> R["Consensus Reconciler (vantage.py)"]
-    R --> G["Deterministic Spec-Cited Grader and IG Readiness Analyzer"]
-    G --> H["capability-history Drift and Availability Branch"]
+    M["3-Vantage GitHub Runner Matrix + Off-Network Probes"] --> R["Consensus & Split Reconciler (vantage.py)"]
+    R --> G["Deterministic Spec-Cited Grader, IG Readiness & CORS/OAuth Diagnostics"]
+    G --> H["capability-history Drift, Availability & Grade Ledger Branch"]
     G --> S["Static Public Observatory and Citable CSV / JSON API"]
     S --> P["Read-Only MCP Server (stdio JSON-RPC 2.0)"]
 ```
 
 | Operational boundary | Enforced invariant |
 |---|---|
-| **Registry scale** | `125` enabled endpoints across `5` categories (`44` Payer Patient Access APIs, `39` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `21` curated cohorts |
+| **Registry scale** | `131` enabled endpoints across `5` categories (`47` Payer Patient Access APIs, `42` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `31` curated cohorts |
 | **Discovery requests** | `2` unauthenticated GET discovery paths per endpoint (`[base]/metadata` and `[base]/.well-known/smart-configuration`); redirect-guarded ceiling of `8` GETs/run and `24`/day across `3` probing vantages (`0` probes during publish) |
 | **Zero PHI / zero auth** | Zero patient data, zero authentication headers or cookies, HTTPS enforced on every hop, and fail-closed redirect confinement (`DiscoveryRedirectHandler`) |
-| **IG readiness surface** | Ungraded detection across `CapabilityStatement` and SMART discovery for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, and FHIR Bulk Data (`$export` and SMART `system/` Backend Services) |
-| **Publishing gates** | `12` mechanical accessibility checks (`7` WCAG 2.2 Level A + `5` project rules), `2` transfer-weight budgets (`65,536` B per page, `655,360` B shared assets), site-contract and cross-surface grade audits, and `95%` branch-coverage floor |
+| **IG & discovery diagnostics** | Ungraded detection across `CapabilityStatement`, SMART discovery, and HTTP headers for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, FHIR Bulk Data (`$export` and SMART `system/` Backend Services), browser-launch CORS headers, and cross-document OAuth URI consistency |
+| **Publishing gates** | `12` mechanical accessibility checks (`7` WCAG 2.2 Level A + `5` project rules), `2` transfer-weight budgets (`65,536` B per page, `655,360` B shared assets), site-contract and cross-surface grade audits, 95% Wilson score intervals with small-cell suppression, and `95%` branch-coverage floor |
 
 ## Field findings
 
-Every figure below is computed directly from committed artifacts in this repository (`data/registry.json`, `data/cohorts/`, `data/frames/qhp-landscape-py2026-individual-medical.csv`, `data/history.json`, and `tests/fixtures/`) and gated by `tests/test_field_findings.py` so no count or claim can drift silently.
+Every figure below is computed directly from committed artifacts in this repository (`data/registry.json`, `data/cohorts/`, `data/frames/qhp-landscape-py2026-individual-medical.csv`, `data/history.json`, and `tests/fixtures/`) and gated by `tests/test_field_findings.py` and `tests/test_national_census_findings.py` so no count or claim can drift silently.
 
-- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `125` enabled endpoints (`44` `payer`, `39` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `113` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `12` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `20` marketplace cohorts have reviewed `133` organizations (`80` verified live, `6` documented unreachable, `47` publishing no public base URL to an unregistered visitor) and `43` remain explicitly marked not yet reviewed.
+![PY2026 Federal Marketplace Public FHIR Endpoint Census](docs/assets/national-marketplace-census-2026.svg)
+
+- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `131` enabled endpoints (`47` `payer`, `42` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `114` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `17` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `30` marketplace cohorts have reviewed `176` organizations (`94` verified live — `53.4%`, 95% Wilson score interval `46.0%` to `60.6%`; `9` documented unreachable; `73` publishing no public base URL to an unregistered visitor) and `0` remain explicitly marked not yet reviewed (see the [national census findings brief](docs/findings/2026-12-31-national-marketplace-fhir-census.md) and [`/coverage/`](https://chelseakr.github.io/fhir-scorecard/coverage/)).
 - **Seed availability and capability-drift history (`data/history.json`, observations `2026-08-05` to `2026-08-07`):** Across the `2026-08-05` to `2026-08-07` seed window covering `19` endpoints and `38` recorded checks (`38` of `38` answering `/metadata`), `2` surfaces recorded `3` forward software-version drift events (`cms-blue-button-2` moving `2.259.0 -> 2.260.0` on `2026-08-07`; `medplum` advancing `5.1.27-042f741 -> 5.1.28-9e40e9c -> 5.1.28-cc10540` across `2026-08-05` and `2026-08-07`). In those `2026-08-07` fingerprints, `5` of `19` surfaces declare `0` `rest.resource.supportedProfile` canonicals and `8` of `19` omit `software.name` or `software.version`.
 - **Dated production discovery captures (`tests/fixtures/`, captured `2026-08-14` and `2026-09-12`; dated fixture snapshots, not live claims about today):**
   - `oracle-health-open` (captured `2026-08-14`): answers `/metadata` with a `42`-resource R4 `CapabilityStatement` (`48` `supportedProfile` canonicals, `1` `instantiates` canonical, `6` operations) while returning HTTP `404` on `/.well-known/smart-configuration` and omitting OAuth security declarations (`declares_oauth_security: false`).
@@ -181,9 +183,11 @@ reached from that network on that day*, with the reason, rather than as an endpo
 
 Each vantage counts once. The publishing run makes no probe of its own and grades the documents
 the probing runs retrieved (`--from-probes`); before that it re-probed under a label one artifact
-already carried, and every card reported four vantages when three had reported. Adding a
-genuinely independent vantage — a residential or other-provider runner posting a `probes-*.json`
-— is an open item in [ROADMAP.md](ROADMAP.md), and until one exists the published wording stays
+already carried, and every card reported four vantages when three had reported. An off-network
+runner can contribute an authenticated, freshness-checked `probes-<vantage>.json` via
+`fhir-scorecard probe` and the `external-probes` branch ([docs/independent-vantage.md](docs/independent-vantage.md)),
+with whole-network WAF/address-space disagreements surfaced automatically as `network_split`;
+whenever a build holds probes from only one provider network, the published wording stays
 "one network."
 
 ## What it grades (v0.1)
@@ -362,9 +366,9 @@ roster committed beside the cohort as `florida-marketplace.roster.csv`. Nine of 
 a base URL this project could verify from the organization's own documentation, which inverts the
 Texas result, and the smallest issuers are among the cleanest publishers: a brand-new one-county
 plan prints its base URLs in the open while three national names publish nothing a stranger can
-reach. The frame behind the twenty marketplace cohorts is national - 176 state-issuer organizations
+reach. The frame behind the thirty marketplace cohorts is national - 176 state-issuer organizations
 across 30 federally-facilitated-exchange states, committed under `data/frames/` - of which those
-cohorts have reviewed 133; the other 43 are *not yet reviewed*, a statement about this
+cohorts have reviewed 176; the other 0 are *not yet reviewed*, a statement about this
 project's progress that is never rendered as "publishes nothing"
 (see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md)).
 
@@ -372,8 +376,14 @@ project's progress that is never rendered as "publishes nothing"
 
 `docs/findings/` holds dated write-ups of what pointing this tool at real endpoints produced,
 with the evidence beside each one and every published figure recomputed from that evidence by
-`tests/test_findings_evidence.py` rather than typed.
+`tests/test_findings_evidence.py` and `tests/test_national_census_findings.py` rather than typed.
 
+- [What 176 HealthCare.gov issuers across all 30 federal-marketplace states publish about their FHIR endpoints](docs/findings/2026-12-31-national-marketplace-fhir-census.md)
+  (national census completed 2026-12-31): all 30 states and 176 state-issuer organizations on
+  CMS's PY2026 HealthCare.gov frame reviewed (`0` not yet reviewed). 94 (`53.4%`, 95% Wilson
+  interval `46.0%` to `60.6%`) publish a live-verified FHIR base URL, 9 publish a base URL that
+  did not answer, and 73 publish no base URL readable without registration — with Provider
+  Directory surfaces carrying 54 of the 94 verified rows by themselves.
 - [What 27 California health plans publish about their FHIR endpoints](docs/findings/2026-08-15-california-payer-cohort.md)
   (curation review of 2026-08-07): 8 of 27 organizations on a public roster publish a base URL
   this project could verify. The other 19 are split four ways rather than counted as one
@@ -386,7 +396,7 @@ with the evidence beside each one and every published figure recomputed from tha
   outside, while the shared Provider Directory address in the same document still answers and is
   stable. The re-check is a dated section on the write-up, not an edit to what was seen on 08-07.
 
-Neither is a compliance determination, and both say so.
+None of the three is a compliance determination, and all three say so.
 
 ## The site
 
@@ -406,18 +416,22 @@ dressed as a metric.
 
 `/over-time/` reports what changed across the record, one section per calendar month, computed
 on every publish from the observation record and stored nowhere. It says who was observed, who
-answered every check, and what changed in what they declare. It does **not** report grade
-changes, and says why on the page: the record retains availability and a capability fingerprint
-and has never retained a grade, so no run can look up last month's letter, and deriving one
-from the fingerprint would invent a measurement nobody took.
+answered every check, and what changed in what they declare. `history.json` retains availability
+and a capability fingerprint and has never retained a grade, so deriving a grade from it would
+invent a measurement nobody took; when the separate `grade-history.json` ledger
+([ADR 0008](docs/adr/0008-grade-history.md)) holds recorded runs across two dates, `/over-time/`
+reports those recorded letter movements in a dedicated section without touching `history.json`.
 
 `/coverage/` answers the question the frame was built for: how much of the federal marketplace
 has a publicly checkable FHIR endpoint at all. Every one of the 176 state-issuer organizations
 lands in exactly one of four populations, and no two of them are ever added together: publishes
-a base URL a conformance document was retrieved from (80), publishes one that did not answer
-(6), was reviewed and publishes none a stranger can read (47), and not yet reviewed (43). The
+a base URL a conformance document was retrieved from (94), publishes one that did not answer
+(9), was reviewed and publishes none a stranger can read (73), and not yet reviewed (0). The
 fourth is a fact about this project's progress, never about an issuer, and `publishing_rate`
-raises rather than compute a rate over a set that contains one.
+raises rather than compute a rate over a set that contains one. Published shares carry a 95%
+Wilson score confidence interval with a 20-organization small-cell suppression floor
+([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)), also exported at
+`api/coverage.json`.
 
 `/availability/` orders the endpoints that have enough recorded observations to state a share,
 within each kind and never across one, and names the endpoints that do not with their counts
@@ -497,8 +511,14 @@ the CapabilityStatement declares an `export` operation or instantiates the Bulk 
 guide. None of it is graded. Five answers are kept apart: declared; not listed; not
 declared because the field is absent; unreadable; and not retrieved. The field-absent answer
 matters most, because `token_endpoint_auth_methods_supported` is OPTIONAL, so its absence is
-not a refusal. The same block is in `api/endpoint/<id>.json`, in `check`'s terminal report and
-result JSON, and in the Action's job summary. The published `scorecards.json` does not carry it.
+not a refusal. Beside it, each endpoint page and `api/endpoint/<id>.json` also carry
+`discovery_diagnostics` — five zero-extra-request checks over the already-fetched responses for
+browser-launch `Access-Control-Allow-Origin` headers on `/metadata` and SMART discovery,
+agreement with `CapabilityStatement.rest.security.cors`, HTTPS/host hygiene on declared OAuth
+URIs, and cross-document authorization/token URI consistency between `/metadata` and
+`/.well-known/smart-configuration`, all ungraded and cited to retained corpus passages. The same
+blocks appear in `check`'s terminal report and result JSON; the published `scorecards.json` does
+not change shape.
 
 What the site promises about itself is checked rather than asserted. `fhir-scorecard
 audit-site site/` reads a built directory and reports every page the sitemap omits, every
@@ -551,14 +571,15 @@ and registry size is gated on payers publishing base URLs.
 | `api/index.json` counts | `endpoints_listed` is how many endpoints the registry carries and the run graded; `answered_on_this_run` is how many answered a probe during it. Never one standing in for the other |
 | `dataset.schema.json` | Column names, types, and meanings |
 | `api/index.json` | Every endpoint with links to its detail and its page |
-| `api/endpoint/<id>.json` | Full scorecard: dimensions, findings, citations, drift, and `app_to_server`: what the endpoint's own documents declare about SMART Backend Services and Bulk Data, observed and never graded |
-| `api/history/<id>.json` | Every recorded observation for one endpoint, with its date and whether it answered, plus its declaration timeline. `answered_percent` is `null`, never `0`, below the 14-observation reporting floor, and `declaration_returns` is never merged into `declaration_changes` |
+| `api/endpoint/<id>.json` | Full scorecard: dimensions, findings, citations, drift, `network_split`, `app_to_server`, and `discovery_diagnostics` (zero-extra-request CORS header and cross-document OAuth URI checks), observed and never graded |
+| `api/coverage.json` | Machine-readable federal-marketplace coverage census and per-state populations, with 95% Wilson score intervals and 20-organization small-cell suppression ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)) |
+| `api/history/<id>.json` | Every recorded observation for one endpoint, with its date and whether it answered, plus its declaration timeline and `answered_estimate` (95% Wilson interval at or above the 14-observation floor; `answered_percent` is `null`, never `0`, below it, and `declaration_returns` is never merged into `declaration_changes`) |
 | `scorecards.json` | The complete graded payload in one file |
 | `feed.xml` | Atom 1.0 feed of every recorded event, newest 100, with the count it carries out of the count the record holds |
 | `endpoint/<id>/feed.xml` | The same for one endpoint, uncapped. Also `<cohort>/feed.xml` per cohort. `api/index.json` names every feed this build wrote, and never one it did not |
 | `endpoint/<id>/capabilities/` | Every resource the endpoint's CapabilityStatement declares, with its interactions, search parameters, operations and profile count. Split by resource on the largest declarations, never truncated |
 | `api/capabilities/<id>.json` | The same declaration as flat rows (`resource`, `interaction`, `search_parameter`, `operation`, `profile`), with the retrieval date and the document's SHA-256. `rows` is `null` where nothing could be read and `[]` only where a CapabilityStatement declares nothing. Documented by `capabilities.schema.json` |
-| `api/endpoint/<id>.json` `grade_change`, `api/grade-history/<id>.json` | **Opt-in, off on the daily publish** ([ADR 0008](docs/adr/0008-grade-history.md), accepted 2026-10-22; the publishing workflow can record it behind the repository variable `GRADE_HISTORY_RECORDING`, which defaults to off, so nothing is recorded until it is set). Only a run given `--grade-history PATH` keeps an append-only record of the letter each run published and writes these. `grade_change` says whether this run's letter is `first_recorded`, `unchanged`, `changed` (with a direction) or `not_observed_this_run`, and which earlier run it was compared against. A run that observed nothing is skipped when looking back and is never read as a fall. The key is absent, not `null`, on a run that kept no record |
+| `api/endpoint/<id>.json` `grade_change`, `api/grade-history/<id>.json` | **Enabled by default on the daily publish** ([ADR 0008](docs/adr/0008-grade-history.md), enabled 2026-12-31 behind the non-destructive kill-switch `GRADE_HISTORY_RECORDING`; setting `GRADE_HISTORY_RECORDING=false` pauses recording while preserving the existing ledger). A run given `--grade-history PATH` keeps an append-only record of the letter each run published and writes these. `grade_change` says whether this run's letter is `first_recorded`, `unchanged`, `changed` (with a direction) or `not_observed_this_run`, and which earlier run it was compared against. A run that observed nothing is skipped when looking back and is never read as a fall. The key is absent, not `null`, on a run that kept no record |
 | `badge/<id>.svg` | Embeddable current-grade badge linking back to the endpoint evidence |
 
 A dated copy of the dataset, with a manifest a reader can check with `sha256sum`:
@@ -657,14 +678,16 @@ v0.3.0, the version this tree declares and the one a consumer pins; it is on
 [PyPI](https://pypi.org/project/fhir-scorecard/0.3.0/). Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
-GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and twenty-five
+GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and thirty-one
 endpoints across payers, payer provider directories, large health systems, a federal provider
-API, EHR vendor endpoints, and reference servers, in twenty-one curated cohorts (California payers
-and the marketplace issuers of Texas, Florida, Ohio, Wisconsin, Arizona, Michigan, Missouri,
-Oklahoma, Iowa, Kansas, Louisiana, North Carolina, Nebraska, Alabama, Alaska, Wyoming, West
-Virginia, Delaware, Indiana and Mississippi). One hundred and thirteen were verified from a retrieved
-conformance document; twelve are listed on the organization's own publication of a base URL that does
-not answer, which is a finding about the public record rather than a gap in this one. Registry
+API, EHR vendor endpoints, and reference servers, in thirty-one curated cohorts (California payers
+and the marketplace issuers of Alabama, Alaska, Arizona, Arkansas, Delaware, Florida, Hawaii,
+Indiana, Iowa, Kansas, Louisiana, Michigan, Mississippi, Missouri, Montana, Nebraska, New
+Hampshire, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, South Carolina, South Dakota,
+Tennessee, Texas, Utah, West Virginia, Wisconsin and Wyoming). One hundred and fourteen were
+verified from a retrieved conformance document; seventeen are listed on the organization's own
+publication of a base URL that does not answer, which is a finding about the public record rather
+than a gap in this one. Registry
 curation continues one roster at a time - see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md) -
 because payer base URLs are not predictable from company names. Grades are observational snapshots of public surfaces, not audits,
 rankings of care quality, or statements about any organization's compliance.

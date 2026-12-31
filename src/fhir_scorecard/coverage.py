@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -67,9 +68,16 @@ from fhir_scorecard.cohort import Cohort, CohortMember
 from fhir_scorecard.conditions import CONDITION_HEADINGS, CONDITIONS, SIDES, condition_of
 from fhir_scorecard.registry import Endpoint
 from fhir_scorecard.site import Page, json_ld
+from fhir_scorecard.statistics import Estimate, Proportion, estimate_proportion
 
-#: Site path of the coverage tracker.
+#: Site path of the coverage tracker, and its machine-readable API path.
 COVERAGE_PATH = "coverage"
+COVERAGE_API_PATH = "api/coverage.json"
+
+#: Small-cell suppression floor for named-organization publishing shares (ADR 0010, matching
+#: mrf-honest ADR 0007). Below 20 reviewed organizations a 95% Wilson interval spans more than
+#: 0.401 of the scale, so counts are published without a percentage.
+ORG_SHARE_SUPPRESSION_THRESHOLD = 20
 
 #: How a cohort's committed roster file is named beside its cohort JSON. The stem either side
 #: of it is the cohort id, which is what ties a roster's rows to the members that reviewed them.
@@ -95,6 +103,13 @@ POPULATIONS: dict[str, str] = {
         "about what the organization publishes"
     ),
 }
+
+_SVG_ROWS: tuple[tuple[str, str, str], ...] = (
+    (VERIFIED, "Verified (live CapabilityStatement)", "#1d4ed8"),
+    (DOCUMENTED_UNREACHABLE, "Documented, did not answer", "#b45309"),
+    (NO_PUBLIC_URL_FOUND, "Reviewed, no public base URL", "#475569"),
+    (NOT_YET_REVIEWED, "Not yet reviewed", "#94a3b8"),
+)
 
 #: The three populations a review can produce. The fourth is the absence of a review.
 REVIEWED_POPULATIONS: tuple[str, ...] = (VERIFIED, DOCUMENTED_UNREACHABLE, NO_PUBLIC_URL_FOUND)
@@ -278,6 +293,59 @@ def publishing_rate(orgs: list[FrameOrg]) -> tuple[int, int]:
     return sum(1 for org in orgs if org.population == VERIFIED), len(orgs)
 
 
+def publishing_estimate(
+    orgs: list[FrameOrg], *, threshold: int = ORG_SHARE_SUPPRESSION_THRESHOLD
+) -> Estimate:
+    """95% Wilson interval (with FPC on partial reviews) or stated refusal over reviewed rows.
+
+    Unreviewed rows are excluded from both numerator and denominator and supply only the finite
+    frame size ``universe_size=len(orgs)`` when ``len(reviewed) < len(orgs)`` (ADR 0010).
+    """
+    reviewed = [org for org in orgs if org.reviewed]
+    if not reviewed:
+        return estimate_proportion(numerator=0, denominator=0, threshold=threshold)
+    verified, denominator = publishing_rate(reviewed)
+    return estimate_proportion(
+        numerator=verified,
+        denominator=denominator,
+        threshold=threshold,
+        universe_size=len(orgs),
+    )
+
+
+def coverage_json(orgs: list[FrameOrg], *, generated_at: str, origin: str) -> str:
+    """Machine-readable coverage census and Wilson interval estimate (ADR 0010)."""
+    tally = counts(orgs)
+    reviewed = [org for org in orgs if org.reviewed]
+    estimate = publishing_estimate(orgs)
+    by_state: dict[str, list[FrameOrg]] = {}
+    for org in orgs:
+        by_state.setdefault(org.state, []).append(org)
+    return json.dumps(
+        {
+            "generated_at": generated_at,
+            "url": f"{origin.rstrip('/')}/{COVERAGE_PATH}/",
+            "frame_organizations": len(orgs),
+            "frame_states": len({org.state for org in orgs}),
+            "reviewed_organizations": len(reviewed),
+            "reviewed_states": len({org.state for org in reviewed}),
+            "suppression_threshold": ORG_SHARE_SUPPRESSION_THRESHOLD,
+            "populations": tally,
+            "verified_publishing_share": estimate.as_dict(),
+            "states": {
+                state: {
+                    "frame_organizations": len(rows),
+                    "populations": counts(rows),
+                    "verified_publishing_share": publishing_estimate(rows).as_dict(),
+                }
+                for state, rows in sorted(by_state.items())
+            },
+        },
+        indent=2,
+        sort_keys=True,
+    )
+
+
 def unreachable_surfaces(orgs: list[FrameOrg]) -> list[tuple[FrameOrg, str, str]]:
     """Every listed surface of every documented-unreachable organization, with its condition.
 
@@ -430,6 +498,76 @@ def _population_list(orgs: list[FrameOrg], population: str) -> str:
     return f"<ul>{items}</ul>"
 
 
+def _svg_bar_row(label: str, count: int, total: int, y: int, color: str, *, extra: str = "") -> str:
+    track_x, track_w = 248, 290
+    bar_w = round(track_w * count / total) if total and count else 0
+    bar = (
+        f'<rect x="{track_x}" y="{y}" width="{bar_w}" height="18" rx="4" fill="{color}"/>'
+        if bar_w
+        else ""
+    )
+    suffix = f" {html.escape(extra)}" if extra else ""
+    return (
+        f'<text x="20" y="{y + 13}" fill="#0f172a" font-size="12.5" font-weight="600">'
+        f"{html.escape(label)}</text>"
+        f'<rect x="{track_x}" y="{y}" width="{track_w}" height="18" rx="4" fill="#e2e8f0"/>'
+        f"{bar}"
+        f'<text x="{track_x + track_w + 12}" y="{y + 13}" fill="#0f172a" font-size="12.5" '
+        f'font-weight="700">{count}{suffix}</text>'
+    )
+
+
+def coverage_svg(orgs: list[FrameOrg], *, standalone: bool = False) -> str:
+    """Deterministic zero-JS SVG comparison of the four separate frame populations."""
+    tally = counts(orgs)
+    total = len(orgs)
+    reviewed = [org for org in orgs if org.reviewed]
+    states = len({org.state for org in orgs})
+    reviewed_states = len({org.state for org in reviewed})
+    estimate = publishing_estimate(orgs)
+    ci_note = (
+        f"({estimate.point * 100:.1f}%; 95% CI {estimate.low * 100:.1f}%-{estimate.high * 100:.1f}%)"
+        if isinstance(estimate, Proportion)
+        else ""
+    )
+    rows_svg = "".join(
+        _svg_bar_row(
+            label,
+            tally[pop],
+            total,
+            72 + idx * 36,
+            color,
+            extra=ci_note if pop == VERIFIED else "",
+        )
+        for idx, (pop, label, color) in enumerate(_SVG_ROWS)
+    )
+    summary = (
+        f"Four separate populations across {total} state-issuer organizations in {states} states "
+        f"({len(reviewed)} reviewed in {reviewed_states} states): "
+        f"{tally[VERIFIED]} verified, {tally[DOCUMENTED_UNREACHABLE]} documented unreachable, "
+        f"{tally[NO_PUBLIC_URL_FOUND]} reviewed with no public base URL, "
+        f"{tally[NOT_YET_REVIEWED]} not yet reviewed."
+    )
+    xmlns = ' xmlns="http://www.w3.org/2000/svg"' if standalone else ""
+    style = "" if standalone else ' style="max-width:100%;height:auto;margin:0.75rem 0 1.25rem;"'
+    return (
+        f'<svg{xmlns} viewBox="0 0 720 232" role="img" '
+        f'aria-label="{html.escape(summary)}"{style} '
+        'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+        '<rect x="1" y="1" width="718" height="230" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>'
+        '<text x="20" y="28" fill="#0f172a" font-size="15" font-weight="700">'
+        "PY2026 Federal Marketplace Public FHIR Endpoint Census</text>"
+        '<text x="20" y="48" fill="#475569" font-size="12">'
+        f"{len(reviewed)} of {total} state-issuer organizations reviewed across "
+        f"{reviewed_states} of {states} HealthCare.gov states (four populations, never summed)"
+        "</text>"
+        f"{rows_svg}"
+        '<text x="20" y="220" fill="#64748b" font-size="11">'
+        "Source: CMS QHP Landscape PY2026 Individual Medical frame + committed state cohort reviews."
+        "</text></svg>"
+    )
+
+
 def page(orgs: list[FrameOrg], origin: str) -> Page:
     """The coverage tracker: four populations over the frame, none of them added together."""
     tally = counts(orgs)
@@ -438,15 +576,29 @@ def page(orgs: list[FrameOrg], origin: str) -> Page:
     reviewed_states = {org.state for org in reviewed}
     if reviewed:
         verified, denominator = publishing_rate(reviewed)
+        estimate = publishing_estimate(orgs)
+        interval_clause = (
+            f" ({estimate.point * 100:.1f}%, {estimate.confidence * 100:.0f}% Wilson score "
+            f"interval {estimate.low * 100:.1f}% to {estimate.high * 100:.1f}%)"
+            if isinstance(estimate, Proportion)
+            else f" (percentage suppressed below {ORG_SHARE_SUPPRESSION_THRESHOLD} reviewed organizations)"
+        )
+        so_far = " so far" if tally[NOT_YET_REVIEWED] else ""
         headline = (
-            f"Of the {denominator} organizations reviewed so far, {verified} publish a base URL "
-            "this project retrieved a conformance document from."
+            f"Of the {denominator} organizations reviewed{so_far}, {verified} publish a base URL "
+            f"this project retrieved a conformance document from{interval_clause}."
         )
     else:
         headline = (
             "No state on this frame has been reviewed yet, so there is no publishing outcome to "
             "report for any organization on it."
         )
+    unreviewed_tail = (
+        f" The other {tally[NOT_YET_REVIEWED]} have not been looked at, which is a fact about "
+        "this project."
+        if tally[NOT_YET_REVIEWED]
+        else " Zero organizations on the frame remain unreviewed."
+    )
     body = f"""
 <nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
 <li class="usa-breadcrumb__list-item">
@@ -457,9 +609,9 @@ def page(orgs: list[FrameOrg], origin: str) -> Page:
 <p class="eyebrow">Coverage</p>
 <h1>How much of the federal marketplace has a publicly checkable FHIR endpoint</h1>
 <p class="lede">{headline} That figure is over the reviewed part of the frame only:
-{len(reviewed)} of {len(orgs)} organizations, in {len(reviewed_states)} of {len(states)} states.
-The other {tally[NOT_YET_REVIEWED]} have not been looked at, which is a fact about this
-project.</p>
+{len(reviewed)} of {len(orgs)} organizations, in {len(reviewed_states)} of {len(states)} states.{
+        unreviewed_tail
+    }</p>
 <div class="usa-alert usa-alert--info usa-alert--slim"><div class="usa-alert__body">
 <p class="usa-alert__text">The four counts below are never added together and never reported as
 one number. "Nobody has looked yet" is not evidence about an issuer, and a rate whose
@@ -468,6 +620,7 @@ an issuer's silence. The code refuses to compute such a rate rather than relying
 asking for one.</p>
 </div></div>
 <h2>The four populations</h2>
+{coverage_svg(orgs)}
 <table class="usa-table usa-table--striped">
 <caption>Organizations on the CMS QHP Landscape PY2026 Individual Medical frame</caption>
 <thead><tr><th scope="col">Population</th><th scope="col">Organizations</th>

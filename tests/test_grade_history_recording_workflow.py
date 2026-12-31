@@ -75,7 +75,7 @@ def _step(document: dict[Any, Any], job: str, prefix: str) -> dict[str, Any]:
 
 
 def _evaluate(expression: str, variable: str | None, dispatched: bool | None) -> str:
-    """Evaluate the switch the way Actions does for this one idiom: `(A || B) && 'true' || 'false'`.
+    """Evaluate the switch the way Actions does for `(A && B) && 'true' || 'false'`.
 
     Only the three names the expression is allowed to read are bound, so a sabotage that makes it
     read something else raises instead of evaluating. `dispatched` is None on a scheduled run,
@@ -84,7 +84,8 @@ def _evaluate(expression: str, variable: str | None, dispatched: bool | None) ->
     body = expression.strip()
     assert body.startswith("${{") and body.endswith("}}"), "the switch is not one expression"
     body = body[3:-2].strip()
-    body = body.replace("&&", " and ").replace("||", " or ").replace("true)", "True)")
+    body = body.replace("&&", " and ").replace("||", " or ").replace("false)", "False)")
+    body = re.sub(r"!=\s*false\b", "!= False", body)
     body = re.sub(r"==\s*true\b", "== True", body)
     body = body.replace(f"vars.{VARIABLE}", "VAR").replace(f"inputs.{INPUT}", "INP")
     return str(eval(body, {"__builtins__": {}}, {"VAR": variable, "INP": dispatched}))  # noqa: S307
@@ -99,8 +100,8 @@ def problems(text: str) -> list[str]:  # noqa: C901 - one flat list of independe
     dispatch_input = inputs.get(INPUT)
     if not isinstance(dispatch_input, dict):
         found.append(f"no workflow_dispatch input {INPUT}")
-    elif dispatch_input.get("type") != "boolean" or dispatch_input.get("default") is not False:
-        found.append(f"{INPUT} is not a boolean that defaults to false")
+    elif dispatch_input.get("type") != "boolean" or dispatch_input.get("default") is not True:
+        found.append(f"{INPUT} is not a boolean that defaults to true")
 
     grade = document["jobs"]["grade"]
     expression = str(grade.get("env", {}).get(SWITCH, ""))
@@ -108,11 +109,17 @@ def problems(text: str) -> list[str]:  # noqa: C901 - one flat list of independe
         found.append(f"the grade job does not define {SWITCH}")
     else:
         try:
-            off = [
-                (None, None), (None, False), ("", None), ("false", None), ("false", False),
-                ("1", None), ("yes", False), ("TRUE-ish", None),
+            on = [
+                (None, None), (None, True), ("", None), ("true", None), ("true", True),
+                ("1", None), ("yes", True),
             ]  # fmt: skip
-            on = [("true", None), ("true", False), (None, True), ("false", True)]
+            off = [
+                ("false", None),
+                ("false", True),
+                ("false", False),
+                (None, False),
+                ("true", False),
+            ]
             wrong_off = [c for c in off if _evaluate(expression, *c) != "false"]
             wrong_on = [c for c in on if _evaluate(expression, *c) != "true"]
         except (NameError, SyntaxError, AssertionError, TypeError) as exc:
@@ -193,12 +200,13 @@ def test_the_shipped_workflow_is_sound(workflow: str) -> None:
     assert problems(workflow) == []
 
 
-def test_recording_is_off_unless_the_variable_or_the_dispatch_box_says_so(workflow: str) -> None:
+def test_recording_is_on_by_default_and_kill_switches_turn_it_off(workflow: str) -> None:
     expression = str(_doc(workflow)["jobs"]["grade"]["env"][SWITCH])
-    assert _evaluate(expression, None, None) == "false", "a scheduled run with no variable records"
-    assert _evaluate(expression, None, False) == "false"
-    assert _evaluate(expression, "true", None) == "true"
+    assert _evaluate(expression, None, None) == "true", "a scheduled run with no variable records"
     assert _evaluate(expression, None, True) == "true"
+    assert _evaluate(expression, "true", None) == "true"
+    assert _evaluate(expression, "false", None) == "false", "repository variable kill-switch works"
+    assert _evaluate(expression, None, False) == "false", "manual dispatch unticked box works"
 
 
 def test_the_probe_job_never_sees_the_switch_or_the_flag(workflow: str) -> None:
@@ -251,14 +259,14 @@ def test_control_gate_removed(workflow: str) -> None:
     assert any("persist step does not test the switch" in p for p in found), found
 
 
-def test_control_flag_always_on(workflow: str) -> None:
+def test_control_kill_switch_broken(workflow: str) -> None:
     expression = str(_doc(workflow)["jobs"]["grade"]["env"][SWITCH])
     always = _sabotage(workflow, expression, "'true'", 1)
     assert any("on where it must be off" in p or "not the expected" in p for p in problems(always))
-    default_on = _sabotage(workflow, "        default: false\n", "        default: true\n", 1)
-    assert any("defaults to false" in p for p in problems(default_on))
+    default_off = _sabotage(workflow, "        default: true\n", "        default: false\n", 1)
+    assert any("defaults to true" in p for p in problems(default_off))
     inverted = _sabotage(workflow, "&& 'true' || 'false'", "&& 'false' || 'true'", 1)
-    assert any("on where it must be off" in p for p in problems(inverted))
+    assert any("off where it must be on" in p for p in problems(inverted))
 
 
 def test_control_flag_leaks_to_the_probe_job(workflow: str) -> None:

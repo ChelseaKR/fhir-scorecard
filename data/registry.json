@@ -1561,6 +1561,89 @@
         "date": "2026-10-19"
       },
       "enabled": true
+    },
+    {
+      "id": "pacificsource-provider-directory",
+      "name": "PacificSource Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://api.apim.pacificsource.com/ProviderDirectory",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 11 resource types) from the davis-ca residential vantage; the document omits publisher, software and implementation fields, so attribution rests on PacificSource printing this exact base URL on its own developer access instructions page at https://pacificsource.com/resources/interoperability-and-transparency/developer-access-instructions. The OpenAPI YAML linked from the same page still names https://api.apim.pacificsource.com/fhir/provider/R4, which returns HTTP 404 and stays in data/rejected.json; per docs/SAMPLING-FRAME.md, where one published address for a surface answers, the answering address is the entry. robots.txt on api.apim.pacificsource.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://pacificsource.com/resources/interoperability-and-transparency/developer-access-instructions"
+      },
+      "enabled": true
+    },
+    {
+      "id": "pacificsource-patient-access",
+      "name": "PacificSource Patient Access API",
+      "kind": "payer",
+      "base_url": "https://api.apim.pacificsource.com/fhir/patient/R4",
+      "verification": {
+        "method": "base URL printed verbatim both on PacificSource's developer access instructions page and as servers[0].url in the linked OpenAPI specification https://w2bipdmrfsa.z5.web.core.windows.net/fhir-patient-access-api.yaml. Promoted from data/rejected.json to publisher_documented when the Montana and Oregon marketplace cohorts entered curation.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://pacificsource.com/resources/interoperability-and-transparency/developer-access-instructions",
+        "observed": "HTTP 404 to an unauthenticated GET of /metadata on 2026-12-31 (unchanged from the 2026-10-19 candidate check), while the sibling Provider Directory path on the same Azure API Management host answered HTTP 200."
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbsnd-patient-access",
+      "name": "Blue Cross Blue Shield of North Dakota Patient Access API",
+      "kind": "payer",
+      "base_url": "https://apim.bcbsnd.com/external/R4/cms/patientaccessapi",
+      "verification": {
+        "method": "base URL printed verbatim on Blue Cross Blue Shield of North Dakota's public API catalog entry 'BCBSND PatientAccess API Azure' at https://devportal.bcbsnd.com/apis/6994e8de9b4373b9ad15679b (distinct from the sibling 'PatientAccess API Sandbox' entry on the same catalog, which is not listed). robots.txt on apim.bcbsnd.com returned HTTP 502 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://devportal.bcbsnd.com/apis/6994e8de9b4373b9ad15679b",
+        "observed": "HTTP 401 to an unauthenticated GET of /metadata on 2026-12-31. The host resolves and answers over HTTPS, requiring gateway credentials before serving the conformance document."
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbsnd-provider-directory",
+      "name": "Blue Cross Blue Shield of North Dakota Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://apim.bcbsnd.com/external/fhir/v4/providers",
+      "verification": {
+        "method": "base URL printed verbatim on Blue Cross Blue Shield of North Dakota's public API catalog entry 'ProviderDirectory API' at https://devportal.bcbsnd.com/apis/providerdirectory-api. robots.txt on apim.bcbsnd.com returned HTTP 502 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://devportal.bcbsnd.com/apis/providerdirectory-api",
+        "observed": "HTTP 401 to an unauthenticated GET of /metadata on 2026-12-31. The gateway requires credentials on the directory's conformance path as well as on Patient Access."
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbssc-patient-access",
+      "name": "BlueCross BlueShield of South Carolina Patient Access API",
+      "kind": "payer",
+      "base_url": "https://api.bcbssc.com/interoperability/patient-access",
+      "verification": {
+        "method": "base URL printed verbatim (together with its /metadata and /.well-known/smart-configuration paths) on BlueCross BlueShield of South Carolina's public developer documentation page. Promoted from data/rejected.json to publisher_documented when the South Carolina marketplace cohort entered curation. robots.txt on api.bcbssc.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/patient-access-api.html",
+        "observed": "HTTP 401 to an unauthenticated GET of /metadata on 2026-12-31 (unchanged from 2026-10-19); the publisher's page states that production access requires onboarding and a client-id header."
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbssc-provider-directory",
+      "name": "BlueCross BlueShield of South Carolina Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://api.bcbssc.com/interoperability/provider-directory",
+      "verification": {
+        "method": "base URL printed verbatim (together with https://api.bcbssc.com/interoperability/provider-directory/metadata) on BlueCross BlueShield of South Carolina's Provider Directory API documentation page. robots.txt on api.bcbssc.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
+        "observed": "HTTP 401 to an unauthenticated GET of /metadata on 2026-12-31; the publisher's own page states that 'The Provider Directory API requires authorization, user on-boarding and authentication will need to be established to be granted access'."
+      },
+      "enabled": true
     }
   ]
 }

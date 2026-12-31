@@ -752,3 +752,24 @@ from this vantage twice, with a handshake that completes when verification is of
 `docs/SAMPLING-FRAME.md` that is a question about the prober's trust store, so no entry is written
 and nothing is recorded against these systems. They can be added after a retrieval from a vantage
 whose trust store accepts the served chain.
+
+## Wave seventeen: completing the remaining ten federal-marketplace states (2026-12-31)
+
+The remaining 10 federally-facilitated-exchange states on the PY2026 QHP Landscape Individual
+Medical frame (`AR`, `HI`, `MT`, `ND`, `NH`, `OR`, `SC`, `SD`, `TN`, `UT`; 43 state-issuer rows)
+had their per-state rosters frozen into `data/cohorts/<state>-marketplace.roster.csv` before any
+URL was probed, and every organization's official interoperability or developer page was retrieved
+from the `davis-ca` residential vantage on 2026-12-31.
+
+**Added 6 registry entries (`1` `live_capability`, `5` `publisher_documented`), bringing the
+registry to 131 endpoints and completing 30 of 30 states (176 of 176 state-issuer rows).**
+
+| Candidate | Base URL | Outcome |
+|---|---|---|
+| PacificSource Provider Directory (HTML page URL) | api.apim.pacificsource.com/ProviderDirectory | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 11 resource types). Printed on PacificSource's HTML developer instructions page; the sibling OpenAPI YAML path (`/fhir/provider/R4`) still returns HTTP 404 and remains in `data/rejected.json` |
+| PacificSource Patient Access | api.apim.pacificsource.com/fhir/patient/R4 | **Listed** → registry (`payer`, `publisher_documented`; HTTP 404 on `/metadata`), promoted from `data/rejected.json` as Montana and Oregon entered curation |
+| BCBS of North Dakota Patient Access | apim.bcbsnd.com/external/R4/cms/patientaccessapi | **Listed** → registry (`payer`, `publisher_documented`; HTTP 401 on `/metadata`), printed on `devportal.bcbsnd.com/apis/6994e8de9b4373b9ad15679b` |
+| BCBS of North Dakota Provider Directory | apim.bcbsnd.com/external/fhir/v4/providers | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 401 on `/metadata`), printed on `devportal.bcbsnd.com/apis/providerdirectory-api` |
+| BCBS of South Carolina Patient Access | api.bcbssc.com/interoperability/patient-access | **Listed** → registry (`payer`, `publisher_documented`; HTTP 401 on `/metadata`), promoted from `data/rejected.json` |
+| BCBS of South Carolina Provider Directory | api.bcbssc.com/interoperability/provider-directory | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 401 on `/metadata`; publisher documentation states authentication is required) |
+| Providence Health Plan OHP Medicaid Directory | fhir.phtech.com/php/provider/v1/fhir | Answers HTTP 200 (HAPI FHIR 8.6.1, 8 resource types), not attributed to `oregon-marketplace` because Providence's page explicitly labels it `Medicaid Provider Directory API` under Health Share / Providence OHP rather than an individual-market QHP surface |

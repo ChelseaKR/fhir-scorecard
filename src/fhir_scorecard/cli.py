@@ -9,7 +9,7 @@ import re
 import sys
 import time
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -40,9 +40,20 @@ from fhir_scorecard.ci_report import EndpointResult, to_junit, to_sarif
 from fhir_scorecard.cohort import Cohort, load_cohort_dir
 from fhir_scorecard.cohort_matrix import censuses
 from fhir_scorecard.cohort_matrix import pages_for as census_pages
-from fhir_scorecard.coverage import classify, read_frame, read_reviewed_rows_by_cohort
+from fhir_scorecard.coverage import (
+    COVERAGE_API_PATH,
+    FrameOrg,
+    classify,
+    coverage_json,
+    read_frame,
+    read_reviewed_rows_by_cohort,
+)
 from fhir_scorecard.coverage import page as coverage_page
 from fhir_scorecard.dataset import write_dataset
+from fhir_scorecard.discovery import NO_HEADERS_CAPTURED, HeaderFacts
+from fhir_scorecard.discovery import block_html as discovery_block_html
+from fhir_scorecard.discovery import block_json as discovery_block_json
+from fhir_scorecard.discovery import check_lines as discovery_check_lines
 from fhir_scorecard.drift import ensure_mode, load_history, observe, save_history
 from fhir_scorecard.entity_report import pages_for as entity_report_pages
 from fhir_scorecard.feeds import build_feeds, write_feeds
@@ -188,6 +199,7 @@ def _grade_from_probes(
     other_probes: dict[str, list[VantageProbe]],
     declared: dict[str, CapabilityFacts],
     smart_declared: dict[str, SmartFacts],
+    header_declared: dict[str, HeaderFacts] | None = None,
 ) -> Scorecard:
     """Grade from probe files alone, making no request of this run's own.
 
@@ -248,6 +260,17 @@ def _grade_from_probes(
     # one the grade on the same endpoint's page was computed from.
     declared[endpoint.endpoint_id] = facts
     smart_declared[endpoint.endpoint_id] = smart_facts
+    if header_declared is not None:
+        header_declared[endpoint.endpoint_id] = (
+            HeaderFacts(
+                headers_captured=consensus.headers_captured,
+                metadata_acao=consensus.capability_cors,
+                smart_acao=consensus.smart_cors,
+                smart_status_ok=smart_retrieved,
+            )
+            if consensus is not None
+            else NO_HEADERS_CAPTURED
+        )
     drift = observe(
         history,
         endpoint.endpoint_id,
@@ -295,6 +318,7 @@ def _grade_endpoint(
     probes_seen: dict[str, VantageProbe],
     declared: dict[str, CapabilityFacts],
     smart_declared: dict[str, SmartFacts],
+    header_declared: dict[str, HeaderFacts] | None = None,
 ) -> Scorecard:
     metadata_url = f"{endpoint.base_url}/metadata"
     smart_url = f"{endpoint.base_url}/.well-known/smart-configuration"
@@ -325,6 +349,9 @@ def _grade_endpoint(
         # cannot distinguish a document this vantage was refused from one it never asked for,
         # and the publishing run has only the file to go on.
         smart_requested=True,
+        capability_cors=metadata.access_control_allow_origin if metadata.ok else None,
+        smart_cors=smart.access_control_allow_origin if smart.ok else None,
+        headers_captured=metadata.headers_captured,
     )
     probes_seen[endpoint.endpoint_id] = mine
     all_probes = [mine, *other_probes.get(endpoint.endpoint_id, [])]
@@ -371,6 +398,23 @@ def _grade_endpoint(
     # Kept where the graded facts exist, for the reason `_grade_from_probes` gives.
     declared[endpoint.endpoint_id] = facts
     smart_declared[endpoint.endpoint_id] = smart_facts
+    if header_declared is not None:
+        header_declared[endpoint.endpoint_id] = HeaderFacts(
+            headers_captured=(
+                consensus.headers_captured if consensus is not None else metadata.headers_captured
+            ),
+            metadata_acao=(
+                metadata.access_control_allow_origin
+                if metadata.ok and metadata.access_control_allow_origin is not None
+                else (consensus.capability_cors if consensus is not None else None)
+            ),
+            smart_acao=(
+                smart.access_control_allow_origin
+                if smart.ok and smart.access_control_allow_origin is not None
+                else (consensus.smart_cors if consensus is not None else None)
+            ),
+            smart_status_ok=smart.ok or (consensus is not None and consensus.smart is not None),
+        )
     drift = observe(
         history,
         endpoint.endpoint_id,
@@ -423,7 +467,7 @@ def _grade_one(
     vantage: str,
     timeout: float,
     fixtures: Path | None = None,
-) -> tuple[Scorecard, FetchResult, CapabilityFacts, SmartFacts]:
+) -> tuple[Scorecard, FetchResult, CapabilityFacts, SmartFacts, HeaderFacts]:
     """Grade one endpoint from its two public documents, and hand back what was retrieved.
 
     Shared by the single-endpoint check and the operator-registry run so the two cannot drift:
@@ -460,17 +504,31 @@ def _grade_one(
         # No drift, no availability, no first-seen date. One observation is not a record of
         # one, and a check must not write into the record the daily run keeps.
     )
-    return card, metadata, facts, smart_facts
+    headers = HeaderFacts(
+        headers_captured=metadata.headers_captured,
+        metadata_acao=metadata.access_control_allow_origin if metadata.ok else None,
+        smart_acao=smart.access_control_allow_origin if smart.ok else None,
+        smart_status_ok=smart.ok,
+    )
+    return card, metadata, facts, smart_facts, headers
 
 
-def _print_check(card: Scorecard, base_url: str, facts: CapabilityFacts, smart: SmartFacts) -> None:
-    """The single-endpoint check's terminal report: the grade, each dimension, and the
-    declared app-to-server block (#97), which is observed and never graded."""
+def _print_check(
+    card: Scorecard,
+    base_url: str,
+    facts: CapabilityFacts,
+    smart: SmartFacts,
+    headers: HeaderFacts = NO_HEADERS_CAPTURED,
+) -> None:
+    """The single-endpoint check's terminal report: the grade, each dimension, the declared
+    app-to-server block (#97), and zero-request browser/cross-document diagnostics."""
     print(f"{card.grade}  {base_url}")
     for dimension in card.dimensions:
         measured = "not observed on this run" if dimension.score is None else f"{dimension.score}"
         print(f"  {dimension.title}: {measured}")
     for line in check_lines(smart, facts):
+        print(line)
+    for line in discovery_check_lines(smart, facts, headers):
         print(line)
 
 
@@ -494,7 +552,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
         print("check: base URL must be https", file=sys.stderr)
         return 2
 
-    card, metadata, facts, smart_facts = _grade_one(
+    card, metadata, facts, smart_facts, headers = _grade_one(
         base_url,
         endpoint_id=_check_slug(base_url),
         name=args.name or urlsplit(base_url).netloc,
@@ -508,7 +566,12 @@ def _cmd_check(args: argparse.Namespace) -> int:
         [card],
         generated_at=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         vantage=args.vantage,
-        extra={"app_to_server": {card.endpoint_id: block_json(smart_facts, facts)}},
+        extra={
+            "app_to_server": {card.endpoint_id: block_json(smart_facts, facts)},
+            "discovery_diagnostics": {
+                card.endpoint_id: discovery_block_json(smart_facts, facts, headers)
+            },
+        },
     )
     if args.json_out is not None:
         # Written before the threshold is applied, so a failing gate still leaves behind the
@@ -521,7 +584,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
             print(f"check: could not write {args.json_out}: {exc}", file=sys.stderr)
             return 2
 
-    _print_check(card, base_url, facts, smart_facts)
+    _print_check(card, base_url, facts, smart_facts, headers)
 
     outcome = evaluate(card, min_grade=args.min_grade, detail=metadata.error or "")
     if not outcome.passed:
@@ -546,7 +609,7 @@ def _grade_registry(
     """Grade every enabled entry, in id order so the artifacts are stable."""
     results: list[EndpointResult] = []
     for entry in sorted(enabled, key=lambda e: e.endpoint_id):
-        card, metadata, _facts, _smart = _grade_one(
+        card, metadata, _facts, _smart, _headers = _grade_one(
             entry.base_url,
             endpoint_id=entry.endpoint_id,
             name=entry.name,
@@ -1189,6 +1252,26 @@ def _build_parser() -> argparse.ArgumentParser:
     concentration.add_argument(
         "--json-out", type=Path, default=None, help="write both axes here as JSON"
     )
+
+    probe_cmd = sub.add_parser(
+        "probe",
+        help="probe every enabled registry endpoint from an independent vantage and write a "
+        "timestamped probes-*.json artifact without mutating history.json or building the site",
+    )
+    probe_cmd.add_argument(
+        "--registry", type=Path, default=Path("data/registry.json"), help="the graded registry"
+    )
+    probe_cmd.add_argument(
+        "--vantage",
+        required=True,
+        help="label in <network>/<host> form (e.g. davis-ca/residential)",
+    )
+    probe_cmd.add_argument(
+        "--out", type=Path, required=True, help="output path for the timestamped probe JSON"
+    )
+    probe_cmd.add_argument("--offline", action="store_true", help="replay from --fixtures")
+    probe_cmd.add_argument("--fixtures", type=Path, default=None, help="offline fixture directory")
+    probe_cmd.add_argument("--timeout", type=float, default=TIMEOUT_S)
     return parser
 
 
@@ -1293,9 +1376,61 @@ def _run_standalone(args: argparse.Namespace) -> int | None:
         "diff": _cmd_diff,
         "concentration": _cmd_concentration,
         "bundle": _cmd_bundle,
+        "probe": _cmd_probe,
     }
     handler = handlers.get(args.command)
     return handler(args) if handler is not None else None
+
+
+def _cmd_probe(args: argparse.Namespace) -> int:
+    """Probe the registry from one vantage and write a timestamped probe artifact only."""
+    if args.offline and args.fixtures is None:
+        print("probe: --offline requires --fixtures", file=sys.stderr)
+        return 2
+    vantage = str(args.vantage).strip()
+    if not vantage:
+        print("probe: --vantage must be non-empty", file=sys.stderr)
+        return 2
+    try:
+        endpoints = [e for e in load_registry(args.registry) if e.enabled]
+    except (OSError, ValueError) as exc:
+        print(f"registry error: {exc}", file=sys.stderr)
+        return 2
+    probes_seen: dict[str, VantageProbe] = {}
+    for endpoint in endpoints:
+        metadata_url = f"{endpoint.base_url}/metadata"
+        smart_url = f"{endpoint.base_url}/.well-known/smart-configuration"
+        if args.offline and args.fixtures is not None:
+            metadata = _offline_fetch(
+                args.fixtures, endpoint.endpoint_id, "metadata.json", metadata_url
+            )
+            smart = _offline_fetch(args.fixtures, endpoint.endpoint_id, "smart.json", smart_url)
+        else:
+            metadata = fetch_json(metadata_url, timeout=args.timeout)
+            smart = fetch_json(smart_url, timeout=args.timeout)
+        probes_seen[endpoint.endpoint_id] = VantageProbe(
+            vantage=vantage,
+            reachable=metadata.ok,
+            elapsed_ms=metadata.elapsed_ms,
+            error=metadata.error,
+            capability=metadata.body.decode("utf-8", "replace") if metadata.ok else None,
+            smart=smart.body.decode("utf-8", "replace") if smart.ok else None,
+            status=metadata.status,
+            failure_kind=metadata.failure_kind,
+            smart_requested=True,
+            capability_cors=metadata.access_control_allow_origin if metadata.ok else None,
+            smart_cors=smart.access_control_allow_origin if smart.ok else None,
+            headers_captured=metadata.headers_captured,
+        )
+    stamped = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    try:
+        write_probes(args.out, vantage, probes_seen, generated_at=stamped)
+    except OSError as exc:
+        print(f"write error: {exc}", file=sys.stderr)
+        return 2
+    reached = sum(1 for p in probes_seen.values() if p.reachable)
+    print(f"probed {len(probes_seen)} endpoints from {vantage} ({reached} reached) -> {args.out}")
+    return 0
 
 
 def _cmd_bundle(args: argparse.Namespace) -> int:
@@ -1603,6 +1738,7 @@ def main(argv: list[str] | None = None) -> int:
     probes_seen: dict[str, VantageProbe] = {}
     declared: dict[str, CapabilityFacts] = {}
     smart_declared: dict[str, SmartFacts] = {}
+    header_declared: dict[str, HeaderFacts] = {}
     run_vantage = args.vantage
     if args.from_probes:
         # The published "vantage" must name where the measurement came from. A run that only
@@ -1617,6 +1753,7 @@ def main(argv: list[str] | None = None) -> int:
                 other_probes=other_probes,
                 declared=declared,
                 smart_declared=smart_declared,
+                header_declared=header_declared,
             )
             for e in endpoints
         ]
@@ -1633,6 +1770,7 @@ def main(argv: list[str] | None = None) -> int:
                 probes_seen=probes_seen,
                 declared=declared,
                 smart_declared=smart_declared,
+                header_declared=header_declared,
             )
             for e in endpoints
         ]
@@ -1647,7 +1785,12 @@ def main(argv: list[str] | None = None) -> int:
         save_history(history_path, history)
         _save_grades(args, grade_ledger)
         if args.probes_out is not None:
-            write_probes(args.probes_out, args.vantage, probes_seen)
+            write_probes(
+                args.probes_out,
+                args.vantage,
+                probes_seen,
+                generated_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            )
 
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "scorecards.json").write_text(
@@ -1665,6 +1808,8 @@ def main(argv: list[str] | None = None) -> int:
             declared=declared,
             retrieved_on=today,
             smart_declared=smart_declared,
+            header_declared=header_declared,
+            grades=grades,
         )
         write_dataset(
             args.out,
@@ -1677,6 +1822,7 @@ def main(argv: list[str] | None = None) -> int:
             declarations=written.declarations,
             app_to_server=written.app_to_server,
             ig_readiness=written.ig_readiness,
+            discovery_diagnostics=written.discovery_diagnostics,
             grades=grades,
         )
     except OSError as exc:
@@ -1743,6 +1889,26 @@ def _organizations(
 FRAME_CSV_NAME = "qhp-landscape-py2026-individual-medical.csv"
 
 
+def _coverage_orgs(
+    cohorts_dir: Path | None,
+    cohorts: tuple[Cohort, ...],
+    endpoints: list[Endpoint],
+    scorecards: list[Scorecard],
+) -> list[FrameOrg]:
+    if cohorts_dir is None or not cohorts:
+        return []
+    frame_csv = cohorts_dir.parent / "frames" / FRAME_CSV_NAME
+    if not frame_csv.is_file():
+        return []
+    return classify(
+        read_frame(frame_csv),
+        cohorts,
+        endpoints,
+        read_reviewed_rows_by_cohort(cohorts_dir),
+        {card.endpoint_id: card.failure_kinds for card in scorecards if card.failure_kinds},
+    )
+
+
 def _coverage_page(
     cohorts_dir: Path | None,
     cohorts: tuple[Cohort, ...],
@@ -1750,29 +1916,8 @@ def _coverage_page(
     origin: str,
     scorecards: list[Scorecard],
 ) -> Page | None:
-    """The coverage tracker, or None when this build has no frame to track coverage against.
-
-    Absent rather than empty on purpose. A coverage page whose denominator is missing would
-    report zero organizations in every population, which reads as a measured result and is not
-    one. An offline fixture build has no frame; the published build does.
-
-    ``scorecards`` supply the condition each unanswered surface was observed in (#117). Only the
-    cards that were *not* reached carry one, and a card that was reached carries an empty tuple,
-    so what reaches ``classify`` is exactly "the conditions this run recorded" with no gap
-    between an endpoint that answered and an endpoint nothing was recorded for.
-    """
-    if cohorts_dir is None or not cohorts:
-        return None
-    frame_csv = cohorts_dir.parent / "frames" / FRAME_CSV_NAME
-    if not frame_csv.is_file():
-        return None
-    orgs = classify(
-        read_frame(frame_csv),
-        cohorts,
-        endpoints,
-        read_reviewed_rows_by_cohort(cohorts_dir),
-        {card.endpoint_id: card.failure_kinds for card in scorecards if card.failure_kinds},
-    )
+    """The coverage tracker, or None when this build has no frame to track coverage against."""
+    orgs = _coverage_orgs(cohorts_dir, cohorts, endpoints, scorecards)
     return coverage_page(orgs, origin) if orgs else None
 
 
@@ -1791,6 +1936,8 @@ class _Written:
     app_to_server: dict[str, dict[str, object]]
     #: Each endpoint's declared healthcare IG readiness block as data, for its API file.
     ig_readiness: dict[str, dict[str, object]]
+    #: Each endpoint's zero-request browser-launch & cross-document OAuth diagnostics.
+    discovery_diagnostics: dict[str, dict[str, object]]
 
 
 def _declaration_pages(
@@ -1874,6 +2021,29 @@ def _app_to_server_blocks(
                 f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
             )
         blocks[card.endpoint_id] = (block_html(smart, facts), block_json(smart, facts))
+    return blocks
+
+
+def _discovery_blocks(
+    scorecards: list[Scorecard],
+    declared: dict[str, CapabilityFacts],
+    smart_declared: dict[str, SmartFacts],
+    header_declared: Mapping[str, HeaderFacts] | None,
+) -> dict[str, tuple[str, dict[str, object]]]:
+    blocks: dict[str, tuple[str, dict[str, object]]] = {}
+    hdrs = header_declared or {}
+    for card in scorecards:
+        smart = smart_declared.get(card.endpoint_id)
+        facts = declared.get(card.endpoint_id)
+        if smart is None or facts is None:
+            raise ValueError(
+                f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
+            )
+        h = hdrs.get(card.endpoint_id, NO_HEADERS_CAPTURED)
+        blocks[card.endpoint_id] = (
+            discovery_block_html(smart, facts, h),
+            discovery_block_json(smart, facts, h),
+        )
     return blocks
 
 
@@ -1987,6 +2157,19 @@ def _load_bundle_plan() -> dict[str, Any]:
     return data if isinstance(data, dict) else {"paymentsAvailable": False, "products": {}}
 
 
+def _write_coverage_api(
+    out: Path, cov_orgs: list[FrameOrg], *, generated_at: str, origin: str
+) -> None:
+    if not cov_orgs:
+        return
+    cov_target = out / COVERAGE_API_PATH
+    cov_target.parent.mkdir(parents=True, exist_ok=True)
+    cov_target.write_text(
+        coverage_json(cov_orgs, generated_at=generated_at, origin=origin),
+        encoding="utf-8",
+    )
+
+
 def _write_site(
     scorecards: list[Scorecard],
     endpoints: list[Endpoint],
@@ -2000,6 +2183,8 @@ def _write_site(
     declared: dict[str, CapabilityFacts],
     retrieved_on: str,
     smart_declared: dict[str, SmartFacts],
+    header_declared: Mapping[str, HeaderFacts] | None = None,
+    grades: GradeHistory | None = None,
 ) -> _Written:
     """One indexable page per endpoint, organization, category, cohort and observation
     record, plus each endpoint's declared-capability pages, the sitemap, the Atom feeds, and
@@ -2010,7 +2195,8 @@ def _write_site(
     """
     origin = origin.rstrip("/")
     by_id = {e.endpoint_id: e for e in endpoints}
-    coverage = _coverage_page(cohorts_dir, cohorts, endpoints, origin, scorecards)
+    cov_orgs = _coverage_orgs(cohorts_dir, cohorts, endpoints, scorecards)
+    coverage = coverage_page(cov_orgs, origin) if cov_orgs else None
     bundle_plan = _load_bundle_plan()
     pages = [
         home_page(
@@ -2031,7 +2217,7 @@ def _write_site(
     archive = records(history or {}, scorecards)
     pages.append(index_page(archive, origin, mode_of(history or {})))
     pages.append(availability_page(archive, origin))
-    pages.append(over_time_page(archive, origin))
+    pages.append(over_time_page(archive, origin, grades=grades))
     if coverage is not None:
         pages.append(coverage)
     pages.extend(record_page(record, origin) for record in archive)
@@ -2050,6 +2236,7 @@ def _write_site(
 
     blocks = _app_to_server_blocks(scorecards, declared, smart_declared)
     ig_blocks = _ig_readiness_blocks(scorecards, declared, smart_declared)
+    disc_blocks = _discovery_blocks(scorecards, declared, smart_declared, header_declared)
     pages.append(
         readiness_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
     )
@@ -2071,6 +2258,7 @@ def _write_site(
                 declared=True,
                 app_to_server=blocks[card.endpoint_id][0],
                 ig_readiness=ig_blocks[card.endpoint_id][0],
+                discovery_diagnostics=disc_blocks[card.endpoint_id][0],
             )
         )
 
@@ -2129,6 +2317,7 @@ def _write_site(
         (archive_dir / f"{record.endpoint_id}.json").write_text(
             history_json(record, generated_at), encoding="utf-8"
         )
+    _write_coverage_api(out, cov_orgs, generated_at=generated_at, origin=origin)
     write_not_found(out, origin, generated_at)
     (out / "sitemap.xml").write_text(sitemap(pages, origin), encoding="utf-8")
     (out / "robots.txt").write_text(robots(origin), encoding="utf-8")
@@ -2146,6 +2335,7 @@ def _write_site(
         declarations=declarations,
         app_to_server={eid: data for eid, (_, data) in blocks.items()},
         ig_readiness={eid: data for eid, (_, data) in ig_blocks.items()},
+        discovery_diagnostics={eid: data for eid, (_, data) in disc_blocks.items()},
     )
 
 

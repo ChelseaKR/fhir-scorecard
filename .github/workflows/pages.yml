@@ -26,10 +26,10 @@ on:
       record_grade_history:
         description: >-
           Record the letter this run publishes in data/grade-history.json on the
-          capability-history branch (docs/adr/0008-grade-history.md). Default off; the
-          repository variable GRADE_HISTORY_RECORDING=true turns it on for scheduled runs too.
+          capability-history branch (docs/adr/0008-grade-history.md). Default on; setting the
+          repository variable GRADE_HISTORY_RECORDING=false or clearing this box turns it off.
         type: boolean
-        default: false
+        default: true
 
 permissions: {}
 
@@ -84,13 +84,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # The one switch for grade-history recording (ADR 0008). OFF unless the repository variable
-      # GRADE_HISTORY_RECORDING is exactly "true" or this run was dispatched with
-      # record_grade_history ticked. An unset variable, a scheduled run with no variable and a
-      # dispatch with the box clear all evaluate to "false", so merging this change records nothing.
+      # The one switch for grade-history recording (ADR 0008). ON by default unless the
+      # repository variable GRADE_HISTORY_RECORDING is set to "false" or this run was
+      # dispatched with record_grade_history cleared. Either kill-switch suppresses recording
+      # while preserving any existing grade-history.json on capability-history untouched.
       # It is read by the three steps below and by nothing in the probe job, which grades one
       # vantage each and must never write the record.
-      RECORD_GRADE_HISTORY: ${{ (vars.GRADE_HISTORY_RECORDING == 'true' || inputs.record_grade_history == true) && 'true' || 'false' }}
+      RECORD_GRADE_HISTORY: ${{ (vars.GRADE_HISTORY_RECORDING != 'false' && inputs.record_grade_history != false) && 'true' || 'false' }}
     permissions:
       contents: write # persists data/history.json so availability accrues across runs
     steps:
@@ -118,6 +118,33 @@ jobs:
           pattern: probes-*
           path: probes
           merge-multiple: true
+      - name: Restore external off-network vantage probes
+        # Admits timestamped probe artifacts pushed to the unprivileged `external-probes` branch
+        # by an independent off-network runner (docs/independent-vantage.md). Each candidate file
+        # must pass `external_probe_rejection` (fresh within 36 hours, valid JSON, and forbidden
+        # from claiming the reserved `github-actions` network label) before entering `probes/`.
+        env:
+          EXTERNAL_PROBES_BRANCH: external-probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p probes .cache/external-probes
+          if git ls-remote --exit-code --heads origin "$EXTERNAL_PROBES_BRANCH" >/dev/null 2>&1; then
+            git fetch --no-tags --depth=1 origin "$EXTERNAL_PROBES_BRANCH"
+            while IFS= read -r entry; do
+              case "$entry" in
+                probes-*.json)
+                  git show "FETCH_HEAD:$entry" > ".cache/external-probes/$entry"
+                  if uv run python -c 'import sys; from pathlib import Path; from fhir_scorecard.vantage import external_probe_rejection; err = external_probe_rejection(Path(sys.argv[1])); sys.stderr.write(f"external probe skipped ({sys.argv[1]}): {err}\n" if err else ""); sys.exit(1 if err else 0)' ".cache/external-probes/$entry"; then
+                    cp ".cache/external-probes/$entry" "probes/external-$entry"
+                    echo "admitted external vantage artifact: $entry"
+                  fi
+                  ;;
+              esac
+            done < <(git ls-tree --name-only FETCH_HEAD)
+          else
+            echo "no $EXTERNAL_PROBES_BRANCH branch on origin; grading from CI vantages"
+          fi
       - name: List reporting vantages
         run: ls -la probes/ || echo "no peer vantages reported; grading from this run alone"
       - name: Restore capability history from its own branch

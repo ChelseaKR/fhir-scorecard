@@ -58,25 +58,25 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
     ffe_states = {org.state for org in classified}
     marketplace_cohorts = [c for c in cohorts if c.cohort_id.endswith("-marketplace")]
 
-    assert len(endpoints) == 125
+    assert len(endpoints) == 131
     assert dict(by_kind) == {
-        "payer": 44,
-        "payer_provider_directory": 39,
+        "payer": 47,
+        "payer_provider_directory": 42,
         "provider": 27,
         "ehr": 8,
         "reference": 7,
     }
     assert sum(by_kind.values()) == len(endpoints)
-    assert dict(by_basis) == {"live_capability": 113, "publisher_documented": 12}
-    assert len(cohorts) == 21
-    assert len(marketplace_cohorts) == 20
+    assert dict(by_basis) == {"live_capability": 114, "publisher_documented": 17}
+    assert len(cohorts) == 31
+    assert len(marketplace_cohorts) == 30
     assert len(classified) == 176
     assert len(ffe_states) == 30
-    assert pop[VERIFIED] == 80
-    assert pop[DOCUMENTED_UNREACHABLE] == 6
-    assert pop[NO_PUBLIC_URL_FOUND] == 47
-    assert pop[NOT_YET_REVIEWED] == 43
-    assert pop[VERIFIED] + pop[DOCUMENTED_UNREACHABLE] + pop[NO_PUBLIC_URL_FOUND] == 133
+    assert pop[VERIFIED] == 94
+    assert pop[DOCUMENTED_UNREACHABLE] == 9
+    assert pop[NO_PUBLIC_URL_FOUND] == 73
+    assert pop[NOT_YET_REVIEWED] == 0
+    assert pop[VERIFIED] + pop[DOCUMENTED_UNREACHABLE] + pop[NO_PUBLIC_URL_FOUND] == 176
 
     readme = _flat(README.read_text(encoding="utf-8"))
     assert "## Architecture and operational scale" in readme
@@ -217,9 +217,9 @@ def test_captured_fixture_defects_and_honest_capture_dates_match_published_findi
 
 def test_negative_control_drifted_count_or_missing_capture_disclaimer_fails() -> None:
     front = _plain_html(home_page([], DEFAULT_ORIGIN).body)
-    sabotaged_count = front.replace("125 enabled endpoints", "124 enabled endpoints", 1)
+    sabotaged_count = front.replace("131 enabled endpoints", "130 enabled endpoints", 1)
     assert sabotaged_count != front
-    assert "125 enabled endpoints" not in sabotaged_count
+    assert "131 enabled endpoints" not in sabotaged_count
 
     sabotaged_disclaimer = front.replace(", not live claims today", "", 1)
     assert sabotaged_disclaimer != front

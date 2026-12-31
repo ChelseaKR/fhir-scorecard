@@ -66,11 +66,22 @@ ROSTERED_COHORTS = {
     "delaware-marketplace": "DE",
     "indiana-marketplace": "IN",
     "mississippi-marketplace": "MS",
+    "arkansas-marketplace": "AR",
+    "hawaii-marketplace": "HI",
+    "montana-marketplace": "MT",
+    "north-dakota-marketplace": "ND",
+    "new-hampshire-marketplace": "NH",
+    "oregon-marketplace": "OR",
+    "south-carolina-marketplace": "SC",
+    "south-dakota-marketplace": "SD",
+    "tennessee-marketplace": "TN",
+    "utah-marketplace": "UT",
 }
 
 #: Spelled-out numbers the prose uses, so a sentence written in words stays tied to the
 #: count it came from.
 WORDS = {
+    0: "zero",
     2: "two",
     3: "three",
     5: "five",
@@ -81,26 +92,36 @@ WORDS = {
     12: "twelve",
     13: "thirteen",
     15: "fifteen",
+    17: "seventeen",
     20: "twenty",
     21: "twenty-one",
     23: "twenty-three",
     27: "twenty-seven",
+    30: "thirty",
+    31: "thirty-one",
     40: "forty",
     45: "forty-five",
     53: "fifty-three",
     57: "fifty-seven",
     63: "sixty-three",
     69: "sixty-nine",
+    73: "seventy-three",
     76: "seventy-six",
     80: "eighty",
     81: "eighty-one",
     87: "eighty-seven",
     88: "eighty-eight",
+    94: "ninety-four",
     99: "ninety-nine",
+    111: "one hundred and eleven",
     113: "one hundred and thirteen",
+    114: "one hundred and fourteen",
     125: "one hundred and twenty-five",
+    131: "one hundred and thirty-one",
     132: "one hundred and thirty-two",
     160: "one hundred and sixty",
+    176: "one hundred and seventy-six",
+    203: "two hundred and three",
 }
 
 
@@ -341,10 +362,10 @@ def test_the_coverage_populations_are_the_ones_the_docs_print() -> None:
         )
     )
 
-    assert tally[VERIFIED] == 80
-    assert tally[DOCUMENTED_UNREACHABLE] == 6
-    assert tally[NO_PUBLIC_URL_FOUND] == 47
-    assert tally[NOT_YET_REVIEWED] == 43
+    assert tally[VERIFIED] == 94
+    assert tally[DOCUMENTED_UNREACHABLE] == 9
+    assert tally[NO_PUBLIC_URL_FOUND] == 73
+    assert tally[NOT_YET_REVIEWED] == 0
 
     # README states them as a parenthesized run; ROADMAP as a named list. Both must carry the
     # computed numbers, not merely a total that two of them could be traded within.
@@ -355,6 +376,7 @@ def test_the_coverage_populations_are_the_ones_the_docs_print() -> None:
 
     assert f"{tally[VERIFIED]} verified" in ROADMAP
     assert f"{tally[DOCUMENTED_UNREACHABLE]} documented but unreachable" in ROADMAP
+    assert f"{tally[NO_PUBLIC_URL_FOUND]} reviewed with no public URL found" in ROADMAP
     assert f"{tally[NOT_YET_REVIEWED]} not yet reviewed" in ROADMAP
 
 
@@ -375,6 +397,7 @@ def test_a_shipped_phase_is_not_described_as_future_work() -> None:
         11: "coverage",
         12: "over_time",
         13: "snapshot",
+        15: "coverage",
     }
     src = ROOT / "src" / "fhir_scorecard"
     for phase, module in delivered.items():
@@ -387,9 +410,8 @@ def test_a_shipped_phase_is_not_described_as_future_work() -> None:
         assert "**Delivered 20" in section, f"phase {phase} claims no delivery"
         assert f"fhir_scorecard/{module}.py" in section, f"phase {phase} names no module"
 
-    # Phases 14 and 15 are blocked on something outside this repository and must stay that way,
-    # not quietly acquire a delivery line.
-    for phase in (14, 15):
-        section = ROADMAP.split(f"### Phase {phase}:", 1)[1].split("### Phase ", 1)[0]
-        assert "*Blocked on" in section, phase
-        assert "**Delivered" not in section, phase
+    # Phase 14's ingestion code ships in this repository, while continuous off-network hardware
+    # operation remains outside it and must stay explicitly marked blocked on external hardware.
+    section_14 = ROADMAP.split("### Phase 14:", 1)[1].split("### Phase ", 1)[0]
+    assert "*Blocked on" in section_14
+    assert "**Delivered" not in section_14

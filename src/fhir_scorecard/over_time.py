@@ -37,6 +37,8 @@ from itertools import pairwise
 
 from fhir_scorecard.archive import Record
 from fhir_scorecard.conditions import CONDITION_HEADINGS, CONDITION_NOT_OBSERVED
+from fhir_scorecard.grade_history import Published as GradeHistory
+from fhir_scorecard.grading import NOT_OBSERVED
 from fhir_scorecard.site import Page, json_ld
 
 #: Site path of the report.
@@ -332,7 +334,55 @@ def _what_the_window_leaves_out(records: list[Record], built: list[MonthlySectio
     return "".join(parts)
 
 
-def page(records: list[Record], origin: str) -> Page:
+def _grade_ledger_section(records: list[Record], grades: GradeHistory | None) -> str:
+    """Movements from the separate append-only ``grade-history.json`` ledger, when supplied.
+
+    ``data/history.json`` still retains no grade (``test_over_time.py`` guards that). When a
+    build runs with ``--grade-history``, the separate ADR 0008 ledger supplies dated letter
+    transitions starting from the first run that recorded it.
+    """
+    if grades is None or not grades.rows:
+        return ""
+    names = {r.endpoint_id: r.name for r in records}
+    moves: list[tuple[str, str, str, str, str]] = []
+    dates_seen: list[str] = []
+    for eid, rows in sorted(grades.rows.items()):
+        last_letter: str | None = None
+        last_date: str | None = None
+        for row in rows:
+            d = row.date
+            g = row.grade
+            dates_seen.append(d)
+            if g == NOT_OBSERVED:
+                continue
+            if last_letter is not None and last_date is not None and g != last_letter:
+                moves.append((d, names.get(eid, eid), last_letter, g, last_date))
+            last_letter = g
+            last_date = d
+    if not dates_seen:
+        return ""
+    span = f"{min(dates_seen)} to {max(dates_seen)}"
+    if not moves:
+        detail = (
+            "<p>No endpoint changed letter across the recorded grade-history ledger so far.</p>"
+        )
+    else:
+        items = "".join(
+            f"<li><strong>{html.escape(date)}</strong> {html.escape(name)}: "
+            f"<code>{html.escape(before)}</code> (from {html.escape(prev_date)}) &rarr; "
+            f"<code>{html.escape(after)}</code></li>"
+            for date, name, before, after, prev_date in sorted(moves)
+        )
+        detail = f"<ul>{items}</ul>"
+    return (
+        "<h2>Recorded grade movements (separate ledger)</h2>"
+        f"<p>From the separate append-only <code>grade-history.json</code> ledger "
+        f"(covering {html.escape(span)}, ADR 0008). Unobserved runs are skipped rather than "
+        f"counted as grade declines.</p>{detail}"
+    )
+
+
+def page(records: list[Record], origin: str, grades: GradeHistory | None = None) -> Page:
     """The conformance-over-time report for the whole recorded window."""
     built = sections(records)
     tally: Counter[str] = Counter()
@@ -375,6 +425,7 @@ grade, so no run can look up what an endpoint was graded last month. Deriving on
 fingerprint would be inventing a measurement nobody took. What is reported instead is what the
 record does hold: who was observed, who answered, and what changed in what they declare.</p>
 </div></div>
+{_grade_ledger_section(records, grades)}
 <h2>Month by month</h2>
 {body_sections}
 <h2>What a reader should take from this</h2>

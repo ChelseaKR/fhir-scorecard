@@ -1,0 +1,298 @@
+{
+  "as_of": "2026-12-31",
+  "distinct_marketplace_endpoints": {
+    "live_capability": 51,
+    "payer": 34,
+    "payer_provider_directory": 34,
+    "publisher_documented": 17,
+    "shared_across_multiple_state_rows": 22,
+    "total": 68
+  },
+  "exclusion_review_depth": {
+    "not_located": 4,
+    "portal_reviewed": 69
+  },
+  "frame_csv": "data/frames/qhp-landscape-py2026-individual-medical.csv",
+  "frame_organizations": 176,
+  "frame_states": 30,
+  "populations": {
+    "documented_unreachable": 9,
+    "no_public_url_found": 73,
+    "not_yet_reviewed": 0,
+    "verified": 94
+  },
+  "reviewed_organizations": 176,
+  "reviewed_states": 30,
+  "shared_endpoints_top": [
+    {
+      "endpoint_id": "unitedhealthcare-provider-directory",
+      "kind": "payer_provider_directory",
+      "state_issuer_rows": 19
+    },
+    {
+      "endpoint_id": "ambetter-centene-provider-directory",
+      "kind": "payer_provider_directory",
+      "state_issuer_rows": 18
+    },
+    {
+      "endpoint_id": "cigna-patientaccess",
+      "kind": "payer",
+      "state_issuer_rows": 8
+    },
+    {
+      "endpoint_id": "cigna-provider-directory",
+      "kind": "payer_provider_directory",
+      "state_issuer_rows": 8
+    },
+    {
+      "endpoint_id": "elevance-shared-provider-directory",
+      "kind": "payer_provider_directory",
+      "state_issuer_rows": 7
+    },
+    {
+      "endpoint_id": "elevance-anthem-bcbs-patient-access",
+      "kind": "payer",
+      "state_issuer_rows": 5
+    },
+    {
+      "endpoint_id": "caresource-patient-access",
+      "kind": "payer",
+      "state_issuer_rows": 4
+    },
+    {
+      "endpoint_id": "caresource-provider-directory",
+      "kind": "payer_provider_directory",
+      "state_issuer_rows": 4
+    }
+  ],
+  "states": {
+    "AK": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 2,
+      "verified": 1
+    },
+    "AL": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 4,
+      "verified": 3
+    },
+    "AR": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 3,
+      "not_yet_reviewed": 0,
+      "total": 4,
+      "verified": 1
+    },
+    "AZ": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 7,
+      "verified": 4
+    },
+    "DE": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 3,
+      "verified": 2
+    },
+    "FL": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 6,
+      "not_yet_reviewed": 0,
+      "total": 15,
+      "verified": 9
+    },
+    "HI": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 2,
+      "verified": 1
+    },
+    "IA": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 3,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 3
+    },
+    "IN": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 0,
+      "not_yet_reviewed": 0,
+      "total": 5,
+      "verified": 5
+    },
+    "KS": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 4
+    },
+    "LA": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 4
+    },
+    "MI": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 7,
+      "verified": 5
+    },
+    "MO": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 7,
+      "verified": 5
+    },
+    "MS": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 5,
+      "verified": 3
+    },
+    "MT": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 3,
+      "verified": 1
+    },
+    "NC": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 5
+    },
+    "ND": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 3,
+      "verified": 0
+    },
+    "NE": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 5,
+      "verified": 3
+    },
+    "NH": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 4,
+      "verified": 2
+    },
+    "OH": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 5,
+      "not_yet_reviewed": 0,
+      "total": 11,
+      "verified": 6
+    },
+    "OK": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 3,
+      "not_yet_reviewed": 0,
+      "total": 7,
+      "verified": 3
+    },
+    "OR": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 4,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 2
+    },
+    "SC": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 3,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 2
+    },
+    "SD": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 3,
+      "verified": 1
+    },
+    "TN": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 3,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 3
+    },
+    "TX": {
+      "documented_unreachable": 2,
+      "no_public_url_found": 9,
+      "not_yet_reviewed": 0,
+      "total": 15,
+      "verified": 4
+    },
+    "UT": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 5,
+      "not_yet_reviewed": 0,
+      "total": 6,
+      "verified": 1
+    },
+    "WI": {
+      "documented_unreachable": 1,
+      "no_public_url_found": 2,
+      "not_yet_reviewed": 0,
+      "total": 12,
+      "verified": 9
+    },
+    "WV": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 2,
+      "verified": 1
+    },
+    "WY": {
+      "documented_unreachable": 0,
+      "no_public_url_found": 1,
+      "not_yet_reviewed": 0,
+      "total": 2,
+      "verified": 1
+    }
+  },
+  "verified_publishing_share": {
+    "confidence": 0.95,
+    "denominator": 176,
+    "finite_population_correction": false,
+    "interval_high": 0.6062720356939689,
+    "interval_low": 0.46045340169232507,
+    "method": "wilson-score",
+    "numerator": 94,
+    "outcome": "estimated",
+    "point": 0.5340909090909091,
+    "suppressed": false,
+    "universe_size": 176
+  },
+  "verified_surface_mix": {
+    "both_patient_access_and_provider_directory_live": 27,
+    "patient_access_only_live": 13,
+    "provider_directory_only_live": 54
+  }
+}

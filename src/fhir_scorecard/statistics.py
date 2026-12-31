@@ -1,21 +1,15 @@
 """Interval arithmetic for a published share, and the refusals that guard it (#103).
 
 The cohort, coverage and availability pages publish shares as counts over fixed denominators:
-8 of 27 California organizations, 61 of 176 frame organizations. Those are honest counts, and
-they carry no uncertainty and no floor. This is the arithmetic that would attach both.
+8 of 27 California organizations, 94 of 176 frame organizations. This module attaches 95%
+Wilson score intervals, finite-population corrections, and small-cell refusals to those shares,
+governed by ``docs/adr/0010-statistical-intervals-and-small-cell-suppression.md``.
 
-**Nothing here is wired to a page, and that is the point of shipping it alone.** Two of the
-three things needed to wire it are the maintainer's to decide, and neither is a coding task:
-
-* **The small-cell threshold**, which is a statement about what this site refuses to say. The
-  sibling ``mrf-honest`` sets 20 in its ADR 0007, measured over payer files: at a denominator of
-  20 a 95 percent Wilson interval at the least favorable point still spans 0.401 of the scale.
-  This project publishes *named organizations*, and the same number does not automatically mean
-  the same thing here. So this module has **no default threshold**: every caller states the one
-  it was told to use, and ``estimate_proportion`` cannot be called without it.
-* **Four new published columns** - ``interval_low``, ``interval_high``, ``method``,
-  ``suppressed`` - in ``dataset.csv`` and ``api/``, which is a schema change to a dataset the
-  README invites people to cite.
+**This module still carries no default threshold, by design.** What threshold applies is a
+publication-policy rule rather than arithmetic (`ORG_SHARE_SUPPRESSION_THRESHOLD = 20` for
+organization cohorts and frame coverage; `MIN_OBSERVATIONS_TO_REPORT = 14` from ADR 0005 for
+per-endpoint daily availability), so every caller states the threshold it answers to and
+``estimate_proportion`` cannot be called without it.
 
 **What is not a decision is the method.** It is ported from ``mrf-honest``'s ``statistics.py``
 (ADR 0007) so that two published proportions in this portfolio carry the same interval under the

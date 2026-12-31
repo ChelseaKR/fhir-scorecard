@@ -193,6 +193,28 @@ def schema_doc(origin: str) -> str:
     )
 
 
+def _attach_optional_endpoint_blocks(
+    payload: dict[str, object],
+    card: Scorecard,
+    *,
+    app_to_server: Mapping[str, Mapping[str, object]] | None,
+    ig_readiness: Mapping[str, Mapping[str, object]] | None,
+    discovery_diagnostics: Mapping[str, Mapping[str, object]] | None,
+    grades: GradeHistory | None,
+) -> None:
+    eid = card.endpoint_id
+    if app_to_server is not None and eid in app_to_server:
+        payload["app_to_server"] = dict(app_to_server[eid])
+    if ig_readiness is not None and eid in ig_readiness:
+        payload["ig_readiness"] = dict(ig_readiness[eid])
+    if discovery_diagnostics is not None and eid in discovery_diagnostics:
+        payload["discovery_diagnostics"] = dict(discovery_diagnostics[eid])
+    if card.network_split is not None:
+        payload["network_split"] = card.network_split.as_dict()
+    if grades is not None and eid in grades.changes:
+        payload["grade_change"] = grades.changes[eid].as_json()
+
+
 def write_dataset(
     out: Path,
     cards: list[Scorecard],
@@ -205,6 +227,7 @@ def write_dataset(
     declarations: Sequence[str] = (),
     app_to_server: Mapping[str, Mapping[str, object]] | None = None,
     ig_readiness: Mapping[str, Mapping[str, object]] | None = None,
+    discovery_diagnostics: Mapping[str, Mapping[str, object]] | None = None,
     grades: GradeHistory | None = None,
 ) -> None:
     """Write dataset.csv, its schema, and a static per-endpoint JSON API.
@@ -308,14 +331,14 @@ def write_dataset(
             # fact about the publisher shipping something.
             "drift_alternations": list(card.drift_alternations),
         }
-        # The declared app-to-server block (#97), observed and never graded. Present only
-        # where the build kept the facts it was built from.
-        if app_to_server is not None and card.endpoint_id in app_to_server:
-            payload["app_to_server"] = dict(app_to_server[card.endpoint_id])
-        if ig_readiness is not None and card.endpoint_id in ig_readiness:
-            payload["ig_readiness"] = dict(ig_readiness[card.endpoint_id])
-        if grades is not None and card.endpoint_id in grades.changes:
-            payload["grade_change"] = grades.changes[card.endpoint_id].as_json()
+        _attach_optional_endpoint_blocks(
+            payload,
+            card,
+            app_to_server=app_to_server,
+            ig_readiness=ig_readiness,
+            discovery_diagnostics=discovery_diagnostics,
+            grades=grades,
+        )
         (api_dir / f"{card.endpoint_id}.json").write_text(
             json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
         )
@@ -351,6 +374,10 @@ def write_dataset(
     site_feed = {"feed": f"{origin}/feed.xml"} if "feed.xml" in written_feeds else {}
     if declared_ids:
         site_feed["capabilities_schema"] = f"{origin}/{DECLARATIONS_SCHEMA}"
+    networks_reporting = sorted(
+        {r.network for card in cards for r in card.vantage_reports if r.network}
+    )
+    network_splits = [card.endpoint_id for card in cards if card.network_split is not None]
     (out / "api" / "index.json").write_text(
         json.dumps(
             {
@@ -364,6 +391,8 @@ def write_dataset(
                 "count": len(index),
                 "endpoints_listed": len(index),
                 "answered_on_this_run": sum(1 for card in cards if card.reachable),
+                "networks_reporting": networks_reporting,
+                "network_splits_count": len(network_splits),
                 "dataset_csv": f"{origin}/dataset.csv",
                 "schema": f"{origin}/dataset.schema.json",
                 "endpoints": sorted(index, key=lambda e: str(e["endpoint_id"])),

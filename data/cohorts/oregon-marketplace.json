@@ -1,0 +1,113 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "oregon-marketplace",
+    "name": "Oregon marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in Oregon for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to Oregon, the QHP Landscape PY2026 Individual Medical dataset carries 1,544 plan-county rows, 6 HIOS issuer IDs, and 6 issuer names. The roster was frozen before any URL was probed and is committed beside this file as oregon-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "bridgespan-oregon",
+      "name": "BridgeSpan Health Company",
+      "roster_name": "BridgeSpan Health Company",
+      "programs": [
+        "or-marketplace"
+      ],
+      "excluded": {
+        "reason": "BridgeSpan Health Company's public information page describes member rights under the Patient Access rule without printing any FHIR base URL or linking a public API catalog.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://www.bridgespanhealth.com/about-us on this date; strict TLS verification hit a vantage-local self-signed certificate in chain, and re-checking with verification disabled per docs/SAMPLING-FRAME.md returned HTTP 200 with no FHIR endpoint URL anywhere on the page",
+          "date": "2026-12-31",
+          "source": "https://www.bridgespanhealth.com/about-us"
+        }
+      }
+    },
+    {
+      "id": "kaiser-permanente-oregon",
+      "name": "Kaiser Permanente",
+      "roster_name": "Kaiser Permanente",
+      "programs": [
+        "or-marketplace"
+      ],
+      "endpoints": [
+        "kaiser-permanente-health-plan"
+      ]
+    },
+    {
+      "id": "moda-oregon",
+      "name": "Moda Health Plan, Inc.",
+      "roster_name": "Moda Health Plan, Inc.",
+      "programs": [
+        "or-marketplace"
+      ],
+      "excluded": {
+        "reason": "Moda's interoperability page prints no FHIR base URL, directing third-party app developers to register through a vendor-hosted developer portal to obtain endpoint details.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.modahealth.com/privacy-center/interoperability in full on this date from the davis-ca residential vantage; confirmed no FHIR base URL is printed, matching the Alaska and Texas reviews",
+          "date": "2026-12-31",
+          "source": "https://www.modahealth.com/privacy-center/interoperability"
+        }
+      }
+    },
+    {
+      "id": "pacificsource-oregon",
+      "name": "PacificSource Health Plans",
+      "roster_name": "PacificSource Health Plans",
+      "programs": [
+        "or-marketplace"
+      ],
+      "endpoints": [
+        "pacificsource-provider-directory",
+        "pacificsource-patient-access"
+      ]
+    },
+    {
+      "id": "providence-oregon",
+      "name": "Providence Health Plan",
+      "roster_name": "Providence Health Plan",
+      "programs": [
+        "or-marketplace"
+      ],
+      "excluded": {
+        "reason": "Providence's public interoperability page prints one FHIR Swagger URL (https://fhir.phtech.com/php/provider/v1/fhir/swagger-ui/) explicitly labeled 'Medicaid Provider Directory API' under Health Share / Providence Oregon Health Plan rather than an individual-market QHP surface, and routes third-party app registration to SS&C's portal (drx.ssnc.cloud) without printing a QHP base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.providencehealthplan.com/health-share-providence-ohp/interoperability and https://www.providencehealthplan.com/interoperability on this date from the davis-ca residential vantage; the OHP Medicaid endpoint answers HTTP 200 with a generic HAPI FHIR 8.6.1 CapabilityStatement naming no publisher, and is held out of this QHP cohort because the publisher explicitly labels it Medicaid",
+          "date": "2026-12-31",
+          "source": "https://www.providencehealthplan.com/health-share-providence-ohp/interoperability"
+        }
+      }
+    },
+    {
+      "id": "regence-oregon",
+      "name": "Regence BlueCross BlueShield of Oregon",
+      "roster_name": "Regence BlueCross BlueShield of Oregon",
+      "programs": [
+        "or-marketplace"
+      ],
+      "excluded": {
+        "reason": "No public Regence page printing a FHIR base URL for Patient Access or Provider Directory could be located; retrievable Regence pages discuss HL7 Da Vinci participation in prose without publishing endpoint addresses.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "retrieved https://news.regence.com/news/regence-partners-with-multicare-to-deliver-pre-authorization-innovation/ (HTTP 200) and checked candidate interoperability paths on www.regence.com on this date, which experienced vantage-local TLS interception and returned HTTP 404 when checked without verification",
+          "date": "2026-12-31",
+          "source": "https://news.regence.com/news/regence-partners-with-multicare-to-deliver-pre-authorization-innovation/"
+        }
+      }
+    }
+  ]
+}

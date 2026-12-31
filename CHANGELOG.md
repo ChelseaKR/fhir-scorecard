@@ -12,8 +12,53 @@ distribution behind it, which consumers pin by tag
 
 Merged changes land here until the next tag.
 
+### Added
+
+- **Completed 100% of the PY2026 Federal Marketplace census (Wave seventeen: 10 states, 43
+  state-issuer organizations, 6 registry endpoints) and published the national findings brief.**
+  Added committed rosters and reviews for Arkansas, Hawaii, Montana, New Hampshire, North
+  Dakota, Oregon, South Carolina, South Dakota, Tennessee and Utah (`data/cohorts/`), reaching
+  **30 of 30 HealthCare.gov states** and **176 of 176 state-issuer rows** (`0` not yet
+  reviewed: `94` verified, `9` documented-unreachable, `73` reviewed with no public base URL).
+  Added `pacificsource-provider-directory` (`live_capability`) and five `publisher_documented`
+  surfaces (`pacificsource-patient-access`, `bcbsnd-patient-access`, `bcbsnd-provider-directory`,
+  `bcbssc-patient-access`, `bcbssc-provider-directory`), bringing `data/registry.json` to **131**
+  endpoints (**114** `live_capability`, **17** `publisher_documented`) across **31** curated
+  cohorts. Published `docs/findings/2026-12-31-national-marketplace-fhir-census.md` (`.json`),
+  deterministic zero-JS SVG comparison charts on `/coverage/` and in `README.md`
+  (`docs/assets/national-marketplace-census-2026.svg`), and `docs/outreach/README.md`.
+- **Statistical uncertainty and small-cell suppression across published shares (ADR 0010).**
+  Wired `statistics.estimate_proportion` (95% Wilson score confidence intervals with optional
+  finite-population correction) into `/coverage/`, `api/coverage.json`, cohort hit-rate cards
+  (`ORG_SHARE_SUPPRESSION_THRESHOLD = 20`), `/availability/`, and `api/history/<id>.json`
+  (`MIN_OBSERVATIONS_TO_REPORT = 14`), suppressing bare percentages below the stated floors.
+- **Zero-extra-request CORS and cross-document OAuth discovery diagnostics (`discovery.py`).**
+  `fetch.py` now passively captures `Access-Control-Allow-Origin` response headers on the two
+  existing discovery GETs without adding any network requests or request headers. Endpoint pages,
+  `api/endpoint/<id>.json`, and `fhir-scorecard check` report five
+  ungraded, corpus-cited checks (`metadata_cors`, `smart_cors`, `cors_declaration_agreement`,
+  `oauth_uri_hygiene`, `cross_document_oauth_agreement`) across seven distinct observation
+  states without altering `scorecards.json` or any grade.
+- **Independent off-network vantage pipeline (`fhir-scorecard probe`) and whole-network split
+  detector (`NetworkSplit`).** Added `fhir-scorecard probe` with UTC `generated_at` timestamps,
+  36-hour freshness and `github-actions` namespace-spoofing guards
+  (`vantage.external_probe_rejection`), `external-probes` git-branch restoration in `pages.yml`,
+  whole-network WAF disagreement detection (`vantage.compute_network_split`, exported on
+  `api/endpoint/<id>.json` and `api/index.json`), and an operator guide with a macOS `launchd`
+  template (`docs/independent-vantage.md`).
+
 ### Changed
 
+- **Grade-history recording is enabled by default behind a non-destructive kill-switch
+  (ADR 0008).** `pages.yml` now records `grade-history.json` on `capability-history` by default
+  on the publishing job unless `GRADE_HISTORY_RECORDING` is set to `'false'` or a manual
+  dispatch clears `record_grade_history`, preserving the existing ledger whenever paused.
+  `/over-time/` renders recorded letter movements from `grade-history.json` in a dedicated
+  section while `data/history.json` remains untouched.
+- **Locked dev-toolchain security update (`uv.lock`).** Upgraded transitive dev dependencies
+  `filelock` (`3.32.3` to `4.7.0`), `msgpack` (`1.2.1` to `1.2.4`), and `cachecontrol`
+  (`0.14.4` to `0.15.0`) to clear `pip-audit --strict` advisories; runtime dependencies remain
+  empty (`dependencies = []`).
 - **The sitemap lists pages only, and dates the ones it can.** The 147 Atom `feed.xml` files
   are no longer sitemap entries (they stay on disk, stay linked through `rel="alternate"`, and
   robots rules are unchanged); `audit-site` now reports a feed or any other non-HTML file in

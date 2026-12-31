@@ -1,0 +1,62 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "montana-marketplace",
+    "name": "Montana marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in Montana for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to Montana, the QHP Landscape PY2026 Individual Medical dataset carries 1,791 plan-county rows, 3 HIOS issuer IDs, and 3 issuer names. The roster was frozen before any URL was probed and is committed beside this file as montana-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "bcbs-montana",
+      "name": "Blue Cross and Blue Shield of Montana (HCSC)",
+      "roster_name": "Blue Cross and Blue Shield of Montana",
+      "programs": [
+        "mt-marketplace"
+      ],
+      "endpoints": [
+        "hcsc-provider-directory"
+      ]
+    },
+    {
+      "id": "mountain-health-coop",
+      "name": "Mountain Health CO-OP",
+      "roster_name": "Mountain Health CO-OP",
+      "programs": [
+        "mt-marketplace"
+      ],
+      "excluded": {
+        "reason": "Mountain Health CO-OP's site refused automated HTTP requests (HTTP 403) on both its root domain and its interoperability education page on the review date, so no publisher document printing a FHIR base URL could be retrieved.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "requested https://mountainhealth.coop/interoperability-education/ and https://mountainhealth.coop/ on this date with the project's identifying User-Agent; both returned HTTP 403 and no access control was bypassed",
+          "date": "2026-12-31",
+          "source": "https://mountainhealth.coop/interoperability-education/"
+        }
+      }
+    },
+    {
+      "id": "pacificsource-montana",
+      "name": "PacificSource Health Plans",
+      "roster_name": "PacificSource Health Plans",
+      "programs": [
+        "mt-marketplace"
+      ],
+      "endpoints": [
+        "pacificsource-provider-directory",
+        "pacificsource-patient-access"
+      ]
+    }
+  ]
+}

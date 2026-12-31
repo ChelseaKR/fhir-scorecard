@@ -334,6 +334,28 @@ def site(tmp_path: Path) -> Path:
     return out
 
 
+def test_separate_grade_ledger_renders_movements_without_touching_history_json() -> None:
+    from fhir_scorecard.grade_history import Published
+    from fhir_scorecard.grade_history import record as record_grades
+
+    ledger: dict[str, object] = {}
+    record_grades(ledger, [_card("steady", "Steady Plan")], "2026-08-01")
+    improved = Scorecard(
+        endpoint_id="steady",
+        name="Steady Plan",
+        grade="A",
+        reachable=True,
+        dimensions=(),
+        kind="payer",
+    )
+    published: Published = record_grades(ledger, [improved], "2026-08-02")
+    body = _text(page(_two_month_records(), DEFAULT_ORIGIN, grades=published).body)
+    assert "Recorded grade movements (separate ledger)" in body
+    assert "Steady Plan" in body
+    assert "2026-08-02" in body
+    assert "This report does not say whether grades moved" in body  # still true of history.json
+
+
 def test_the_build_writes_the_report(site: Path) -> None:
     assert (site / OVER_TIME_PATH / "index.html").is_file()
 

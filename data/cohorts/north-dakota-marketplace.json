@@ -1,0 +1,68 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "north-dakota-marketplace",
+    "name": "North Dakota marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in North Dakota for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to North Dakota, the QHP Landscape PY2026 Individual Medical dataset carries 1,556 plan-county rows, 3 HIOS issuer IDs, and 3 issuer names. The roster was frozen before any URL was probed and is committed beside this file as north-dakota-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "bcbs-north-dakota",
+      "name": "Blue Cross Blue Shield of North Dakota",
+      "roster_name": "Blue Cross Blue Shield of North Dakota",
+      "programs": [
+        "nd-marketplace"
+      ],
+      "endpoints": [
+        "bcbsnd-patient-access",
+        "bcbsnd-provider-directory"
+      ]
+    },
+    {
+      "id": "medica-north-dakota",
+      "name": "Medica",
+      "roster_name": "Medica",
+      "programs": [
+        "nd-marketplace"
+      ],
+      "excluded": {
+        "reason": "Medica's third-party app registration page prints no FHIR base URL in its HTML and gates its hosted endpoint specification behind a bot-protected asset that automated clients cannot retrieve without bypassing a challenge.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.medica.com/privacy/third-party-app-registration on this date from the davis-ca residential vantage; the page HTML prints no FHIR base URL, matching the reviews recorded for Iowa, Kansas, Missouri, Nebraska, Oklahoma and Wisconsin",
+          "date": "2026-12-31",
+          "source": "https://www.medica.com/privacy/third-party-app-registration"
+        }
+      }
+    },
+    {
+      "id": "sanford-north-dakota",
+      "name": "Sanford Health Plan",
+      "roster_name": "Sanford Health Plan",
+      "programs": [
+        "nd-marketplace"
+      ],
+      "excluded": {
+        "reason": "Sanford Health Plan's interoperability page prints no payer FHIR base URL on its own domain, directing developers instead to Epic's generic documentation (fhir.epic.com and open.epic.com/MyApps/Endpoints) for Patient Access and to docs-transmitapi.goperspecta.com for Provider Directory.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.sanfordhealthplan.com/interoperability in full on this date from the davis-ca residential vantage (the page explicitly links Sanford's North Dakota HIOS 89364 CMS interoperability metrics PDF); inspected every anchor and URL on the page and confirmed none prints a Sanford Health Plan payer FHIR base URL",
+          "date": "2026-12-31",
+          "source": "https://www.sanfordhealthplan.com/interoperability"
+        }
+      }
+    }
+  ]
+}

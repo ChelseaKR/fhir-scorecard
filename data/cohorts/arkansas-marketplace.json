@@ -1,0 +1,84 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "arkansas-marketplace",
+    "name": "Arkansas marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in Arkansas for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to Arkansas, the QHP Landscape PY2026 Individual Medical dataset carries 3,900 plan-county rows, 6 HIOS issuer IDs, and 4 issuer names. The roster was frozen before any URL was probed and is committed beside this file as arkansas-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "ambetter-arkansas",
+      "name": "Ambetter from Arkansas Health & Wellness (Centene)",
+      "roster_name": "Ambetter from Arkansas Health & Wellness",
+      "programs": [
+        "ar-marketplace"
+      ],
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "arkansas-bcbs",
+      "name": "Arkansas Blue Cross and Blue Shield",
+      "roster_name": "Arkansas Blue Cross and Blue Shield",
+      "programs": [
+        "ar-marketplace"
+      ],
+      "excluded": {
+        "reason": "Arkansas Blue Cross and Blue Shield's transparency and interoperability page describes its Patient Access and Provider Directory APIs and links an Apigee developer portal that prints no FHIR base URL; onboarding requires emailing EnterpriseIntegrationPlatforms@arkbluecross.com and completing a security attestation before sandbox or production endpoints are issued.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "both https://www.arkansasbluecross.com/policies/transparency and https://abcbs-prod-devportal.apigee.io/get-started were retrieved and read in full on this date from the davis-ca residential vantage; neither served HTML document contains a FHIR base URL",
+          "date": "2026-12-31",
+          "source": "https://www.arkansasbluecross.com/policies/transparency"
+        }
+      }
+    },
+    {
+      "id": "health-advantage-arkansas",
+      "name": "Health Advantage (Arkansas Blue Cross affiliate)",
+      "roster_name": "Health Advantage",
+      "programs": [
+        "ar-marketplace"
+      ],
+      "excluded": {
+        "reason": "Health Advantage (HMO Partners, Inc.) is covered under the shared Arkansas Blue Cross and Blue Shield family interoperability page and Apigee developer portal, which print no public FHIR base URL and issue endpoints only after email registration and security review.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.arkansasbluecross.com/policies/transparency and https://abcbs-prod-devportal.apigee.io/get-started on this date; footnote 1 of the interoperability page places the Arkansas Blue Cross family of affiliates under that shared portal, and neither page prints a base URL",
+          "date": "2026-12-31",
+          "source": "https://www.arkansasbluecross.com/policies/transparency"
+        }
+      }
+    },
+    {
+      "id": "octave-arkansas",
+      "name": "Octave Blue Cross and Blue Shield",
+      "roster_name": "Octave",
+      "programs": [
+        "ar-marketplace"
+      ],
+      "excluded": {
+        "reason": "Octave (USAble HMO, Inc., d/b/a Octave Blue Cross and Blue Shield) shares the Arkansas Blue Cross family interoperability page and Apigee developer portal, which print no public FHIR base URL before email registration and security review.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.arkansasbluecross.com/policies/transparency on this date, which names USAble HMO in its affiliate footnote alongside shared BC/HA/Octave plan materials and links the Apigee developer portal carrying no printed base URL",
+          "date": "2026-12-31",
+          "source": "https://www.arkansasbluecross.com/policies/transparency"
+        }
+      }
+    }
+  ]
+}

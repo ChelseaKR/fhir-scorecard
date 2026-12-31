@@ -51,6 +51,7 @@ from fhir_scorecard.drift import (
 )
 from fhir_scorecard.grading import Scorecard
 from fhir_scorecard.site import Page, json_ld
+from fhir_scorecard.statistics import Estimate, Proportion, estimate_proportion
 
 #: Site path of the archive index, used by the archive pages and the pages that link them.
 ARCHIVE_PATH = "history"
@@ -145,6 +146,15 @@ class Record:
             return None
         return round(100 * self.answered / self.observed)
 
+    @property
+    def availability_estimate(self) -> Estimate:
+        """95% Wilson interval over recorded checks, or refusal below the 14-observation floor."""
+        return estimate_proportion(
+            numerator=self.answered,
+            denominator=self.observed,
+            threshold=MIN_OBSERVATIONS_TO_REPORT,
+        )
+
     def summary(self) -> str:
         """One sentence a reader can act on, whichever side of the floor this record is."""
         if not self.observed:
@@ -156,6 +166,13 @@ class Record:
                 f"answered {self.answered} of {self.observed} checks so far. No rate is "
                 f"published below {MIN_OBSERVATIONS_TO_REPORT} observations; this record needs "
                 f"{short} more"
+            )
+        est = self.availability_estimate
+        if isinstance(est, Proportion):
+            return (
+                f"answered {self.answered} of {self.observed} recorded checks ({percent}%); "
+                f"{est.confidence * 100:.0f}% Wilson interval {est.low * 100:.1f}% to "
+                f"{est.high * 100:.1f}%"
             )
         return f"answered {self.answered} of {self.observed} recorded checks ({percent}%)"
 
@@ -269,6 +286,7 @@ def history_json(record: Record, generated_at: str) -> str:
             # Null, never 0, below the floor: a consumer that saw a number here would have no
             # way to tell a real 0% from "not enough observations to say".
             "answered_percent": record.rate_percent,
+            "answered_estimate": record.availability_estimate.as_dict(),
             "minimum_observations_to_report": MIN_OBSERVATIONS_TO_REPORT,
             "observations": [
                 {

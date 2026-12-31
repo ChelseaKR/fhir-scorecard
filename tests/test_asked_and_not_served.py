@@ -330,9 +330,18 @@ def test_every_probe_field_has_a_stated_fate_in_the_collapse() -> None:
 
     from fhir_scorecard.vantage import collapse_by_vantage
 
-    carried = {"vantage", "reachable", "elapsed_ms", "capability", "smart", "status"}
+    carried = {
+        "vantage",
+        "reachable",
+        "elapsed_ms",
+        "capability",
+        "smart",
+        "status",
+        "capability_cors",
+        "smart_cors",
+    }
     dropped_when_reached = {"error", "failure_kind"}
-    decided = carried | dropped_when_reached | {"smart_requested"}
+    decided = carried | dropped_when_reached | {"smart_requested", "headers_captured"}
     actual = {f.name for f in fields(VantageProbe)}
     assert actual == decided, (
         f"VantageProbe fields without a stated fate in collapse_by_vantage: "
@@ -349,10 +358,14 @@ def test_every_probe_field_has_a_stated_fate_in_the_collapse() -> None:
         smart="{}",
         status=200,
         smart_requested=True,
+        capability_cors="*",
+        smart_cors="*",
+        headers_captured=True,
     )
     collapsed = collapse_by_vantage([rich, rich])[0]
     for name in carried - {"elapsed_ms"}:
         assert getattr(collapsed, name) == getattr(rich, name), f"{name} was lost in the collapse"
+    assert collapsed.headers_captured is True
 
 
 def test_the_two_sentinels_stay_distinguishable() -> None:

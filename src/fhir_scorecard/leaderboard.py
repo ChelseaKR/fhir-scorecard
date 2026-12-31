@@ -30,6 +30,7 @@ import html
 from fhir_scorecard.archive import ARCHIVE_PATH, Record
 from fhir_scorecard.drift import MIN_OBSERVATIONS_TO_REPORT
 from fhir_scorecard.site import KIND_LABELS, Page, json_ld
+from fhir_scorecard.statistics import Proportion
 
 #: Site path of the leaderboard.
 LEADERBOARD_PATH = "availability"
@@ -59,11 +60,16 @@ def below_floor(built: list[Record]) -> list[Record]:
 def _rows(records_in_kind: list[Record]) -> str:
     rows = []
     for position, record in enumerate(records_in_kind, start=1):
+        est = record.availability_estimate
+        interval = (
+            f"{est.low * 100:.1f}% to {est.high * 100:.1f}%" if isinstance(est, Proportion) else ""
+        )
         rows.append(
             f'<tr><td>{position}</td><th scope="row">'
             f'<a href="/endpoint/{html.escape(record.endpoint_id)}/">'
             f"{html.escape(record.name)}</a></th>"
             f"<td>{record.rate_percent}%</td>"
+            f"<td>{interval}</td>"
             f"<td>{record.answered} of {record.observed}</td>"
             f'<td><a href="/{ARCHIVE_PATH}/{html.escape(record.endpoint_id)}/">'
             "every observation</a></td></tr>"
@@ -78,7 +84,8 @@ def _kind_table(kind: str, records_in_kind: list[Record]) -> str:
         '<table class="usa-table usa-table--striped">'
         f"<caption>{html.escape(label)}, ordered by measured answered share</caption>"
         '<thead><tr><th scope="col">Position</th><th scope="col">Endpoint</th>'
-        '<th scope="col">Answered share</th><th scope="col">Answered of observed</th>'
+        '<th scope="col">Answered share</th><th scope="col">95% Wilson interval</th>'
+        '<th scope="col">Answered of observed</th>'
         '<th scope="col">Full record</th></tr></thead>'
         f"<tbody>{_rows(records_in_kind)}</tbody></table>"
     )

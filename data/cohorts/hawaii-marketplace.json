@@ -1,0 +1,50 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "hawaii-marketplace",
+    "name": "Hawaii marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in Hawaii for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to Hawaii, the QHP Landscape PY2026 Individual Medical dataset carries 85 plan-county rows, 2 HIOS issuer IDs, and 2 issuer names. The roster was frozen before any URL was probed and is committed beside this file as hawaii-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "hmsa-hawaii",
+      "name": "Hawaii Medical Service Association (HMSA)",
+      "roster_name": "HMSA",
+      "programs": [
+        "hi-marketplace"
+      ],
+      "excluded": {
+        "reason": "HMSA publishes developer onboarding instructions and two unauthenticated OpenAPI capability specifications for Patient Access and Provider Directory, but neither specification carries a servers block or production FHIR base URL; developers are instructed to email CWS@hmsa.com to receive sandbox and production URLs after registration.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://hmsa.com/help-center/developing-a-mobile-health-app/ and both linked OpenAPI pages (https://io-devportal.hmsa-services.com:8446/HMSADevPortal/documentation/patient and /documentation/provider) in full on this date from the davis-ca residential vantage; both specifications omit server hostnames",
+          "date": "2026-12-31",
+          "source": "https://hmsa.com/help-center/developing-a-mobile-health-app/"
+        }
+      }
+    },
+    {
+      "id": "kaiser-permanente-hawaii",
+      "name": "Kaiser Permanente",
+      "roster_name": "Kaiser Permanente",
+      "programs": [
+        "hi-marketplace"
+      ],
+      "endpoints": [
+        "kaiser-permanente-health-plan"
+      ]
+    }
+  ]
+}

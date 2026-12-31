@@ -27,6 +27,10 @@ from fhir_scorecard.grading import (
     Finding,
     Scorecard,
 )
+from fhir_scorecard.statistics import Proportion, estimate_proportion
+
+#: Small-cell suppression floor for named-organization publishing shares (ADR 0010).
+ORG_SHARE_SUPPRESSION_THRESHOLD = 20
 
 DEFAULT_ORIGIN = "https://chelseakr.github.io/fhir-scorecard"
 
@@ -59,6 +63,16 @@ _PROGRAM_LABELS = {
     "de-marketplace": "Delaware individual marketplace (HealthCare.gov)",
     "in-marketplace": "Indiana individual marketplace (HealthCare.gov)",
     "ms-marketplace": "Mississippi individual marketplace (HealthCare.gov)",
+    "ar-marketplace": "Arkansas individual marketplace (HealthCare.gov)",
+    "hi-marketplace": "Hawaii individual marketplace (HealthCare.gov)",
+    "mt-marketplace": "Montana individual marketplace (HealthCare.gov)",
+    "nd-marketplace": "North Dakota individual marketplace (HealthCare.gov)",
+    "nh-marketplace": "New Hampshire individual marketplace (HealthCare.gov)",
+    "or-marketplace": "Oregon individual marketplace (HealthCare.gov)",
+    "sc-marketplace": "South Carolina individual marketplace (HealthCare.gov)",
+    "sd-marketplace": "South Dakota individual marketplace (HealthCare.gov)",
+    "tn-marketplace": "Tennessee individual marketplace (HealthCare.gov)",
+    "ut-marketplace": "Utah individual marketplace (HealthCare.gov)",
 }
 
 #: Human-readable name per registry kind. Public because grades and availability are only
@@ -590,6 +604,7 @@ def endpoint_page(
     declared: bool = False,
     app_to_server: str = "",
     ig_readiness: str = "",
+    discovery_diagnostics: str = "",
 ) -> Page:
     """One endpoint's page.
 
@@ -746,6 +761,7 @@ patient data, authenticated behavior, or clinical quality.</p>
 {drift}
 {app_to_server}
 {ig_readiness}
+{discovery_diagnostics}
 <section class="verification">
 <p class="eyebrow">Registry provenance</p>
 <h2>How this entry was verified</h2>
@@ -1071,6 +1087,20 @@ we missed, please <a href="/claim/">tell us</a>.</p>
 <th scope="col">Why it is not listed</th></tr></thead>
 <tbody>{excluded_rows}</tbody></table>
 """
+    org_share = estimate_proportion(
+        numerator=len(cohort.included),
+        denominator=len(cohort.members),
+        threshold=ORG_SHARE_SUPPRESSION_THRESHOLD,
+    )
+    share_clause = (
+        f" ({org_share.point * 100:.1f}%, {org_share.confidence * 100:.0f}% Wilson score "
+        f"interval {org_share.low * 100:.1f}% to {org_share.high * 100:.1f}%)"
+        if isinstance(org_share, Proportion)
+        else (
+            f" (percentage suppressed: denominator is below the "
+            f"{ORG_SHARE_SUPPRESSION_THRESHOLD}-organization floor)"
+        )
+    )
     body = f"""
 <nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list"><li class="usa-breadcrumb__list-item"><a href="/" class="usa-breadcrumb__link"><span>Home</span></a></li></ol></nav>
 <p class="eyebrow">Curated cohort / fixed public roster</p>
@@ -1083,7 +1113,7 @@ we missed, please <a href="/claim/">tell us</a>.</p>
 <p><strong>{answered}</strong><span>answered on this run</span></p>
 </div>
 <p>{len(cohort.included)} of {len(cohort.members)} member organizations publish a FHIR base URL
-this project could verify from public documentation, which is a curation record with a date on
+this project could verify from public documentation{html.escape(share_clause)}, which is a curation record with a date on
 it, not a live figure; {included_endpoints} verified
 {"endpoint is" if included_endpoints == 1 else "endpoints are"} listed below. Of those,
 <strong>{answered} answered when this page was generated</strong>, which is the measured number:
@@ -1630,10 +1660,10 @@ implementation guides and public behavior that apply to it.</p></div>
 <section class="home-section evidence-callout" id="field-findings">
 <div><p class="eyebrow">Field findings</p>
 <h2>What the committed record and captures show.</h2></div>
-<div><p><strong>Registry coverage (<code>data/registry.json</code>, 21 cohorts):</strong>
-125 enabled endpoints (44 payer Patient Access APIs, 39 payer Provider Directory APIs,
-27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 113 verified from a live
-CapabilityStatement and 12 listed from publisher documentation where the base URL did not
+<div><p><strong>Registry coverage (<code>data/registry.json</code>, 31 cohorts):</strong>
+131 enabled endpoints (47 payer Patient Access APIs, 42 payer Provider Directory APIs,
+27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 114 verified from a live
+CapabilityStatement and 17 listed from publisher documentation where the base URL did not
 answer.</p>
 <p><strong>Seed observation history (<code>data/history.json</code>, 2026-08-05 to
 2026-08-07):</strong> 19 endpoints across 38 recorded checks (38 of 38 answered), 3 forward

@@ -2,14 +2,11 @@
 
 ## Status
 
-Accepted - 2026-10-22. Proposed 2026-10-17. The maintainer accepted it on the condition the
-Enabling it section already states: the flag is passed on the publishing run only, and the
-`probe` jobs never write the record. The code is merged, and so is the wiring in
-`.github/workflows/pages.yml`, behind one switch: the repository variable
-`GRADE_HISTORY_RECORDING`, which defaults to off. Acceptance alone does not turn recording on:
-nothing is recorded until that variable is set to `true`, and no grade has been recorded as of
-this status line. Recording starts on the first publishing run after the variable is set, and
-not before.
+Accepted and enabled - 2026-12-31 (accepted 2026-10-22; proposed 2026-10-17). The flag is
+passed on the publishing run only, and the `probe` jobs never write the record. Recording is
+enabled by default in `.github/workflows/pages.yml` behind one switch, `GRADE_HISTORY_RECORDING`,
+which defaults to on and can be paused non-destructively at any time by setting
+`GRADE_HISTORY_RECORDING=false` or clearing `record_grade_history` on a manual dispatch.
 
 ## Context
 
@@ -90,8 +87,9 @@ comparison nobody made.
 
 ## Enabling it
 
-Acceptance needed a workflow change in `.github/workflows/pages.yml`. It is made, and it sits
-behind a switch that defaults to off. In the `grade` job it does three things:
+Acceptance needed a workflow change in `.github/workflows/pages.yml`. It is made, and it is
+enabled by default behind a non-destructive kill-switch. In the `grade` job it does three
+things:
 
 1. Restore `grade-history.json` from the `capability-history` branch next to `history.json`,
    treating "branch exists but file absent" as a first run and an unreadable file as a failure,
@@ -104,18 +102,16 @@ behind a switch that defaults to off. In the `grade` job it does three things:
 `tests/test_workflow_shell_safety.py` and `tests/test_live_integrity_pending_publish.py` read
 these workflows, so the change needs those to stay green.
 
-The switch is `RECORD_GRADE_HISTORY`, a job-level variable that is `true` only when the
-repository variable `GRADE_HISTORY_RECORDING` is exactly `true` or a manual run ticks
-`record_grade_history` (default unticked). Setting the repository variable is the owner's step
-and is what starts the record. How to turn it on and off: `docs/grade-history-recording.md`.
+The switch is `RECORD_GRADE_HISTORY`, a job-level variable that defaults to `true` unless the
+repository variable `GRADE_HISTORY_RECORDING` is `false` or a manual run clears
+`record_grade_history` (default ticked). How to pause and resume it:
+`docs/grade-history-recording.md`.
 
 ## Consequences
 
-- Accepted is not enabled. The wiring exists in `pages.yml` behind `GRADE_HISTORY_RECORDING`,
-  which defaults to off. Until that repository variable is set to `true`, the record does not
-  exist and every statement that the site or the repository keeps no grade history stays true.
-  The decision to enable it is made; the date it starts is the date of the first publishing run
-  after the variable is set.
+- Enabled by default on the daily publishing run starting 2026-12-31, behind the non-destructive
+  `GRADE_HISTORY_RECORDING` kill-switch. Setting `GRADE_HISTORY_RECORDING=false` pauses
+  recording while carrying `grade-history.json` forward untouched on `capability-history`.
 - Once enabled, "which endpoints changed letter this week" becomes answerable from a static file,
   starting on the day the first row is written and not before.
 - Until enabled, the flag is dead code on the daily path; its behaviour is covered by tests that

@@ -1,0 +1,107 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "south-carolina-marketplace",
+    "name": "South Carolina marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in South Carolina for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to South Carolina, the QHP Landscape PY2026 Individual Medical dataset carries 2,518 plan-county rows, 6 HIOS issuer IDs, and 6 issuer names. The roster was frozen before any URL was probed and is committed beside this file as south-carolina-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "ambetter-south-carolina",
+      "name": "Ambetter from Absolute Total Care (Centene)",
+      "roster_name": "Ambetter from Absolute Total Care",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "bcbs-south-carolina",
+      "name": "BlueCross BlueShield of South Carolina",
+      "roster_name": "BlueCross BlueShield of South Carolina",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "endpoints": [
+        "bcbssc-patient-access",
+        "bcbssc-provider-directory"
+      ]
+    },
+    {
+      "id": "first-choice-next-south-carolina",
+      "name": "First Choice Next (AmeriHealth Caritas)",
+      "roster_name": "First Choice Next",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "excluded": {
+        "reason": "First Choice Next's consumer site (firstchoicenext.com) prints no FHIR base URL and does not link AmeriHealth Caritas's developer portal, while developer.amerihealthcaritas.com served only a client-rendered JavaScript shell ('Please enable JavaScript to continue using this application') and returned HTTP 404 on /dvp/v1/apidocumentation on the review date, so no South Carolina base URL could be verified from a retrieved document without guessing from sibling state paths.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.firstchoicenext.com/ and https://developer.amerihealthcaritas.com/ (HTTP 200 JS shell) and https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation (HTTP 404) on this date from the davis-ca residential vantage; per docs/SAMPLING-FRAME.md, sibling-state URL patterns (FLDS, LAEX, NCEX, DEEX) are not extrapolated to SCEX without a retrieved publisher page printing the address",
+          "date": "2026-12-31",
+          "source": "https://www.firstchoicenext.com/"
+        }
+      }
+    },
+    {
+      "id": "instil-health-south-carolina",
+      "name": "InStil Health",
+      "roster_name": "InStil Health",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "excluded": {
+        "reason": "InStil Health's public member interoperability page serves an unrendered template linking provider.bcbssc.com and prints no FHIR base URL and no statement attributing BlueCross BlueShield of South Carolina's API endpoints to InStil Health.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://instilhealth.com/web/public/brands/ih/assistance/interoperability/members/ in full on this date from the davis-ca residential vantage; extracted all URLs and confirmed no FHIR base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://instilhealth.com/web/public/brands/ih/assistance/interoperability/members/"
+        }
+      }
+    },
+    {
+      "id": "molina-south-carolina",
+      "name": "Molina Healthcare",
+      "roster_name": "Molina Healthcare",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "excluded": {
+        "reason": "Molina's Azure API Management interoperability developer portal prints no FHIR base URL that an unregistered visitor can read, requiring account registration before API hostnames are shown.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.interop.molinahealthcare.com/ on this date from the davis-ca residential vantage; confirmed no FHIR base URL appears in the served HTML, matching the Florida, Mississippi, Ohio and Texas reviews",
+          "date": "2026-12-31",
+          "source": "https://developer.interop.molinahealthcare.com/"
+        }
+      }
+    },
+    {
+      "id": "unitedhealthcare-south-carolina",
+      "name": "UnitedHealthcare",
+      "roster_name": "UnitedHealthcare",
+      "programs": [
+        "sc-marketplace"
+      ],
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    }
+  ]
+}

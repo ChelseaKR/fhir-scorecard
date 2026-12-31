@@ -311,9 +311,25 @@ def test_every_probe_and_report_field_has_a_stated_fate() -> None:
     """
     from dataclasses import fields
 
-    probe_carried = {"vantage", "reachable", "elapsed_ms", "capability", "smart", "status"}
+    probe_carried = {
+        "vantage",
+        "reachable",
+        "elapsed_ms",
+        "capability",
+        "smart",
+        "status",
+        "capability_cors",
+        "smart_cors",
+    }
     probe_dropped_when_reached = {"error", "failure_kind"}
-    probe_decided = probe_carried | probe_dropped_when_reached | {"smart_requested"}
+    probe_decided = (
+        probe_carried
+        | probe_dropped_when_reached
+        | {
+            "smart_requested",
+            "headers_captured",
+        }
+    )
     probe_actual = {f.name for f in fields(VantageProbe)}
     assert probe_actual == probe_decided, (
         "VantageProbe fields with no stated fate in collapse_by_vantage: "

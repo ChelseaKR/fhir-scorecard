@@ -1,0 +1,107 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "tennessee-marketplace",
+    "name": "Tennessee marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in Tennessee for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to Tennessee, the QHP Landscape PY2026 Individual Medical dataset carries 5,239 plan-county rows, 6 HIOS issuer IDs, and 6 issuer names. The roster was frozen before any URL was probed and is committed beside this file as tennessee-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "alliant-tennessee",
+      "name": "Alliant Health Plans, Inc.",
+      "roster_name": "Alliant Health Plans, Inc.",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "excluded": {
+        "reason": "Alliant Health Plans' interoperability page delegates its FHIR APIs to 1upHealth (allianthealthplansfhir.member.console.1up.health and docs.1up.health) and prints no unauthenticated FHIR base URL on the page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://alliantplans.com/interoperability-and-patient-access-api/ (redirected from /interoperability-and-patient-access/) in full on this date from the davis-ca residential vantage; inspected all 14 outbound URLs and confirmed no directly checkable FHIR server base URL is printed in the HTML",
+          "date": "2026-12-31",
+          "source": "https://alliantplans.com/interoperability-and-patient-access-api/"
+        }
+      }
+    },
+    {
+      "id": "ambetter-tennessee",
+      "name": "Ambetter of Tennessee (Centene)",
+      "roster_name": "Ambetter of Tennessee",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "bcbs-tennessee",
+      "name": "BlueCross BlueShield of Tennessee",
+      "roster_name": "BlueCross BlueShield of Tennessee",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "excluded": {
+        "reason": "BlueCross BlueShield of Tennessee's developer resources page delegates its FHIR platform to 1upHealth (app.1up.health/login and docs.1up.health) and prints no BCBST FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://www.bcbst.com/developer-resources on this date; strict TLS verification failed on an incomplete local issuer chain, and re-checking with verification disabled per docs/SAMPLING-FRAME.md returned HTTP 200 confirming the page routes developers to 1upHealth login and generic documentation with no base URL printed",
+          "date": "2026-12-31",
+          "source": "https://www.bcbst.com/developer-resources"
+        }
+      }
+    },
+    {
+      "id": "cigna-tennessee",
+      "name": "Cigna Healthcare",
+      "roster_name": "Cigna Healthcare",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "endpoints": [
+        "cigna-patientaccess",
+        "cigna-provider-directory"
+      ]
+    },
+    {
+      "id": "oscar-tennessee",
+      "name": "Oscar Insurance Company",
+      "roster_name": "Oscar Insurance Company",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "excluded": {
+        "reason": "Oscar's interoperability developer page delegates Patient Access and Provider Access to 1upHealth (docs.1up.health) and prints no FHIR base URL for either Patient Access or Provider Directory.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.hioscar.com/for-members/cms-interoperability-developer-page (redirected from /cms_patient_access_developer_page) in full on this date from the davis-ca residential vantage; confirmed no base URL, state or HIOS scope is printed",
+          "date": "2026-12-31",
+          "source": "https://www.hioscar.com/for-members/cms-interoperability-developer-page"
+        }
+      }
+    },
+    {
+      "id": "unitedhealthcare-tennessee",
+      "name": "UnitedHealthcare",
+      "roster_name": "UnitedHealthcare",
+      "programs": [
+        "tn-marketplace"
+      ],
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    }
+  ]
+}

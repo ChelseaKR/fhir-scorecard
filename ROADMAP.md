@@ -8,7 +8,7 @@ get there, and the honest constraints on it.
 
 `gtfs-scorecard` earns organic search because **1,128 agencies means 1,128 indexable pages**,
 each answering a real query ("is my transit agency's GTFS feed any good"). `fhir-scorecard` has
-**125 endpoints** across **twenty-one cohort pages**. One hundred and twenty-five pages is still not an SEO surface,
+**131 endpoints** across **thirty-one cohort pages**. One hundred and thirty-one pages is still not an SEO surface,
 so the conclusion this section used to draw from a smaller number survives on the real one.
 
 Where the numbers in this document come from: they are measured from `data/registry.json`,
@@ -20,19 +20,20 @@ document once argued from 19 endpoints while the registry held 30.
 So the sequencing below is deliberate: build the page infrastructure early because it is cheap
 and shapes everything after it, but understand that **search traffic is gated on registry
 growth, and registry growth is gated on payers publishing base URLs**. That gate is now
-measured with fixed denominators instead of anecdotes: across the twenty-one published cohorts -
-California's 27 organizations, and 133 marketplace roster organizations across twenty states - **94 of 160 roster
+measured with fixed denominators instead of anecdotes: across the thirty-one published cohorts -
+California's 27 organizations, and 176 marketplace roster organizations across thirty states - **111 of 203 roster
 organizations publish a base URL this project could verify from the organization's own
-documentation**, and every one of the other 66 carries a dated exclusion record saying exactly
+documentation**, and every one of the other 92 carries a dated exclusion record saying exactly
 what its review found. That is a curation problem and partly an industry problem, not a build problem, and no
 amount of markup fixes it.
 
-The frame is now bigger than the review. The federal-marketplace roster committed at
+The national federal-marketplace frame is now 100% reviewed. The roster committed at
 `data/frames/qhp-landscape-py2026-individual-medical.csv` enumerates **176 state-issuer
-organizations across 30 states**, of which the twenty marketplace cohorts have
-reviewed 133; the other 43 are *not yet reviewed*, which is a statement about this project's
-progress and never about what those issuers publish (`docs/SAMPLING-FRAME.md`). The denominator for a national
-payer-side coverage tracker exists; what does not scale mechanically is the per-issuer review.
+organizations across 30 states**, of which the thirty marketplace cohorts have
+reviewed 176; the other 0 are *not yet reviewed*, which is a statement about this project's
+progress and never about what any issuer publishes (`docs/SAMPLING-FRAME.md`). The denominator for a national
+payer-side coverage tracker is complete for PY2026; extending to state-based exchanges or
+future plan years still requires per-issuer manual review.
 
 Two ways the registry can realistically grow:
 
@@ -44,7 +45,7 @@ Two ways the registry can realistically grow:
    is how `gtfs-scorecard` grows without the maintainer doing all the work, and it only becomes
    possible once the site is worth landing on.
 
-One hundred and twenty-five endpoints with a defensible method beats two hundred with a guessed registry. The
+One hundred and thirty-one endpoints with a defensible method beats two hundred with a guessed registry. The
 project's credibility is the asset; the page count follows it, not the other way round.
 
 ---
@@ -181,10 +182,12 @@ read.*
       checkable* endpoint at all, with the "documented but unreachable" and "no public URL
       found" populations counted separately and never merged, and *not yet reviewed* kept apart
       from both. Over the national federal-marketplace roster under `data/frames/` (176
-      state-issuer organizations, 30 states): 80 verified, 6 documented but unreachable, 47
-      reviewed with no public URL found, 43 not yet reviewed. Frame rows are joined on
-      `(state, issuer name)` from the committed cohort roster CSVs, and `publishing_rate`
-      raises rather than divide by a set containing an unreviewed organization
+      state-issuer organizations, 30 states): 94 verified (53.4%, 95% Wilson score interval
+      46.0% to 60.6%, [ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)),
+      9 documented but unreachable, 73 reviewed with no public URL found, 0 not yet reviewed.
+      Frame rows are joined on `(state, issuer name)` from the committed cohort roster CSVs,
+      and `publishing_rate` raises rather than divide by a set containing an unreviewed
+      organization
 
 ---
 
@@ -197,14 +200,17 @@ document is written - the items are the ones already argued for above, not new a
 and it inherits every constraint stated there, including the one that governs: registry
 growth is gated on payers publishing base URLs, and no phase below pretends otherwise.
 
-**Where this stands.** Phases 6 through 11 and 13 are delivered and each carries its
-delivery date below; phase 12 is delivered with two halves deliberately open, named in its
-own entry. Each was written before it was built, and each is kept here in the tense it was
-written in, because the argument for building it is the reason it looks the way it does. A
-*Delivered* line says what shipped and where the code lives; where a phase's own prose says
-something is missing that now exists, the delivered line is the current statement and the
-paragraph beneath it is the plan it was built from. Phases 14 and 15 remain blocked on
-something outside this repository, and say so under their own headings.
+**Where this stands.** Phases 6 through 11, 13 and 15 are delivered and each carries its
+delivery date below; phase 12 is delivered with its editorial front door open and grade
+movements served from the separate `grade-history.json` ledger ([ADR 0008](docs/adr/0008-grade-history.md))
+rather than `history.json`. Each was written before it was built, and each is kept here in
+the tense it was written in, because the argument for building it is the reason it looks the
+way it does. A *Delivered* line says what shipped and where the code lives; where a phase's
+own prose says something is missing that now exists, the delivered line is the current
+statement and the paragraph beneath it is the plan it was built from. Phase 14's ingestion,
+freshness/anti-spoofing guard, and network-split detector are built (`src/fhir_scorecard/vantage.py`,
+`docs/independent-vantage.md`), while continuous off-network hardware execution remains an
+external operational choice.
 
 Three years is the honest horizon because two of the phases cannot be hurried. A
 conformance-over-time report needs time to have passed, and the frame's remaining states
@@ -348,10 +354,11 @@ fingerprint would invent a measurement nobody took.
 `test_the_committed_history_really_does_not_retain_a_grade` fails the build if a grade ever
 starts being recorded, at which point this is worth revisiting. Recording one per run changes
 what the daily workflow persists, which is the maintainer's call rather than this phase's.
-An opt-in, separate record is decided in
-[ADR 0008](docs/adr/0008-grade-history.md) (accepted 2026-10-22); the daily workflow can write it
-behind the repository variable `GRADE_HISTORY_RECORDING`, which defaults to off, so nothing is
-recorded until it is set, and this paragraph stays true of `history.json` either way.
+A separate append-only ledger is decided and enabled by default in
+[ADR 0008](docs/adr/0008-grade-history.md) (enabled 2026-12-31 behind the non-destructive
+kill-switch `GRADE_HISTORY_RECORDING`; setting `GRADE_HISTORY_RECORDING=false` pauses recording
+while preserving the ledger, and `/over-time/` renders recorded letter movements from that
+separate ledger while this paragraph stays true of `history.json` either way).
 **What share of the registry was observable throughout** is not delivered either: the
 observation window is bounded and rolling, so "throughout" names a period the record stops
 covering, and the report states the window's two edges instead of computing a share across
@@ -386,10 +393,13 @@ than automated around.
 
 *Blocked on hardware this project does not have.* Phase 4 already states the cost of the gap
 and the exact thing that closes it: one runner on a network that is not the CI provider's,
-posting a `probes-*.json` the publishing run can read. The reconciliation is built and each
-vantage is counted once; what is missing is a machine. No amount of code changes the
-sentence the site publishes, and until such a runner exists the published wording stays
-"one network."
+posting a `probes-*.json` the publishing run can read. The CLI probe command (`fhir-scorecard
+probe`), the `external-probes` branch ingestion in `pages.yml`, the 36-hour freshness and
+`github-actions` namespace-spoofing guard (`vantage.external_probe_rejection`), and automatic
+whole-network WAF split detection (`vantage.compute_network_split`) are all built and tested
+(see `docs/independent-vantage.md`); what remains outside this repository is a physical or
+other-provider machine running that schedule. Until such a runner posts fresh artifacts, the
+published wording stays "one network."
 
 **The cost of the gap is now measured rather than argued.** On 2026-09-04 the publish carrying
 the Ohio and Wisconsin endpoints recorded `ambetter-centene-provider-directory` answering
@@ -401,21 +411,28 @@ published as answering and refusing rather than as unreachable, and its registry
 both readings, but no arrangement of the three vantages this project has could have told the
 difference. See `data/CANDIDATES.md`, "A vantage split, measured".
 
-*Unblocked by:* a residential or other-provider host, however irregular its schedule, and a
-decision about how it authenticates its artifact.
+*Unblocked by:* scheduling `fhir-scorecard probe` on a residential or other-provider host per
+`docs/independent-vantage.md`, pushing to `external-probes`.
 
 ### Phase 15: the frame, reviewed a state at a time
 
-*Blocked on curation, which is a person's work by design.* 43 of the frame's 176
-state-issuer organizations are not yet reviewed. `docs/SAMPLING-FRAME.md` and
-`CONTRIBUTING.md` both require that an entry rest on a document a person retrieved and read,
-with the publisher established from the organization's own materials; the same documents
-record that guessed hostnames produced 0 verified endpoints out of 18 probes. Automating
-this would produce plausible, wrong entries, which is the one failure this project cannot
-absorb.
+**Delivered 2026-12-31** across all thirty state cohorts in `data/cohorts/` and rendered by
+`src/fhir_scorecard/coverage.py` (see
+`docs/findings/2026-12-31-national-marketplace-fhir-census.md`).
 
-*Unblocked by:* maintainer curation waves, one state at a time, at the pace
-`data/CANDIDATES.md` already documents.
+*Delivers:* 100% manual review of the PY2026 federal-marketplace frame: 0 of the frame's 176
+state-issuer organizations are not yet reviewed across all 30 HealthCare.gov states (waves nine
+through seventeen in `data/CANDIDATES.md`). `docs/SAMPLING-FRAME.md` and `CONTRIBUTING.md` both
+require that an entry rest on a document a person retrieved and read, with the publisher
+established from the organization's own materials; the same documents record that guessed
+hostnames produced 0 verified endpoints out of 18 probes. Automating this would have produced
+plausible, wrong entries, so every one of the 176 rows was reviewed by hand and carries its
+dated provenance or exclusion record.
+
+*Done when:* all 30 states and 176 state-issuer rows on
+`data/frames/qhp-landscape-py2026-individual-medical.csv` have a committed `.roster.csv` and
+`.json` cohort file, `not_yet_reviewed` reaches 0, and `tests/test_national_census_findings.py`
+recomputes every figure from committed data.
 
 ### Sequencing
 
@@ -429,8 +446,8 @@ absorb.
 | 6 | 11, coverage tracker | frame data | four populations, none merged, all recomputed |
 | 7 | 12, conformance over time | 8, 9 | dated report regenerable byte-for-byte |
 | 8 | 13, dataset snapshots | 12 | snapshot reproducible; release left to the key holder |
-| - | 14, independent vantage | a runner off this network | blocked; not scheduled |
-| - | 15, frame review | maintainer curation | blocked; proceeds a state at a time |
+| - | 14, independent vantage | a runner off this network | ingestion & split detector built; blocked on external host |
+| 9 | 15, frame review | maintainer curation | delivered 2026-12-31 across all 30 FFE states (176 of 176) |
 
 Phases 6 and 7 are infrastructure for everything after them and come first for that reason,
 not because they are the most interesting. Phases 8 through 12 are the ones that make the

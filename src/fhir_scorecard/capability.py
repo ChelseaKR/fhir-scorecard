@@ -87,6 +87,11 @@ class CapabilityFacts:
     # readiness report; deliberately outside ``drift._FINGERPRINT_FIELDS`` and ``grading.py``
     # so stored drift records and deterministic grade letters never move.
     implementation_guides: tuple[str, ...] = field(default=())
+    # Browser-launch & cross-document OAuth consistency facts, observed and never graded.
+    # None of these enters drift._FINGERPRINT_FIELDS.
+    security_cors: bool | None = None
+    oauth_authorize_uris: tuple[str, ...] = field(default=())
+    oauth_token_uris: tuple[str, ...] = field(default=())
 
 
 @dataclass(frozen=True)
@@ -95,6 +100,8 @@ class SmartFacts:
     observed: bool = True
     has_authorization_endpoint: bool = False
     has_token_endpoint: bool = False
+    authorization_endpoint: str | None = None
+    token_endpoint: str | None = None
     parse_error: str | None = None
     # The four fields #97 reads, for ``backend.py``; nothing grades them. Each is ``None`` when the
     # field is absent from the document, ``()`` when it is present and empty, and its strings
@@ -178,6 +185,42 @@ def _security_declares_oauth(doc: dict[str, object]) -> bool:
                 if code.upper().replace("-", "") in {"SMARTONFHIR", "OAUTH", "OAUTH2"}:
                     return True
     return False
+
+
+def _security_cors(doc: dict[str, object]) -> bool | None:
+    """``rest.security.cors`` when present as a boolean, or ``None`` when omitted."""
+    rest = _server_rest(doc)
+    security = _as_dict(rest.get("security"))
+    raw = security.get("cors")
+    return raw if isinstance(raw, bool) else None
+
+
+def _security_oauth_uris(doc: dict[str, object]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """``(authorize_uris, token_uris)`` declared in ``rest.security``'s ``oauth-uris`` extension."""
+    authorize: list[str] = []
+    token: list[str] = []
+    for rest in _as_list(doc.get("rest")):
+        security = _as_dict(_as_dict(rest).get("security"))
+        for ext in _as_list(security.get("extension")):
+            ext_d = _as_dict(ext)
+            url = _as_str(ext_d.get("url")) or ""
+            if not url.lower().endswith("oauth-uris"):
+                continue
+            for sub in _as_list(ext_d.get("extension")):
+                sub_d = _as_dict(sub)
+                sub_url = (_as_str(sub_d.get("url")) or "").lower()
+                val = (
+                    _as_str(sub_d.get("valueUri"))
+                    or _as_str(sub_d.get("valueUrl"))
+                    or _as_str(sub_d.get("valueString"))
+                )
+                if val is None:
+                    continue
+                if sub_url == "authorize" and val not in authorize:
+                    authorize.append(val)
+                elif sub_url == "token" and val not in token:
+                    token.append(val)
+    return tuple(authorize), tuple(token)
 
 
 def _canonical(value: object) -> str | None:
@@ -356,7 +399,7 @@ def parse_capability(body: bytes) -> CapabilityFacts:
     guides = tuple(
         c for c in (_canonical(v) for v in _as_list(doc.get("implementationGuide"))) if c
     )
-
+    oauth_auth, oauth_tok = _security_oauth_uris(doc)
     return CapabilityFacts(
         parsed=True,
         resource_type_ok=True,
@@ -381,6 +424,9 @@ def parse_capability(body: bytes) -> CapabilityFacts:
         resource_profiles=declarations.resource_profiles,
         unreadable_declarations=declarations.unreadable,
         implementation_guides=guides,
+        security_cors=_security_cors(doc),
+        oauth_authorize_uris=oauth_auth,
+        oauth_token_uris=oauth_tok,
     )
 
 
@@ -425,10 +471,14 @@ def parse_smart(body: bytes) -> SmartFacts:
     if not doc:
         return SmartFacts(parsed=False, parse_error="JSON body is not an object")
     lists, malformed = _smart_lists(doc)
+    auth_ep = _as_str(doc.get("authorization_endpoint"))
+    tok_ep = _as_str(doc.get("token_endpoint"))
     return SmartFacts(
         parsed=True,
-        has_authorization_endpoint=_as_str(doc.get("authorization_endpoint")) is not None,
-        has_token_endpoint=_as_str(doc.get("token_endpoint")) is not None,
+        has_authorization_endpoint=auth_ep is not None,
+        has_token_endpoint=tok_ep is not None,
+        authorization_endpoint=auth_ep,
+        token_endpoint=tok_ep,
         token_endpoint_auth_methods=lists["token_endpoint_auth_methods"],
         grant_types=lists["grant_types"],
         capabilities=lists["capabilities"],

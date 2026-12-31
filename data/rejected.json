@@ -128,25 +128,11 @@
       "source": "developer portal documentation at https://www.wellpoint.com/content/dam/digital/developers-portal/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf"
     },
     {
-      "id": "pacificsource-provider-directory",
-      "name": "PacificSource Provider Directory",
+      "id": "pacificsource-provider-directory-yaml-path",
+      "name": "PacificSource Provider Directory (OpenAPI YAML servers path)",
       "base_url": "https://api.apim.pacificsource.com/fhir/provider/R4",
-      "last_outcome": "HTTP 404 (2026-10-19)",
+      "last_outcome": "HTTP 404 (2026-10-19; unchanged 2026-12-31). The sibling address printed on the HTML developer instructions page, https://api.apim.pacificsource.com/ProviderDirectory, answers HTTP 200 with an R4 CapabilityStatement and is listed as pacificsource-provider-directory",
       "source": "developer portal documentation at https://pacificsource.com/resources/developer-access-instructions"
-    },
-    {
-      "id": "pacificsource-patient-access",
-      "name": "PacificSource Patient Access",
-      "base_url": "https://api.apim.pacificsource.com/fhir/patient/R4",
-      "last_outcome": "HTTP 404 (2026-10-19)",
-      "source": "developer portal documentation at https://pacificsource.com/resources/developer-access-instructions"
-    },
-    {
-      "id": "bcbssc-patient-access",
-      "name": "BlueCross BlueShield of South Carolina Patient Access",
-      "base_url": "https://api.bcbssc.com/interoperability/patient-access",
-      "last_outcome": "HTTP 401 (2026-10-19); the plan's page says production requires onboarding and a client-id header",
-      "source": "developer portal documentation at https://southcarolinablues.com/en/home/universal/interdev/developers/patient-access-api.html"
     }
   ]
 }

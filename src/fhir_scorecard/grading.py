@@ -23,7 +23,7 @@ from dataclasses import dataclass
 
 from fhir_scorecard.capability import CapabilityFacts, SmartFacts
 from fhir_scorecard.fetch import UNCLASSIFIED, FetchResult
-from fhir_scorecard.vantage import Consensus, VantageReport
+from fhir_scorecard.vantage import Consensus, NetworkSplit, VantageReport
 
 _FHIR_CAPS = "https://hl7.org/fhir/R4/capabilitystatement.html"
 _FHIR_HTTP = "https://hl7.org/fhir/R4/http.html"
@@ -155,6 +155,9 @@ class Scorecard:
     # `docs/SAMPLING-FRAME.md` answer differently, and neither this field nor any wording built
     # on it settles that.
     failure_kinds: tuple[str, ...] = ()
+    #: Populated when >=2 networks reported and at least one whole network succeeded while
+    #: another whole network failed (e.g. cloud ASN 403 vs residential 200).
+    network_split: NetworkSplit | None = None
 
 
 def _withheld(findings: list[Finding]) -> int:
@@ -827,6 +830,7 @@ def build_scorecard(
         # this run's own result when it is the only witness. Empty when the endpoint was
         # reached: there is no failure to name, and an empty tuple is not a population.
         failure_kinds=failure_kinds_of(metadata, consensus),
+        network_split=consensus.network_split if consensus is not None else None,
     )
 
 

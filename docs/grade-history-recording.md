@@ -1,46 +1,40 @@
 # Turning grade-history recording on and off
 
-Recording is built and **off**. Merging the change that added this page changes nothing on the
-live site. The decision is `docs/adr/0008-grade-history.md`; this page is the operating
-procedure for the switch.
+Recording is built and **enabled by default** on the daily publishing run (as of 2026-12-31).
+The decision is `docs/adr/0008-grade-history.md`; this page is the operating procedure for the
+kill-switch.
 
 ## What the switch is
 
 One job-level variable in `.github/workflows/pages.yml`, `RECORD_GRADE_HISTORY`, in the `grade`
-job. It is `true` only when one of these holds, and `false` otherwise:
+job. It evaluates to `true` unless either opt-out is set:
 
-- the repository variable `GRADE_HISTORY_RECORDING` is exactly `true`. This covers the scheduled
-  daily run.
-- the run was started with `workflow_dispatch` and the `record_grade_history` box ticked. The box
-  defaults to unticked. This covers a one-off run and does not persist to later runs.
+- the repository variable `GRADE_HISTORY_RECORDING` is set to `false` (pauses scheduled and
+  manual runs alike), or
+- the run was started with `workflow_dispatch` and the `record_grade_history` box cleared
+  (defaults to ticked).
 
 It is read by three steps, all in the `grade` job: restoring the record, passing the flag, and
 persisting the file. The `probe` jobs never see it, and they never pass `--grade-history`,
 because each grades one vantage and must not write the record.
 
-## Turn it on
+## Verify it is recording (default-on)
 
-1. Optional rehearsal, writes only to the branch: run `grade-and-publish` by hand from the
-   Actions tab with `record_grade_history` ticked. This publishes the site and starts the record
-   on that day.
-2. For the daily run, set the repository variable (Settings, Secrets and variables, Actions,
-   Variables tab): name `GRADE_HISTORY_RECORDING`, value `true`. Or with the CLI,
-   `gh variable set GRADE_HISTORY_RECORDING --body true`.
-3. After the next run, check that the `capability-history` branch has `grade-history.json` beside
-   `history.json`, and that `https://chelseakr.github.io/fhir-scorecard/api/grade-history/` files exist for the
-   endpoints graded. The record starts on that run's date and says nothing about earlier days.
-4. Revisit the sentences that say the record "has never retained a grade" (`/over-time/` and the
-   README). They stay true of `data/history.json`, and ADR 0008 asks that they say a separate
-   record starts on its first date.
+1. Recording runs automatically on the daily publishing job (`RECORD_GRADE_HISTORY=true` unless
+   explicitly paused).
+2. After a run, check that the `capability-history` branch has `grade-history.json` beside
+   `history.json`, and that `https://chelseakr.github.io/fhir-scorecard/api/grade-history/` files
+   exist for the endpoints graded. The record starts on that run's date and says nothing about
+   earlier days.
 
-## Turn it off
+## Pause or resume recording (kill-switch)
 
-Delete the variable (`gh variable delete GRADE_HISTORY_RECORDING`) or set it to anything other
-than `true`, and do not tick the box. The next run passes no flag, publishes output identical to
-a run before ADR 0008 (the `grade_change` keys and `api/grade-history/` files disappear from the
-site), and carries the existing `grade-history.json` on the branch forward untouched. Switching
-off never deletes the record. Turning it on again continues it; a run dated before its newest row
-is refused.
+Set `GRADE_HISTORY_RECORDING` to `false` (`gh variable set GRADE_HISTORY_RECORDING --body false`),
+or untick `record_grade_history` on a manual dispatch. The next run passes no flag, publishes
+output identical to a run before ADR 0008 (the `grade_change` keys and `api/grade-history/` files
+disappear from the site), and carries the existing `grade-history.json` on the branch forward
+untouched. Pausing never deletes the record. Deleting `GRADE_HISTORY_RECORDING` or setting it back
+to `true` resumes recording; a run dated before its newest row is refused.
 
 To remove the record itself, that is a separate, deliberate edit of the `capability-history`
 branch, and the ADR's reversal list applies.

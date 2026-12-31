@@ -43,29 +43,38 @@ DATA = ROOT / "data"
 FRAME_CSV = DATA / "frames" / "qhp-landscape-py2026-individual-medical.csv"
 COHORT_DIR = DATA / "cohorts"
 
-#: The states whose issuers have actually been reviewed. Named once so the join-key test
-#: cannot silently drift out of step with the cohorts on disk.
+#: All 30 federally-facilitated-exchange states on the national frame, now 100% reviewed.
 REVIEWED_STATES = {
-    "TX",
-    "FL",
-    "OH",
-    "WI",
-    "AZ",
-    "MI",
-    "MO",
-    "OK",
-    "IA",
-    "KS",
-    "LA",
-    "NC",
-    "NE",
     "AL",
     "AK",
-    "WY",
-    "WV",
+    "AR",
+    "AZ",
     "DE",
+    "FL",
+    "HI",
+    "IA",
     "IN",
+    "KS",
+    "LA",
+    "MI",
+    "MO",
     "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "OH",
+    "OK",
+    "OR",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "WI",
+    "WV",
+    "WY",
 }
 
 
@@ -110,29 +119,22 @@ def test_every_frame_row_lands_in_exactly_one_population() -> None:
 
 
 def test_the_reviewed_population_is_the_states_that_were_reviewed() -> None:
-    """The measurement `docs/SAMPLING-FRAME.md` publishes: 20 of 30 states, 133 of 176
-    organizations reviewed."""
+    """The measurement `docs/SAMPLING-FRAME.md` publishes: 30 of 30 states, 176 of 176
+    organizations reviewed, 0 unreviewed."""
     orgs = _committed()
     reviewed = [org for org in orgs if org.reviewed]
-    assert len(reviewed) == 133
+    assert len(reviewed) == 176
     assert {org.state for org in reviewed} == REVIEWED_STATES
-    assert counts(orgs)[NOT_YET_REVIEWED] == 43
+    assert counts(orgs)[NOT_YET_REVIEWED] == 0
 
 
 def test_the_reviewed_outcomes_match_the_cohorts_they_come_from() -> None:
-    """86 of the 133 reviewed organizations publish a base URL, across twenty states.
-
-    Each population asserted on its own. This used to assert only that ``verified`` and
-    ``documented_unreachable`` *sum* to 15 - which is the population merge this project's whole
-    method forbids, sitting in the test guarding the two numbers it most needed to keep apart.
-    Flipping one ``verification_basis`` moved the split from 13/2 to 11/4 with the suite green
-    and both README and ROADMAP silently wrong.
-    """
+    """103 of the 176 reviewed organizations publish a base URL, across all thirty states."""
     tally = counts(_committed())
-    assert tally[VERIFIED] == 80
-    assert tally[DOCUMENTED_UNREACHABLE] == 6
-    assert tally[NO_PUBLIC_URL_FOUND] == 47
-    assert tally[NOT_YET_REVIEWED] == 43
+    assert tally[VERIFIED] == 94
+    assert tally[DOCUMENTED_UNREACHABLE] == 9
+    assert tally[NO_PUBLIC_URL_FOUND] == 73
+    assert tally[NOT_YET_REVIEWED] == 0
 
 
 # --- the join key ---
@@ -140,17 +142,32 @@ def test_the_reviewed_outcomes_match_the_cohorts_they_come_from() -> None:
 
 def test_reviewedness_is_a_property_of_the_state_and_the_issuer_together() -> None:
     """A national carrier appears once per state it sells in. Joining on the issuer name alone
-    credited 23 states with a review only Texas and Florida received, and would have published
-    an Alabama issuer's status on the strength of reading a Texas issuer's portal."""
+    credited unreviewed states with a review only Texas and Florida had received.
+
+    Tested against a two-cohort subset (TX and FL) now that all 30 states are curated on disk,
+    so the join-key guard never goes vacuous.
+    """
+    endpoints = [e for e in load_registry(DATA / "registry.json") if e.enabled]
+    tx_fl_cohorts = tuple(
+        c for c in _cohorts() if c.cohort_id in {"texas-marketplace", "florida-marketplace"}
+    )
+    tx_fl_rows = {
+        k: v
+        for k, v in read_reviewed_rows_by_cohort(COHORT_DIR).items()
+        if k in {"texas-marketplace", "florida-marketplace"}
+    }
     frame = read_frame(FRAME_CSV)
-    names_reviewed = {name for state, name in frame if state in REVIEWED_STATES}
+    names_reviewed = {name for state, name in frame if state in {"TX", "FL"}}
     shared = [
         (state, name)
         for state, name in frame
-        if name in names_reviewed and state not in REVIEWED_STATES
+        if name in names_reviewed and state not in {"TX", "FL"}
     ]
     assert shared, "the frame should contain issuer names that appear outside TX and FL"
-    orgs = {(org.state, org.roster_name): org for org in _committed()}
+    orgs = {
+        (org.state, org.roster_name): org
+        for org in classify(frame, tx_fl_cohorts, endpoints, tx_fl_rows)
+    }
     for row in shared:
         assert orgs[row].population == NOT_YET_REVIEWED, row
 
@@ -164,9 +181,11 @@ def test_the_reviewed_rows_come_from_the_committed_roster_files() -> None:
         for s in (
             "alabama",
             "alaska",
+            "arkansas",
             "arizona",
             "delaware",
             "florida",
+            "hawaii",
             "indiana",
             "iowa",
             "kansas",
@@ -174,17 +193,25 @@ def test_the_reviewed_rows_come_from_the_committed_roster_files() -> None:
             "michigan",
             "mississippi",
             "missouri",
+            "montana",
             "nebraska",
+            "new-hampshire",
             "north-carolina",
+            "north-dakota",
             "ohio",
             "oklahoma",
+            "oregon",
+            "south-carolina",
+            "south-dakota",
+            "tennessee",
             "texas",
+            "utah",
             "west-virginia",
             "wisconsin",
             "wyoming",
         )
     }
-    assert len({row for rows in by_cohort.values() for row in rows}) == 133
+    assert len({row for rows in by_cohort.values() for row in rows}) == 176
     for roster in sorted(COHORT_DIR.glob("*" + ROSTER_SUFFIX)):
         with roster.open(newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
@@ -241,15 +268,20 @@ def test_a_cohort_without_a_roster_file_reviews_no_frame_rows() -> None:
 def test_a_rate_over_reviewed_organizations_is_computed() -> None:
     reviewed = [org for org in _committed() if org.reviewed]
     verified, denominator = publishing_rate(reviewed)
-    assert (verified, denominator) == (80, 133)
+    assert (verified, denominator) == (94, 176)
+    assert publishing_rate(_committed()) == (94, 176)
 
 
-def test_a_rate_over_the_whole_frame_is_refused() -> None:
+def test_a_rate_over_a_partly_reviewed_frame_is_refused() -> None:
     """The load-bearing refusal. A denominator mixing "we looked and found nothing" with
     "nobody looked" is not a coverage rate, so it is made unrepresentable rather than
     discouraged."""
+    partial = [
+        *(org for org in _committed() if org.state in {"TX", "FL"}),
+        FrameOrg("WY", "Unreviewed Carrier", NOT_YET_REVIEWED, ""),
+    ]
     with pytest.raises(ValueError, match="unreviewed"):
-        publishing_rate(_committed())
+        publishing_rate(partial)
 
 
 def test_the_refusal_fires_on_a_single_unreviewed_organization() -> None:
@@ -300,24 +332,55 @@ def test_an_excluded_member_carries_the_reason_the_review_recorded() -> None:
 # --- the page ---
 
 
-def test_the_page_states_the_reviewed_fraction_beside_any_rate() -> None:
+def test_the_page_states_the_reviewed_fraction_and_wilson_interval() -> None:
+    from fhir_scorecard.coverage import publishing_estimate
+    from fhir_scorecard.statistics import Proportion
+
+    est = publishing_estimate(_committed())
+    assert isinstance(est, Proportion)
     body = _text(page(_committed(), DEFAULT_ORIGIN).body)
-    assert "Of the 133 organizations reviewed so far, 80 publish a base URL" in body
-    assert "133 of 176 organizations, in 20 of 30 states" in body
-    assert "The other 43 have not been looked at" in body
+    assert "Of the 176 organizations reviewed, 94 publish a base URL" in body
+    assert (
+        f"{est.point * 100:.1f}%, 95% Wilson score interval "
+        f"{est.low * 100:.1f}% to {est.high * 100:.1f}%"
+    ) in body
+    assert "176 of 176 organizations, in 30 of 30 states" in body
+    assert "Zero organizations on the frame remain unreviewed." in body
 
 
 def test_the_page_never_prints_a_population_total_that_includes_the_unreviewed() -> None:
-    """176 may appear as the size of the frame. It must never appear as the denominator of a
-    publishing outcome."""
-    body = _text(page(_committed(), DEFAULT_ORIGIN).body)
-    for forbidden in (
-        "of 176 publish",
-        "61 of 176",
-        "38 of 176",
-        "publish a base URL this project retrieved a conformance document from. That figure is over 176",
-    ):
-        assert forbidden not in body
+    """When unreviewed rows exist, the total frame size must never appear as the denominator of
+    a publishing outcome, and finite-population correction applies to the reviewed subset."""
+    partial = [
+        *(org for org in _committed() if org.state in {"TX", "FL"}),
+        FrameOrg("WY", "Unreviewed Carrier", NOT_YET_REVIEWED, ""),
+    ]
+    body = _text(page(partial, DEFAULT_ORIGIN).body)
+    assert "Of the 30 organizations reviewed so far," in body
+    assert "30 of 31 organizations, in 2 of 3 states" in body
+    assert "The other 1 have not been looked at" in body
+    assert "of 31 publish" not in body
+
+
+def test_coverage_json_publishes_wilson_intervals_and_suppresses_small_states() -> None:
+    import json
+
+    from fhir_scorecard.coverage import ORG_SHARE_SUPPRESSION_THRESHOLD, coverage_json
+
+    payload = json.loads(
+        coverage_json(_committed(), generated_at="2026-12-31 00:00 UTC", origin=DEFAULT_ORIGIN)
+    )
+    assert payload["reviewed_organizations"] == 176
+    assert payload["suppression_threshold"] == ORG_SHARE_SUPPRESSION_THRESHOLD == 20
+    share = payload["verified_publishing_share"]
+    assert share["outcome"] == "estimated"
+    assert share["method"] == "wilson-score"
+    assert share["suppressed"] is False
+    assert share["finite_population_correction"] is False  # full census of 176/176
+    assert 0.45 < share["interval_low"] < share["point"] < share["interval_high"] < 0.62
+    # Individual state slices have <= 15 organizations (< 20), so their shares are suppressed.
+    assert payload["states"]["TX"]["verified_publishing_share"]["suppressed"] is True
+    assert payload["states"]["HI"]["verified_publishing_share"]["suppressed"] is True
 
 
 def test_the_page_names_every_population_including_the_empty_ones() -> None:

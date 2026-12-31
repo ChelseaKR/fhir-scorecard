@@ -1,0 +1,79 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the issuer's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the issuer publishes a base URL that returns 404' and 'the issuer publishes nothing' are different findings that a single field would flatten.",
+  "cohort": {
+    "id": "new-hampshire-marketplace",
+    "name": "New Hampshire marketplace issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market qualified health plan on HealthCare.gov in New Hampshire for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is CMS's own file, not a list assembled here. Filtered to New Hampshire, the QHP Landscape PY2026 Individual Medical dataset carries 425 plan-county rows, 4 HIOS issuer IDs, and 4 issuer names. The roster was frozen before any URL was probed and is committed beside this file as new-hampshire-marketplace.roster.csv.",
+    "Every member either points at endpoints already carrying their verification in data/registry.json or carries an exclusion with a dated review record and the source that was read. An exclusion is a statement about what this project could find on the date it looked, never a statement about whether an issuer meets an obligation.",
+    "Several members point at endpoints already in the registry. Where a carrier publishes one national or regional surface, the same entry is cited from more than one cohort rather than duplicated, because listing one address under several names would misstate how many endpoints exist."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: QHP Landscape PY2026 Individual Medical (individual_market_medical.zip, issued 2026-08-04, modified 2026-08-10)",
+      "url": "https://data.healthcare.gov/dataset/6fe7fb77-7291-4104-952f-7c7e2c5d0c45",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "ambetter-new-hampshire",
+      "name": "Ambetter from NH Healthy Families (Centene)",
+      "roster_name": "Ambetter from NH Healthy Families",
+      "programs": [
+        "nh-marketplace"
+      ],
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "anthem-new-hampshire",
+      "name": "Anthem Blue Cross and Blue Shield (Elevance)",
+      "roster_name": "Anthem Blue Cross and Blue Shield",
+      "programs": [
+        "nh-marketplace"
+      ],
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "harvard-pilgrim-new-hampshire",
+      "name": "Harvard Pilgrim Health Care",
+      "roster_name": "Harvard Pilgrim Health Care",
+      "programs": [
+        "nh-marketplace"
+      ],
+      "excluded": {
+        "reason": "Harvard Pilgrim Health Care's interoperability resources page prints no FHIR base URL, routing third-party developers to Onyx Health's generic platform documentation (docs.onyxos.io) and Point32Health provider pages.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.harvardpilgrim.org/public/interoperability-website-resources in full on this date from the davis-ca residential vantage and extracted all outbound URLs; no FHIR server base URL is printed on the page",
+          "date": "2026-12-31",
+          "source": "https://www.harvardpilgrim.org/public/interoperability-website-resources"
+        }
+      }
+    },
+    {
+      "id": "wellsense-new-hampshire",
+      "name": "WellSense Health Plan",
+      "roster_name": "WellSense Health Plan",
+      "programs": [
+        "nh-marketplace"
+      ],
+      "excluded": {
+        "reason": "WellSense Health Plan's member and interoperability pages delegate FHIR API access to 1upHealth (docs.1up.health) and print no WellSense FHIR base URL for either Patient Access or Provider Directory.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved both https://www.wellsense.org/about-us/accessing-your-health-information and https://www.wellsense.org/about-us/interoperability in full on this date from the davis-ca residential vantage; the pages link 1upHealth's generic help center and New Hampshire ACA machine-readable JSON files, with no FHIR endpoint base URL",
+          "date": "2026-12-31",
+          "source": "https://www.wellsense.org/about-us/accessing-your-health-information"
+        }
+      }
+    }
+  ]
+}

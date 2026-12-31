@@ -54,6 +54,16 @@ PROGRAMS = {
     "de-marketplace",
     "in-marketplace",
     "ms-marketplace",
+    "ar-marketplace",
+    "hi-marketplace",
+    "mt-marketplace",
+    "nd-marketplace",
+    "nh-marketplace",
+    "or-marketplace",
+    "sc-marketplace",
+    "sd-marketplace",
+    "tn-marketplace",
+    "ut-marketplace",
 }
 
 # How far the review behind an exclusion went. Same two strengths as the registry's candidate

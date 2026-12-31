@@ -157,6 +157,10 @@ class FetchResult:
     #: result that is not ``ok``; a successful fetch has no failure to classify and carries None
     #: rather than a placeholder, so "no failure" and "a failure nobody classified" stay apart.
     failure_kind: str | None = None
+    #: Value of the ``Access-Control-Allow-Origin`` response header when an HTTP response arrived,
+    #: and whether response headers were captured at all (False on offline fixtures).
+    access_control_allow_origin: str | None = None
+    headers_captured: bool = False
 
 
 def is_discovery_url(url: str) -> bool:
@@ -364,6 +368,14 @@ def fetch_json(
                     failure_kind=UNCLASSIFIED,
                 )
             ok = 200 <= status < 300
+            resp_headers = getattr(response, "headers", None)
+            if resp_headers is not None and hasattr(resp_headers, "get"):
+                has_headers = True
+                acao_raw = resp_headers.get("Access-Control-Allow-Origin")
+            else:
+                has_headers = False
+                acao_raw = None
+            acao = str(acao_raw).strip() if isinstance(acao_raw, str) and acao_raw.strip() else None
             return FetchResult(
                 url=url,
                 ok=ok,
@@ -376,6 +388,8 @@ def fetch_json(
                 # It is still a status this run could not use, and it is classified as one
                 # rather than left None, which would read as "no failure occurred".
                 failure_kind=None if ok else failure_kind_for_status(status),
+                access_control_allow_origin=acao,
+                headers_captured=has_headers,
             )
     except RedirectRefused as exc:
         # Reported as a retrieval failure, with the reason, so the run says what it declined to

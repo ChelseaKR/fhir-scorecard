@@ -26,6 +26,7 @@ measurement:
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -79,6 +80,11 @@ class VantageProbe:
     # silence. Every probe this repository writes sets it True, because
     # ``cli._grade_endpoint`` requests both documents unconditionally.
     smart_requested: bool = False
+    #: Observed ``Access-Control-Allow-Origin`` headers on ``/metadata`` and SMART discovery, and
+    #: whether live HTTP headers were captured on this probe.
+    capability_cors: str | None = None
+    smart_cors: str | None = None
+    headers_captured: bool = False
 
     @property
     def network(self) -> str:
@@ -148,6 +154,67 @@ def _report_for(probe: VantageProbe) -> VantageReport:
 
 
 @dataclass(frozen=True)
+class NetworkSplit:
+    """When >=2 distinct networks reported, and at least one whole network succeeded while
+    another whole network failed (e.g. cloud ASN 403 vs residential 200, or vice versa)."""
+
+    reached_networks: tuple[str, ...]
+    failed_networks: tuple[str, ...]
+    failed_conditions_by_network: tuple[tuple[str, tuple[str, ...]], ...]
+    summary: str
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "reached_networks": list(self.reached_networks),
+            "failed_networks": list(self.failed_networks),
+            "failed_conditions_by_network": {
+                net: list(kinds) for net, kinds in self.failed_conditions_by_network
+            },
+            "summary": self.summary,
+        }
+
+
+def compute_network_split(probes: list[VantageProbe]) -> NetworkSplit | None:
+    """Detect whole-network reachability splits across distinct probing networks.
+
+    Within-network host disagreement (e.g. one GitHub runner timing out while two succeed) is
+    not a network split and returns ``None``. A split exists only when every reporting vantage
+    on network B failed while at least one vantage on network A retrieved the document.
+    """
+    by_network: dict[str, list[VantageProbe]] = {}
+    for p in probes:
+        by_network.setdefault(p.network, []).append(p)
+    if len(by_network) < 2:
+        return None
+    reached_nets = tuple(
+        sorted(net for net, group in by_network.items() if any(p.reachable for p in group))
+    )
+    failed_nets = tuple(
+        sorted(net for net, group in by_network.items() if all(not p.reachable for p in group))
+    )
+    if not reached_nets or not failed_nets:
+        return None
+    conditions_by_net = tuple(
+        (
+            net,
+            tuple(sorted({p.failure_kind or UNCLASSIFIED for p in by_network[net]})),
+        )
+        for net in failed_nets
+    )
+    cond_words = ", ".join(f"{net} ({'/'.join(kinds)})" for net, kinds in conditions_by_net)
+    summary = (
+        f"network split: reached from {', '.join(reached_nets)}; "
+        f"unreached across all reporting hosts on {cond_words}"
+    )
+    return NetworkSplit(
+        reached_networks=reached_nets,
+        failed_networks=failed_nets,
+        failed_conditions_by_network=conditions_by_net,
+        summary=summary,
+    )
+
+
+@dataclass(frozen=True)
 class Consensus:
     reachable: bool
     elapsed_ms: int
@@ -172,6 +239,12 @@ class Consensus:
     # that it exists to make reproducible: a vantage that could not complete a connection asked
     # for nothing it can report on.
     smart_requested: bool = False
+    #: Observed ``Access-Control-Allow-Origin`` headers on ``/metadata`` and SMART discovery, and
+    #: whether live HTTP headers were captured on this probe.
+    capability_cors: str | None = None
+    smart_cors: str | None = None
+    headers_captured: bool = False
+    network_split: NetworkSplit | None = None
     # How many vantages got an HTTP answer of any status, including the ones whose answer was a
     # refusal. Separate from ``agreeing``, which counts vantages that retrieved a document.
     answered: int = 0
@@ -250,6 +323,13 @@ def collapse_by_vantage(probes: list[VantageProbe]) -> list[VantageProbe]:
                     # default is the value that suppresses a grade. One sample of a vantage
                     # having asked is enough for that vantage to have asked.
                     smart_requested=any(p.smart_requested for p in reached),
+                    capability_cors=next(
+                        (p.capability_cors for p in reached if p.capability_cors is not None), None
+                    ),
+                    smart_cors=next(
+                        (p.smart_cors for p in reached if p.smart_cors is not None), None
+                    ),
+                    headers_captured=any(p.headers_captured for p in reached),
                 )
             )
         else:
@@ -270,6 +350,7 @@ def collapse_by_vantage(probes: list[VantageProbe]) -> list[VantageProbe]:
                     # this group retrieved a document.
                     status=next((p.status for p in group if p.status is not None), None),
                     failure_kind=kinds[0] if len(kinds) == 1 else UNCLASSIFIED,
+                    headers_captured=any(p.headers_captured for p in group),
                 )
             )
     return collapsed
@@ -415,6 +496,12 @@ def reconcile(raw_probes: list[VantageProbe]) -> Consensus:
         smart_requested=any(p.smart_requested for p in reached),
         answered=sum(1 for p in probes if p.status is not None or p.reachable),
         declaration_disagreement=disagreement,
+        capability_cors=next(
+            (p.capability_cors for p in reached if p.capability_cors is not None), None
+        ),
+        smart_cors=next((p.smart_cors for p in reached if p.smart_cors is not None), None),
+        headers_captured=any(p.headers_captured for p in reached),
+        network_split=compute_network_split(probes),
         # Over `probes`, not `reached`: a vantage that failed while others succeeded is exactly
         # the row a reader most needs, and building this from the reached set would publish
         # unanimity that this run did not observe.
@@ -492,18 +579,94 @@ def _agreed_capability(reached: list[VantageProbe]) -> tuple[str | None, str | N
     return document, disagreement
 
 
-def write_probes(path: Path, vantage: str, probes: dict[str, VantageProbe]) -> None:
+def write_probes(
+    path: Path,
+    vantage: str,
+    probes: dict[str, VantageProbe],
+    *,
+    generated_at: str | None = None,
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(
-            {
-                "vantage": vantage,
-                "probes": {eid: asdict(p) for eid, p in sorted(probes.items())},
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    envelope: dict[str, object] = {"vantage": vantage}
+    if generated_at is not None:
+        envelope["generated_at"] = generated_at
+    envelope["probes"] = {eid: asdict(p) for eid, p in sorted(probes.items())}
+    path.write_text(json.dumps(envelope, indent=2), encoding="utf-8")
+
+
+def _parse_utc_timestamp(raw: object) -> dt.datetime | None:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    text = raw.strip()
+    for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d %H:%M UTC"):
+        try:
+            return dt.datetime.strptime(text, fmt).replace(tzinfo=dt.UTC)
+        except ValueError:
+            continue
+    return None
+
+
+def _freshness_rejection(
+    raw: dict[str, Any], *, max_age_hours: float, now: dt.datetime | None
+) -> str | None:
+    stamped = _parse_utc_timestamp(raw.get("generated_at"))
+    if stamped is None:
+        return "missing or unparseable UTC 'generated_at' timestamp"
+    reference = now if now is not None else dt.datetime.now(dt.UTC)
+    age_seconds = (reference - stamped).total_seconds()
+    if age_seconds < -300:
+        return f"timestamp {raw.get('generated_at')!r} is in the future"
+    if age_seconds > max_age_hours * 3600:
+        return f"stale external probe ({age_seconds / 3600:.1f}h old, ceiling {max_age_hours:.1f}h)"
+    return None
+
+
+def _entries_network_rejection(probes: object, *, reserved_networks: frozenset[str]) -> str | None:
+    if not isinstance(probes, dict) or not probes:
+        return "missing or empty 'probes' mapping"
+    for eid, entry in probes.items():
+        if not isinstance(entry, dict):
+            return f"entry {eid!r} is not an object"
+        entry_v = entry.get("vantage")
+        if isinstance(entry_v, str) and entry_v.strip():
+            entry_net = entry_v.split("/", 1)[0] or entry_v
+            if entry_net in reserved_networks:
+                return f"entry {eid!r} claims reserved network {entry_net!r}"
+    return None
+
+
+def external_probe_rejection(
+    path: Path,
+    *,
+    max_age_hours: float = 36.0,
+    now: dt.datetime | None = None,
+    reserved_networks: frozenset[str] = frozenset({"github-actions"}),
+) -> str | None:
+    """Why an external off-network probe artifact must not be admitted, or ``None`` if valid.
+
+    Enforces four invariants before an external probe artifact enters reconciliation:
+    1. Readable JSON object with a non-empty ``vantage`` label and ``probes`` mapping.
+    2. Never claims a reserved CI network label (such as ``github-actions/*``), neither at the
+       envelope level nor inside any per-endpoint entry.
+    3. Carries a valid UTC ``generated_at`` timestamp.
+    4. Timestamp is neither more than 5 minutes in the future nor older than ``max_age_hours``.
+    """
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return f"unreadable JSON: {exc}"
+    if not isinstance(raw, dict):
+        return "top-level value is not a JSON object"
+    vantage = raw.get("vantage")
+    if not isinstance(vantage, str) or not vantage.strip():
+        return "missing or empty 'vantage' label"
+    top_net = vantage.split("/", 1)[0] or vantage
+    if top_net in reserved_networks:
+        return f"external probe claims reserved network {top_net!r}"
+    stale = _freshness_rejection(raw, max_age_hours=max_age_hours, now=now)
+    if stale is not None:
+        return stale
+    return _entries_network_rejection(raw.get("probes"), reserved_networks=reserved_networks)
 
 
 def probe_entry_failure(entry: dict[str, Any]) -> str | None:
@@ -615,6 +778,17 @@ def load_probe_files(paths: list[Path]) -> dict[str, list[VantageProbe]]:
                         if entry.get("reachable") is True
                         else normalize_failure_kind(entry.get("failure_kind"))
                     ),
+                    capability_cors=(
+                        entry.get("capability_cors")
+                        if isinstance(entry.get("capability_cors"), str)
+                        else None
+                    ),
+                    smart_cors=(
+                        entry.get("smart_cors")
+                        if isinstance(entry.get("smart_cors"), str)
+                        else None
+                    ),
+                    headers_captured=entry.get("headers_captured") is True,
                 )
             )
     return by_endpoint

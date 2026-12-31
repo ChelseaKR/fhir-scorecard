@@ -1,0 +1,132 @@
+state_code,issuer_name,hios_issuer_ids,standard_plans,plan_variant_rows
+CO,Cigna Health and Life Insurance Company,49375,14,57
+CO,"Denver Health Medical Plan, Inc.",66699,8,30
+CO,"HMO Colorado, Inc.",76680,41,182
+CO,Kaiser Foundation Health Plan of Colorado,21032,29,110
+CO,"Rocky Mountain Health Maintenance Organization, Incorporated",97879,38,150
+CO,SelectHealth,55584,22,90
+CT,"Anthem Health Plans, Inc.",86545,11,34
+CT,ConnectiCare Benefits Inc.,76962,7,22
+CT,ConnectiCare Insurance Company Inc.,94815,4,15
+DC,"CareFirst BlueChoice, Inc.",86052,7,22
+DC,"GHMSI, Inc.",78079,6,21
+DC,"Kaiser Foundation Health Plan of the Mid-Atlantic States, Inc.",94506,14,49
+GA,Alliant Health Plans,83761,23,90
+GA,Ambetter of Peach State Inc.,70893,33,132
+GA,"AMGP Georgia Managed Care Company, Inc.",45334,8,36
+GA,"Blue Cross Blue Shield Healthcare Plan of Georgia, Inc.",49046,51,208
+GA,CareSource Georgia Co.,60224,20,81
+GA,Cigna HealthCare of Georgia,15105,11,45
+GA,Kaiser Foundation Health Plan of Georgia,89942,24,92
+GA,Oscar Health Plan of Georgia,58081,27,117
+GA,"UnitedHealthcare of Georgia, Inc.",43802,14,57
+ID,Blue Cross of Idaho,61589,63,269
+ID,"Moda Health Plan, Inc",80588,8,33
+ID,"Molina Healthcare of Idaho, Inc.",91278,13,51
+ID,Mountain Health Cooperative,38128,16,51
+ID,PacificSource Health Plans,60597,6,24
+ID,Regence BlueShield of Idaho,44648,12,45
+ID,SelectHealth,26002,36,156
+ID,St. Luke's Health Plan,92170,4,15
+IL,Blue Cross and Blue Shield of Illinois,36096,220,841
+IL,Celtic Insurance Company,27833,11,48
+IL,"Cigna HealthCare of Illinois, Inc.",53882,10,39
+IL,"MercyCare HMO, Inc.",54322,4,21
+IL,"Molina Healthcare of Illinois, Inc",32355,7,33
+IL,"Oscar Health Plan, Inc.",11574,17,67
+IL,"UnitedHealthcare of Illinois, Inc.",42529,16,66
+KY,"Anthem Health Plans of Kentucky, Inc.",36239,62,227
+KY,"Molina Healthcare of Kentucky, Inc.",73891,7,33
+KY,WellCare Health Plans of Kentucky,72001,16,72
+MA,"Blue Cross and Blue Shield of Massachusetts HMO Blue, Inc",42690,6,19
+MA,Fallon Community Health Plan,88806,5,18
+MA,"Harvard Pilgrim Healthcare, Inc.",36046,6,21
+MA,Health New England,34484,6,21
+MA,Mass General Brigham Health Plan,41304,9,33
+MA,"Tufts Health Public Plans, Inc.",59763,6,19
+MA,UnitedHealthcare Insurance Company,31779,5,18
+MA,WellSense Health Plan,82569,5,18
+MD,"CareFirst BlueChoice, Inc.",28137,9,34
+MD,"CFMI, Inc.",45532,4,18
+MD,"GHMSI, Inc.",94084,4,18
+MD,Kaiser Foundation Health Plan of the Mid-Atlantic States,90296,11,40
+MD,"Optimum Choice, Inc.",72375,9,36
+MD,"Wellpoint Maryland, Inc.",72545,10,37
+ME,"Anthem Health Plans of Maine, Inc.",48396,27,105
+ME,"Harvard Pilgrim Healthcare, Inc.",96667,14,54
+ME,Maine Community Health Options,33653,21,82
+ME,Taro Health,54879,7,27
+MN,HealthPartners Insurance Company,85654,10,42
+MN,"HealthPartners, Inc.",79888,23,102
+MN,HMO MINNESOTA,57129,95,354
+MN,Medica Insurance Company,31616,84,354
+MN,Quartz Health Plan Minnesota Corporation,70373,17,69
+MN,UCare Minnesota,85736,14,57
+NJ,AmeriHealth Insurance Company of New Jersey,91762,11,51
+NJ,"Horizon Healthcare Services, Inc.",91661,8,34
+NJ,Oscar Garden State Insurance Corporation,23818,8,37
+NJ,UnitedHealthcare Insurance Company,37777,6,24
+NJ,"WellCare Health Insurance Company of New Jersey, Inc.",17970,6,30
+NM,Blue Cross Blue Shield of New Mexico,75605,8,33
+NM,"Molina Healthcare of New Mexico, Inc.",19722,3,12
+NM,Presbyterian Health Plan,57173,8,36
+NM,"UnitedHealthcare of New Mexico, Inc.",65428,6,27
+NV,CareSource Nevada Co.,35107,17,72
+NV,"Community Care Health Plan of Nevada, Inc",11765,5,18
+NV,"Health Plan of Nevada, Inc.",95865,32,133
+NV,"HMO Colorado, Inc. dba HMO Nevada",60156,23,100
+NV,Hometown Health Plan Inc.,41094,14,61
+NV,Imperial Insurance Companies Inc.,43314,5,21
+NV,"Molina Healthcare of Nevada, Inc.",79363,2,9
+NV,SelectHealth,84445,10,42
+NV,SilverSummit Healthplan Inc.,45142,30,126
+NY,"Anthem HP, LLC",41046,25,91
+NY,CDPHP,94788,30,109
+NY,"Excellus Health Plan, Inc",78124,59,223
+NY,Health Insurance Plan of Greater New York (HIP),88582,25,91
+NY,"Healthfirst PHSP, Inc.",91237,25,94
+NY,Highmark BlueCross BlueShield of Western and Northeastern New York,40064,56,210
+NY,Independent Health Benefits Corporation,18029,12,45
+NY,MetroPlus,11177,16,57
+NY,"MVP Health Plan, Inc.",56184,28,103
+NY,New York Quality Healthcare Corporation,25303,23,88
+NY,Oscar Insurance Corporation,74289,16,63
+NY,UHC,54235,19,73
+PA,Ambetter Health,15983,12,48
+PA,Capital Advantage Assurance Company,45127,23,81
+PA,Geisinger Health Plan,22444,46,151
+PA,Geisinger Quality Options,75729,16,60
+PA,Highmark Benefits Group,79962,28,98
+PA,Highmark Coverage Advantage,79279,16,55
+PA,Highmark Inc.,33709,84,294
+PA,Jefferson Health Plan,93909,9,36
+PA,Keystone Health Plan East,33871,12,54
+PA,"Oscar Health Plan of Pennsylvania, Inc.",98517,10,39
+PA,"Partners Insurance Company, dba Jefferson Health Plans",19702,9,36
+PA,"QCC Insurance Company, Inc.",31609,9,28
+PA,"UPMC Health Options, Inc.",16322,40,153
+PA,"UPMC Health Plan, Inc.",52899,6,22
+RI,Blue Cross & Blue Shield of Rhode Island,15287,14,54
+RI,Neighborhood Health Plan of Rhode Island,77514,7,30
+VA,"CareFirst BlueChoice, Inc.",10207,7,25
+VA,Cigna Health and Life Insurance Company,41921,14,54
+VA,"GHMSI, Inc.",40308,4,18
+VA,"HealthKeepers, Inc.",88380,15,58
+VA,"Kaiser Foundation Health Plan of the Mid-Atlantic States, Inc.",95185,13,46
+VA,"Optimum Choice, Inc.",24251,13,51
+VA,Oscar Insurance Company,25922,5,16
+VA,Sentara Health Plans,20507,12,45
+VT,Blue Cross and Blue Shield of Vermont,13627,14,52
+VT,"MVP Health Plan, Inc.",77566,14,52
+WA,BridgeSpan Health Company,53732,4,15
+WA,Community Health Plan of Washington,18581,4,15
+WA,Coordinated Care Corporation,61836,9,36
+WA,Kaiser Foundation Health Plan of the Northwest,23371,9,33
+WA,Kaiser Foundation Health Plan of Washington,80473,10,34
+WA,LifeWise Health Plan of Washington,38498,11,42
+WA,"Molina Healthcare of Washington, Inc.",84481,4,15
+WA,Premera Blue Cross,49831,8,30
+WA,Regence BlueCross BlueShield of Oregon,71281,10,36
+WA,Regence BlueShield,87718,6,21
+WA,"UnitedHealthcare of Oregon, Inc.",62650,8,30
+WA,"Wellpoint Washington, Inc.",12435,3,12

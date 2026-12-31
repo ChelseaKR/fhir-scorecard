@@ -1,0 +1,118 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "maryland-sbe",
+    "name": "Maryland state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on Maryland Health Connection in Maryland for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Maryland State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (47 standard plans across 183 plan-variant rows and 6 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as maryland-sbe.sbe-roster.csv.",
+    "Maryland Health Connection is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (MD PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "carefirst-bluechoice-inc-md",
+      "name": "CareFirst BlueChoice, Inc.",
+      "roster_name": "CareFirst BlueChoice, Inc.",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "CareFirst API Marketplace's public product pages for FHIR Patient Access and FHIR Provider Directory describe HL7 FHIR R4 and Da Vinci Plan-Net conformance for CareFirst BlueChoice, CFMI (CareFirst of Maryland), and GHMSI across DC, Maryland, and Virginia, and gate endpoint base URLs behind Microsoft Entra sign-in.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.carefirst.com/, https://developer.carefirst.com/product/fhir-patient-access, and https://developer.carefirst.com/product/fhir-provider-directory on this date from the davis-ca residential vantage; all three pages explicitly name CareFirst of Maryland, Inc., Group Hospitalization and Medical Services, Inc. (GHMSI), and CareFirst BlueChoice, Inc., and print no FHIR base URL prior to login",
+          "date": "2026-12-31",
+          "source": "https://developer.carefirst.com/product/fhir-patient-access"
+        }
+      }
+    },
+    {
+      "id": "cfmi-inc-md",
+      "name": "CFMI, Inc. (CareFirst BlueCross BlueShield)",
+      "roster_name": "CFMI, Inc.",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "CareFirst API Marketplace's public product pages for FHIR Patient Access and FHIR Provider Directory describe HL7 FHIR R4 and Da Vinci Plan-Net conformance for CareFirst BlueChoice, CFMI (CareFirst of Maryland), and GHMSI across DC, Maryland, and Virginia, and gate endpoint base URLs behind Microsoft Entra sign-in.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.carefirst.com/, https://developer.carefirst.com/product/fhir-patient-access, and https://developer.carefirst.com/product/fhir-provider-directory on this date from the davis-ca residential vantage; all three pages explicitly name CareFirst of Maryland, Inc., Group Hospitalization and Medical Services, Inc. (GHMSI), and CareFirst BlueChoice, Inc., and print no FHIR base URL prior to login",
+          "date": "2026-12-31",
+          "source": "https://developer.carefirst.com/product/fhir-patient-access"
+        }
+      }
+    },
+    {
+      "id": "ghmsi-inc-md",
+      "name": "GHMSI, Inc. (CareFirst BlueCross BlueShield)",
+      "roster_name": "GHMSI, Inc.",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "CareFirst API Marketplace's public product pages for FHIR Patient Access and FHIR Provider Directory describe HL7 FHIR R4 and Da Vinci Plan-Net conformance for CareFirst BlueChoice, CFMI (CareFirst of Maryland), and GHMSI across DC, Maryland, and Virginia, and gate endpoint base URLs behind Microsoft Entra sign-in.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.carefirst.com/, https://developer.carefirst.com/product/fhir-patient-access, and https://developer.carefirst.com/product/fhir-provider-directory on this date from the davis-ca residential vantage; all three pages explicitly name CareFirst of Maryland, Inc., Group Hospitalization and Medical Services, Inc. (GHMSI), and CareFirst BlueChoice, Inc., and print no FHIR base URL prior to login",
+          "date": "2026-12-31",
+          "source": "https://developer.carefirst.com/product/fhir-patient-access"
+        }
+      }
+    },
+    {
+      "id": "kaiser-foundation-health-plan-of-the-mid-atlantic-stat-md",
+      "name": "Kaiser Foundation Health Plan of the Mid-Atlantic States",
+      "roster_name": "Kaiser Foundation Health Plan of the Mid-Atlantic States",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "kaiser-permanente-health-plan"
+      ]
+    },
+    {
+      "id": "optimum-choice-inc-md",
+      "name": "Optimum Choice, Inc. (UnitedHealthcare)",
+      "roster_name": "Optimum Choice, Inc.",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    },
+    {
+      "id": "wellpoint-maryland-inc-md",
+      "name": "Wellpoint Maryland, Inc. (Elevance Health)",
+      "roster_name": "Wellpoint Maryland, Inc.",
+      "programs": [
+        "md-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "wellpoint-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    }
+  ]
+}

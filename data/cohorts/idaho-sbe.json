@@ -1,0 +1,160 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "idaho-sbe",
+    "name": "Idaho state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on Your Health Idaho in Idaho for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Idaho State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (158 standard plans across 644 plan-variant rows and 8 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as idaho-sbe.sbe-roster.csv.",
+    "Your Health Idaho is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (ID PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "blue-cross-of-idaho-id",
+      "name": "Blue Cross of Idaho",
+      "roster_name": "Blue Cross of Idaho",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Blue Cross of Idaho's developer resources page describes its Patient Access API and routes third-party developers to an Onyx SAFHIR registration portal (api-dmdh-prd.safhir.io/registration-portal/) without printing a production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.bcidaho.com/for-developers in full on this date from the davis-ca residential vantage; the page links static JSON machine-readable files on shoppers.bcidaho.com and the SAFHIR registration portal, with no printed FHIR R4 base URL",
+          "date": "2026-12-31",
+          "source": "https://www.bcidaho.com/for-developers"
+        }
+      }
+    },
+    {
+      "id": "moda-health-plan-inc-id",
+      "name": "Moda Health Plan, Inc",
+      "roster_name": "Moda Health Plan, Inc",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Moda's interoperability page prints no FHIR base URL, directing third-party app developers to register through an Edifecs Federal Cloud developer portal to obtain endpoint details.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.modahealth.com/privacy-center/interoperability in full on this date from the davis-ca residential vantage; confirmed no FHIR base URL is printed, matching the Alaska, Oregon, and Texas reviews",
+          "date": "2026-12-31",
+          "source": "https://www.modahealth.com/privacy-center/interoperability"
+        }
+      }
+    },
+    {
+      "id": "molina-healthcare-of-idaho-inc-id",
+      "name": "Molina Healthcare of Idaho, Inc.",
+      "roster_name": "Molina Healthcare of Idaho, Inc.",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Molina's Azure API Management interoperability developer portal prints no FHIR base URL that an unregistered visitor can read, requiring account registration before API hostnames are shown.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.interop.molinahealthcare.com/ on this date from the davis-ca residential vantage; confirmed no production FHIR base URL appears in the served HTML, matching the federal-marketplace cohort reviews",
+          "date": "2026-12-31",
+          "source": "https://developer.interop.molinahealthcare.com/"
+        }
+      }
+    },
+    {
+      "id": "mountain-health-cooperative-id",
+      "name": "Mountain Health Cooperative",
+      "roster_name": "Mountain Health Cooperative",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Mountain Health Cooperative's site refused automated HTTP requests (HTTP 403) on its interoperability education page and carries no developer or FHIR URL in its 24-entry public sitemap.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "checked https://mountainhealth.coop/sitemap.xml (HTTP 200, 24 URLs, none mentioning FHIR or APIs) and requested https://mountainhealth.coop/interoperability-education/ (HTTP 403) on this date from the davis-ca residential vantage",
+          "date": "2026-12-31",
+          "source": "https://mountainhealth.coop/sitemap.xml"
+        }
+      }
+    },
+    {
+      "id": "pacificsource-health-plans-id",
+      "name": "PacificSource Health Plans",
+      "roster_name": "PacificSource Health Plans",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "pacificsource-provider-directory",
+        "pacificsource-patient-access"
+      ]
+    },
+    {
+      "id": "regence-blueshield-of-idaho-id",
+      "name": "Regence BlueShield of Idaho",
+      "roster_name": "Regence BlueShield of Idaho",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "No public Regence page printing a FHIR base URL for Patient Access or Provider Directory could be located; retrievable Regence pages discuss HL7 Da Vinci participation in prose without publishing endpoint addresses.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "retrieved https://news.regence.com/news/regence-partners-with-multicare-to-deliver-pre-authorization-innovation/ (HTTP 200) and checked candidate interoperability paths on www.regence.com on this date, matching the Oregon and Utah reviews",
+          "date": "2026-12-31",
+          "source": "https://news.regence.com/news/regence-partners-with-multicare-to-deliver-pre-authorization-innovation/"
+        }
+      }
+    },
+    {
+      "id": "selecthealth-id",
+      "name": "SelectHealth",
+      "roster_name": "SelectHealth",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "SelectHealth's developer and developer-resources pages introduce HL7 FHIR and OAuth 2.0 in prose and direct developers to contact support for credentials, printing no production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://selecthealth.org/developers and https://selecthealth.org/developers/resources (plus selecthealth.org/sitemap.xml) on this date from the davis-ca residential vantage; confirmed no FHIR server base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://selecthealth.org/developers/resources"
+        }
+      }
+    },
+    {
+      "id": "st-luke-s-health-plan-id",
+      "name": "St. Luke's Health Plan",
+      "roster_name": "St. Luke's Health Plan",
+      "programs": [
+        "id-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "stlukes-health-plan-provider-directory"
+      ]
+    }
+  ]
+}

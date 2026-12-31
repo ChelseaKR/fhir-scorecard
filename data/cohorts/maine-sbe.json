@@ -1,0 +1,94 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "maine-sbe",
+    "name": "Maine state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on CoverME.gov in Maine for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Maine State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (69 standard plans across 268 plan-variant rows and 4 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as maine-sbe.sbe-roster.csv.",
+    "CoverME.gov is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (ME PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "anthem-health-plans-of-maine-inc-me",
+      "name": "Anthem Health Plans of Maine, Inc. (Elevance Health)",
+      "roster_name": "Anthem Health Plans of Maine, Inc.",
+      "programs": [
+        "me-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "harvard-pilgrim-healthcare-inc-me",
+      "name": "Harvard Pilgrim Healthcare, Inc. (Point32Health)",
+      "roster_name": "Harvard Pilgrim Healthcare, Inc.",
+      "programs": [
+        "me-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Point32Health's Tufts Health Plan and Harvard Pilgrim interoperability pages route third-party developers to Onyx Health's generic developer documentation (docs.onyxos.io) without printing a production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.tuftshealthplan.com/legal-notices/interoperability and https://www.point32health.org/provider/advancing-interoperability-making-health-information-more-connected-102026 on this date from the davis-ca residential vantage; confirmed only docs.onyxos.io and web provider portals are linked",
+          "date": "2026-12-31",
+          "source": "https://www.tuftshealthplan.com/legal-notices/interoperability"
+        }
+      }
+    },
+    {
+      "id": "maine-community-health-options-me",
+      "name": "Maine Community Health Options",
+      "roster_name": "Maine Community Health Options",
+      "programs": [
+        "me-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Maine Community Health Options' Transparency + Interoperability page discusses member data sharing in prose and links its provider portal without printing a FHIR R4 base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.healthoptions.org/transparency-interoperability in full on this date from the davis-ca residential vantage; enumerated all outbound links and confirmed no FHIR base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://www.healthoptions.org/transparency-interoperability"
+        }
+      }
+    },
+    {
+      "id": "taro-health-me",
+      "name": "Taro Health (Mending)",
+      "roster_name": "Taro Health",
+      "programs": [
+        "me-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "No public FHIR, API, or interoperability developer documentation could be located on Taro Health's site (tarohealth.com, which redirects to mending.com) or in mending.com's 101-URL public sitemap.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "retrieved https://www.tarohealth.com/ (301 to https://www.mending.com/, HTTP 200) and enumerated all 101 URLs in https://www.mending.com/sitemap.xml on this date from the davis-ca residential vantage; no URL or page mentions FHIR, interoperability, or developer endpoints",
+          "date": "2026-12-31",
+          "source": "https://www.mending.com/sitemap.xml"
+        }
+      }
+    }
+  ]
+}

@@ -73,6 +73,26 @@ _PROGRAM_LABELS = {
     "sd-marketplace": "South Dakota individual marketplace (HealthCare.gov)",
     "tn-marketplace": "Tennessee individual marketplace (HealthCare.gov)",
     "ut-marketplace": "Utah individual marketplace (HealthCare.gov)",
+    "co-sbe": "Colorado State-Based Exchange (Connect for Health Colorado)",
+    "ct-sbe": "Connecticut State-Based Exchange (Access Health CT)",
+    "dc-sbe": "DC Health Link (District of Columbia State-Based Exchange)",
+    "ga-sbe": "Georgia Access (Georgia State-Based Exchange)",
+    "id-sbe": "Idaho State-Based Exchange (Your Health Idaho)",
+    "il-sbe": "Illinois State-Based Exchange (Get Covered Illinois)",
+    "ky-sbe": "Kentucky State-Based Exchange (kynect)",
+    "ma-sbe": "Massachusetts Health Connector",
+    "md-sbe": "Maryland Health Connection",
+    "me-sbe": "Maine State-Based Exchange (CoverME.gov)",
+    "mn-sbe": "Minnesota State-Based Exchange (MNsure)",
+    "nj-sbe": "New Jersey State-Based Exchange (Get Covered NJ)",
+    "nm-sbe": "New Mexico State-Based Exchange (beWellnm)",
+    "nv-sbe": "Nevada Health Link",
+    "ny-sbe": "New York State of Health",
+    "pa-sbe": "Pennsylvania State-Based Exchange (Pennie)",
+    "ri-sbe": "HealthSource RI",
+    "va-sbe": "Virginia's Insurance Marketplace",
+    "vt-sbe": "Vermont Health Connect",
+    "wa-sbe": "Washington Healthplanfinder",
 }
 
 #: Human-readable name per registry kind. Public because grades and availability are only
@@ -350,9 +370,7 @@ def _signal_map(cards: Sequence[Scorecard]) -> str:
         signals = "".join(
             f'<a class="signal signal-{_grade_slug(card.grade)}" '
             f'href="/endpoint/{html.escape(card.endpoint_id)}/" '
-            f'title="{html.escape(card.name)}: {html.escape(_signal_status(card))}">'
-            f'<span class="sr-only">{html.escape(card.name)}: '
-            f"{html.escape(_signal_status(card))}</span></a>"
+            f'title="{html.escape(card.name)}: {html.escape(_signal_status(card))}"></a>'
             for card in sorted(group, key=lambda card: card.name)
         )
         rows.append(
@@ -1478,6 +1496,41 @@ government website, and affiliated with no government agency.</p>
     return document
 
 
+def _cohort_section_html(
+    cohorts: tuple[Cohort, ...],
+    *,
+    coverage_link: bool,
+    sbe_coverage_link: bool,
+) -> str:
+    if not cohorts:
+        return ""
+    items = "".join(
+        f'<li><a href="/{c.cohort_id}/">{html.escape(c.name)}</a> '
+        f"({len(c.included)} of {len(c.members)} listed)</li>"
+        for c in cohorts
+    )
+    notes: list[str] = []
+    if coverage_link:
+        notes.append(
+            '<p><a href="/coverage/">Federal marketplace coverage census</a> (30 HealthCare.gov '
+            "states), with unreviewed organizations kept apart from reviewed exclusions.</p>"
+        )
+    if sbe_coverage_link:
+        notes.append(
+            '<p><a href="/sbe-coverage/">State-Based Exchange coverage census</a> (20 non-California '
+            "SBE jurisdictions), tracked separately from the federal-exchange prong.</p>"
+        )
+    return f"""
+<section class="home-section ruled-section">
+<div class="section-heading"><div><p class="eyebrow">Coverage with a denominator</p>
+<h2>Curated cohorts</h2></div>
+<p>Fixed public rosters make missing endpoints visible instead of silently dropping them.</p></div>
+<ul class="cards cohort-list">{items}</ul>
+{"".join(notes)}
+</section>
+"""
+
+
 def home_page(
     cards: list[Scorecard],
     origin: str,
@@ -1485,6 +1538,7 @@ def home_page(
     coverage_link: bool = False,
     readiness_link: bool = False,
     ig_readiness_link: bool = False,
+    sbe_coverage_link: bool = False,
 ) -> Page:
     """Landing page: what this is, what it found, where to go next.
 
@@ -1590,30 +1644,11 @@ def home_page(
         if ig_readiness_link
         else ""
     )
-    cohort_section = ""
-    coverage_note = (
-        '<p><a href="/coverage/">How much of the federal marketplace frame has a publicly '
-        "checkable endpoint</a>, with the organizations nobody has reviewed yet counted "
-        "separately from the ones that publish nothing.</p>"
-        if coverage_link
-        else ""
+    cohort_section = _cohort_section_html(
+        cohorts,
+        coverage_link=coverage_link,
+        sbe_coverage_link=sbe_coverage_link,
     )
-    if cohorts:
-        items = "".join(
-            f'<li><a href="/{c.cohort_id}/">{html.escape(c.name)}</a>: '
-            f"{len(c.included)} of {len(c.members)} member organizations listed, the rest "
-            "recorded with the reason they could not be</li>"
-            for c in cohorts
-        )
-        cohort_section = f"""
-<section class="home-section ruled-section">
-<div class="section-heading"><div><p class="eyebrow">Coverage with a denominator</p>
-<h2>Curated cohorts</h2></div>
-<p>Fixed public rosters make missing endpoints visible instead of silently dropping them.</p></div>
-<ul class="cards cohort-list">{items}</ul>
-{coverage_note}
-</section>
-"""
     body = f"""
 <header class="home-hero">
 <div class="hero-copy">
@@ -1660,10 +1695,10 @@ implementation guides and public behavior that apply to it.</p></div>
 <section class="home-section evidence-callout" id="field-findings">
 <div><p class="eyebrow">Field findings</p>
 <h2>What the committed record and captures show.</h2></div>
-<div><p><strong>Registry coverage (<code>data/registry.json</code>, 31 cohorts):</strong>
-131 enabled endpoints (47 payer Patient Access APIs, 42 payer Provider Directory APIs,
-27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 114 verified from a live
-CapabilityStatement and 17 listed from publisher documentation where the base URL did not
+<div><p><strong>Registry coverage (<code>data/registry.json</code>, 51 cohorts):</strong>
+144 enabled endpoints (52 payer Patient Access APIs, 50 payer Provider Directory APIs,
+27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 122 verified from a live
+CapabilityStatement and 22 listed from publisher documentation where the base URL did not
 answer.</p>
 <p><strong>Seed observation history (<code>data/history.json</code>, 2026-08-05 to
 2026-08-07):</strong> 19 endpoints across 38 recorded checks (38 of 38 answered), 3 forward
@@ -2024,7 +2059,7 @@ If something here is wrong, please
 #: ever rendered for. The quarterly refresh plans are not here: nothing re-dispatches a
 #: subscription's later quarters yet (docs/compliance-bundle-plan.md), and a plan.json entry for
 #: one is ignored rather than sold.
-BUNDLE_PLANS: tuple[str, ...] = ("bundle_15", "bundle_100")
+BUNDLE_PLANS: tuple[str, ...] = ("bundle_15", "bundle_150")
 
 #: Every Payment Link Stripe issues lives under this prefix. A checkout_url anywhere else is not
 #: rendered as a link: a typo in plan.json must not send a buyer's card to an address nobody
@@ -2254,7 +2289,7 @@ def bundle_page(origin: str, plan: Mapping[str, Any]) -> Page:
     """
     offers = bundle_offers(plan)
     currency = _bundle_currency(plan) or "USD"
-    max_endpoints = plan.get("max_endpoints", 100)
+    max_endpoints = plan.get("max_endpoints", 150)
     notice = (
         ""
         if offers

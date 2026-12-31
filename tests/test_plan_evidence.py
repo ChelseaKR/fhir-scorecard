@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "data" / "registry.json"
 COHORT_DIR = ROOT / "data" / "cohorts"
 FRAME_CSV = ROOT / "data" / "frames" / "qhp-landscape-py2026-individual-medical.csv"
+SBE_FRAME_CSV = ROOT / "data" / "frames" / "sbe-qhp-puf-py2026-individual-medical.csv"
 
 
 def _norm(text: str) -> str:
@@ -78,6 +79,29 @@ ROSTERED_COHORTS = {
     "utah-marketplace": "UT",
 }
 
+SBE_ROSTERED_COHORTS = {
+    "colorado-sbe": "CO",
+    "connecticut-sbe": "CT",
+    "district-of-columbia-sbe": "DC",
+    "georgia-sbe": "GA",
+    "idaho-sbe": "ID",
+    "illinois-sbe": "IL",
+    "kentucky-sbe": "KY",
+    "maine-sbe": "ME",
+    "maryland-sbe": "MD",
+    "massachusetts-sbe": "MA",
+    "minnesota-sbe": "MN",
+    "nevada-sbe": "NV",
+    "new-jersey-sbe": "NJ",
+    "new-mexico-sbe": "NM",
+    "new-york-sbe": "NY",
+    "pennsylvania-sbe": "PA",
+    "rhode-island-sbe": "RI",
+    "vermont-sbe": "VT",
+    "virginia-sbe": "VA",
+    "washington-sbe": "WA",
+}
+
 #: Spelled-out numbers the prose uses, so a sentence written in words stays tied to the
 #: count it came from.
 WORDS = {
@@ -95,14 +119,17 @@ WORDS = {
     17: "seventeen",
     20: "twenty",
     21: "twenty-one",
+    22: "twenty-two",
     23: "twenty-three",
     27: "twenty-seven",
     30: "thirty",
     31: "thirty-one",
     40: "forty",
     45: "forty-five",
+    51: "fifty-one",
     53: "fifty-three",
     57: "fifty-seven",
+    62: "sixty-two",
     63: "sixty-three",
     69: "sixty-nine",
     73: "seventy-three",
@@ -116,12 +143,16 @@ WORDS = {
     111: "one hundred and eleven",
     113: "one hundred and thirteen",
     114: "one hundred and fourteen",
+    122: "one hundred and twenty-two",
     125: "one hundred and twenty-five",
     131: "one hundred and thirty-one",
     132: "one hundred and thirty-two",
+    144: "one hundred and forty-four",
     160: "one hundred and sixty",
     176: "one hundred and seventy-six",
+    180: "one hundred and eighty",
     203: "two hundred and three",
+    334: "three hundred and thirty-four",
 }
 
 
@@ -170,6 +201,35 @@ def test_state_rosters_are_exact_slices_of_the_national_frame() -> None:
     for cohort_id, state in ROSTERED_COHORTS.items():
         state_slice = [r for r in frame if r["state_code"] == state]
         roster = _read_roster(COHORT_DIR / f"{cohort_id}.roster.csv")
+        assert roster == state_slice, cohort_id
+
+
+def test_sbe_cohort_members_are_exactly_the_sbe_roster_in_both_directions() -> None:
+    cohorts = _cohorts()
+    for cohort_id, state in SBE_ROSTERED_COHORTS.items():
+        roster = _read_roster(COHORT_DIR / f"{cohort_id}.sbe-roster.csv")
+        assert all(r["state_code"] == state for r in roster)
+        roster_names = {r["issuer_name"] for r in roster}
+        raw = json.loads((COHORT_DIR / f"{cohort_id}.json").read_text(encoding="utf-8"))
+        member_roster_names = {m["roster_name"] for m in raw["members"]}
+        assert member_roster_names == roster_names, cohort_id
+        assert len(raw["members"]) == len(roster), cohort_id
+        assert len(cohorts[cohort_id].members) == len(roster), cohort_id
+        assert all(
+            m.obligation_basis == "none-through-this-roster" for m in cohorts[cohort_id].members
+        ), cohort_id
+
+
+def test_sbe_state_rosters_are_exact_slices_of_the_sbe_frame() -> None:
+    frame = _read_roster(SBE_FRAME_CSV)
+    assert len(frame) == 131
+    assert set(SBE_ROSTERED_COHORTS.values()) == {r["state_code"] for r in frame}
+    # CA + 30 FFE states + 20 SBE jurisdictions = all 50 US states + DC (51 jurisdictions)
+    all_jurisdictions = {"CA"} | set(ROSTERED_COHORTS.values()) | set(SBE_ROSTERED_COHORTS.values())
+    assert len(all_jurisdictions) == 51
+    for cohort_id, state in SBE_ROSTERED_COHORTS.items():
+        state_slice = [r for r in frame if r["state_code"] == state]
+        roster = _read_roster(COHORT_DIR / f"{cohort_id}.sbe-roster.csv")
         assert roster == state_slice, cohort_id
 
 
@@ -281,14 +341,14 @@ def test_the_roadmap_counts_are_the_registry_and_cohort_counts() -> None:
     assert f"across **{WORDS[len(cohorts)]} cohort pages**" in ROADMAP
     assert f"**{total_included} of {total_members} roster organizations" in ROADMAP
     ca = cohorts["california"]
-    # Named cohorts were listed individually while there were three of them. With thirteen the
-    # document states California's roster and the marketplace total instead, and both are
-    # recomputed here so neither can drift from the cohort files.
-    marketplace = sum(len(c.members) for cid, c in cohorts.items() if cid != "california")
-    marketplace_states = sum(1 for cid in cohorts if cid != "california")
+    ffe_members = sum(len(c.members) for cid, c in cohorts.items() if cid.endswith("-marketplace"))
+    ffe_states = sum(1 for cid in cohorts if cid.endswith("-marketplace"))
+    sbe_members = sum(len(c.members) for cid, c in cohorts.items() if cid.endswith("-sbe"))
+    sbe_states = sum(1 for cid in cohorts if cid.endswith("-sbe"))
     assert (
-        f"California's {len(ca.members)} organizations, and {marketplace} marketplace roster "
-        f"organizations across {WORDS[marketplace_states]} states" in ROADMAP
+        f"California's {len(ca.members)} organizations, {ffe_members} federal-marketplace roster "
+        f"organizations across {WORDS[ffe_states]} states, and {sbe_members} state-based-exchange "
+        f"roster organizations across {WORDS[sbe_states]} jurisdictions" in ROADMAP
     )
     assert f"{WORDS[len(eps)].capitalize()} endpoints with a defensible method" in ROADMAP
     # The stale figure this test exists to prevent from returning.
@@ -347,6 +407,7 @@ def test_the_coverage_populations_are_the_ones_the_docs_print() -> None:
         DOCUMENTED_UNREACHABLE,
         NO_PUBLIC_URL_FOUND,
         NOT_YET_REVIEWED,
+        SBE_ROSTER_SUFFIX,
         VERIFIED,
         classify,
         counts,
@@ -361,11 +422,28 @@ def test_the_coverage_populations_are_the_ones_the_docs_print() -> None:
             read_frame(FRAME_CSV), cohorts, endpoints, read_reviewed_rows_by_cohort(COHORT_DIR)
         )
     )
+    sbe_tally = counts(
+        classify(
+            read_frame(SBE_FRAME_CSV),
+            cohorts,
+            endpoints,
+            read_reviewed_rows_by_cohort(COHORT_DIR, suffix=SBE_ROSTER_SUFFIX),
+        )
+    )
 
     assert tally[VERIFIED] == 94
     assert tally[DOCUMENTED_UNREACHABLE] == 9
     assert tally[NO_PUBLIC_URL_FOUND] == 73
     assert tally[NOT_YET_REVIEWED] == 0
+
+    assert sbe_tally[VERIFIED] == 63
+    assert sbe_tally[DOCUMENTED_UNREACHABLE] == 6
+    assert sbe_tally[NO_PUBLIC_URL_FOUND] == 62
+    assert sbe_tally[NOT_YET_REVIEWED] == 0
+    assert (
+        f"({len(read_frame(SBE_FRAME_CSV))} state-issuer organizations: {sbe_tally[VERIFIED]} verified"
+        in README
+    )
 
     # README states them as a parenthesized run; ROADMAP as a named list. Both must carry the
     # computed numbers, not merely a total that two of them could be traded within.

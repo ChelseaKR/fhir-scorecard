@@ -42,11 +42,17 @@ from fhir_scorecard.cohort_matrix import censuses
 from fhir_scorecard.cohort_matrix import pages_for as census_pages
 from fhir_scorecard.coverage import (
     COVERAGE_API_PATH,
+    COVERAGE_PATH,
+    ROSTER_SUFFIX,
+    SBE_COVERAGE_API_PATH,
+    SBE_COVERAGE_PATH,
+    SBE_ROSTER_SUFFIX,
     FrameOrg,
     classify,
     coverage_json,
     read_frame,
     read_reviewed_rows_by_cohort,
+    sbe_page,
 )
 from fhir_scorecard.coverage import page as coverage_page
 from fhir_scorecard.dataset import write_dataset
@@ -1454,7 +1460,7 @@ def _cmd_bundle(args: argparse.Namespace) -> int:
         print("request error: the request file must hold a JSON object", file=sys.stderr)
         return 2
     try:
-        max_endpoints = args.max_endpoints if args.max_endpoints is not None else 100
+        max_endpoints = args.max_endpoints if args.max_endpoints is not None else 150
         request = parse_request(raw, max_endpoints=max_endpoints)
     except BundleError as exc:
         print(f"request error: {exc}", file=sys.stderr)
@@ -1885,8 +1891,9 @@ def _organizations(
     return by_org, org_of
 
 
-#: The national frame the coverage tracker measures against, found beside the cohort directory.
+#: The national frames the coverage trackers measure against, found beside the cohort directory.
 FRAME_CSV_NAME = "qhp-landscape-py2026-individual-medical.csv"
+SBE_FRAME_CSV_NAME = "sbe-qhp-puf-py2026-individual-medical.csv"
 
 
 def _coverage_orgs(
@@ -1894,17 +1901,20 @@ def _coverage_orgs(
     cohorts: tuple[Cohort, ...],
     endpoints: list[Endpoint],
     scorecards: list[Scorecard],
+    *,
+    frame_name: str = FRAME_CSV_NAME,
+    suffix: str = ROSTER_SUFFIX,
 ) -> list[FrameOrg]:
     if cohorts_dir is None or not cohorts:
         return []
-    frame_csv = cohorts_dir.parent / "frames" / FRAME_CSV_NAME
+    frame_csv = cohorts_dir.parent / "frames" / frame_name
     if not frame_csv.is_file():
         return []
     return classify(
         read_frame(frame_csv),
         cohorts,
         endpoints,
-        read_reviewed_rows_by_cohort(cohorts_dir),
+        read_reviewed_rows_by_cohort(cohorts_dir, suffix=suffix),
         {card.endpoint_id: card.failure_kinds for card in scorecards if card.failure_kinds},
     )
 
@@ -2158,16 +2168,26 @@ def _load_bundle_plan() -> dict[str, Any]:
 
 
 def _write_coverage_api(
-    out: Path, cov_orgs: list[FrameOrg], *, generated_at: str, origin: str
+    out: Path,
+    cov_orgs: list[FrameOrg],
+    *,
+    generated_at: str,
+    origin: str,
+    api_path: str = COVERAGE_API_PATH,
+    page_path: str = COVERAGE_PATH,
 ) -> None:
     if not cov_orgs:
         return
-    cov_target = out / COVERAGE_API_PATH
+    cov_target = out / api_path
     cov_target.parent.mkdir(parents=True, exist_ok=True)
     cov_target.write_text(
-        coverage_json(cov_orgs, generated_at=generated_at, origin=origin),
+        coverage_json(cov_orgs, generated_at=generated_at, origin=origin, path=page_path),
         encoding="utf-8",
     )
+
+
+def _optional_pages(*maybe_pages: Page | None) -> list[Page]:
+    return [p for p in maybe_pages if p is not None]
 
 
 def _write_site(
@@ -2196,7 +2216,16 @@ def _write_site(
     origin = origin.rstrip("/")
     by_id = {e.endpoint_id: e for e in endpoints}
     cov_orgs = _coverage_orgs(cohorts_dir, cohorts, endpoints, scorecards)
+    sbe_orgs = _coverage_orgs(
+        cohorts_dir,
+        cohorts,
+        endpoints,
+        scorecards,
+        frame_name=SBE_FRAME_CSV_NAME,
+        suffix=SBE_ROSTER_SUFFIX,
+    )
     coverage = coverage_page(cov_orgs, origin) if cov_orgs else None
+    sbe_coverage = sbe_page(sbe_orgs, origin) if sbe_orgs else None
     bundle_plan = _load_bundle_plan()
     pages = [
         home_page(
@@ -2206,6 +2235,7 @@ def _write_site(
             coverage_link=coverage is not None,
             readiness_link=True,
             ig_readiness_link=True,
+            sbe_coverage_link=sbe_coverage is not None,
         ),
         how_we_grade_page(origin),
         claim_page(origin),
@@ -2218,8 +2248,7 @@ def _write_site(
     pages.append(index_page(archive, origin, mode_of(history or {})))
     pages.append(availability_page(archive, origin))
     pages.append(over_time_page(archive, origin, grades=grades))
-    if coverage is not None:
-        pages.append(coverage)
+    pages.extend(_optional_pages(coverage, sbe_coverage))
     pages.extend(record_page(record, origin) for record in archive)
     cards_by_id = {card.endpoint_id: card for card in scorecards}
     census_kinds, census_page_list = _cohort_census_pages(cohorts, scorecards, declared)
@@ -2318,6 +2347,14 @@ def _write_site(
             history_json(record, generated_at), encoding="utf-8"
         )
     _write_coverage_api(out, cov_orgs, generated_at=generated_at, origin=origin)
+    _write_coverage_api(
+        out,
+        sbe_orgs,
+        generated_at=generated_at,
+        origin=origin,
+        api_path=SBE_COVERAGE_API_PATH,
+        page_path=SBE_COVERAGE_PATH,
+    )
     write_not_found(out, origin, generated_at)
     (out / "sitemap.xml").write_text(sitemap(pages, origin), encoding="utf-8")
     (out / "robots.txt").write_text(robots(origin), encoding="utf-8")

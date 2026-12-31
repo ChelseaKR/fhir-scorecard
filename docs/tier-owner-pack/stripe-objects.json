@@ -23,12 +23,12 @@
       "page_label": "One archive, up to 15 endpoints"
     },
     {
-      "plan": "bundle_100",
-      "nickname": "bundle_100",
+      "plan": "bundle_150",
+      "nickname": "bundle_150",
       "currency": "usd",
       "unit_amount": 49900,
       "type": "one_time",
-      "page_label": "One archive, up to 100 endpoints"
+      "page_label": "One archive, up to 150 endpoints"
     }
   ],
   "payment_links": [
@@ -41,12 +41,12 @@
       "metadata": { "plan": "bundle_15" }
     },
     {
-      "plan": "bundle_100",
+      "plan": "bundle_150",
       "line_item_quantity": 1,
       "after_completion_redirect_url": "https://fhir.chelseakr.com/bundle/setup/?session_id={CHECKOUT_SESSION_ID}",
       "consent_collection_terms_of_service": "required",
       "custom_text_submit_message": "Delivery, refund, and data terms: https://fhir.chelseakr.com/bundle/trust/",
-      "metadata": { "plan": "bundle_100" }
+      "metadata": { "plan": "bundle_150" }
     }
   ],
   "restricted_keys": [

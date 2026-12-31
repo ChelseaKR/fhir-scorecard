@@ -109,7 +109,7 @@ variable "stripe_price_ids" {
   type = map(string)
   default = {
     bundle_15  = ""
-    bundle_100 = ""
+    bundle_150 = ""
   }
   description = "Stripe price id for each plan sold, from scripts/stripe-setup.sh. Only the two one-time plans: the quarterly refresh plans are not sold until a recurring re-dispatch exists (docs/compliance-bundle-plan.md), so this map cannot carry a price id for either."
 
@@ -117,8 +117,8 @@ variable "stripe_price_ids" {
   # pass the gate and refuse every purchase of that plan -- and a refresh key would sell a
   # subscription nothing delivers after its first quarter.
   validation {
-    condition     = toset(keys(var.stripe_price_ids)) == toset(["bundle_15", "bundle_100"])
-    error_message = "stripe_price_ids must have exactly the keys bundle_15 and bundle_100. The refresh plans are not sold yet."
+    condition     = toset(keys(var.stripe_price_ids)) == toset(["bundle_15", "bundle_150"])
+    error_message = "stripe_price_ids must have exactly the keys bundle_15 and bundle_150. The refresh plans are not sold yet."
   }
 
   # One price id on two plans would let the Lambdas guess which cap applies.

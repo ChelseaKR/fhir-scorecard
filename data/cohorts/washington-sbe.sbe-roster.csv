@@ -1,0 +1,13 @@
+state_code,issuer_name,hios_issuer_ids,standard_plans,plan_variant_rows
+WA,BridgeSpan Health Company,53732,4,15
+WA,Community Health Plan of Washington,18581,4,15
+WA,Coordinated Care Corporation,61836,9,36
+WA,Kaiser Foundation Health Plan of the Northwest,23371,9,33
+WA,Kaiser Foundation Health Plan of Washington,80473,10,34
+WA,LifeWise Health Plan of Washington,38498,11,42
+WA,"Molina Healthcare of Washington, Inc.",84481,4,15
+WA,Premera Blue Cross,49831,8,30
+WA,Regence BlueCross BlueShield of Oregon,71281,10,36
+WA,Regence BlueShield,87718,6,21
+WA,"UnitedHealthcare of Oregon, Inc.",62650,8,30
+WA,"Wellpoint Washington, Inc.",12435,3,12

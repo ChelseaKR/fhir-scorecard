@@ -191,7 +191,7 @@ def _registry() -> dict[str, Any]:
 
 
 def test_the_top_tier_covers_every_payer_side_endpoint_with_room_to_grow() -> None:
-    assert bundle.MAX_ENDPOINTS == 100
+    assert bundle.MAX_ENDPOINTS == 150
     assert _payer_side_count(_registry()) <= bundle.MAX_ENDPOINTS
 
 
@@ -212,13 +212,16 @@ def test_the_cap_check_fails_when_the_registry_outgrows_the_cap() -> None:
 def test_no_plan_key_or_cap_still_says_seventy() -> None:
     """The old key and the old cap are gone from everything that sells or enforces a plan."""
     assert "bundle_70" not in PLAN["products"]
-    assert "bundle_100" in PLAN["products"]
+    assert "bundle_100" not in PLAN["products"]
+    assert "bundle_150" in PLAN["products"]
     assert "bundle_70" not in MAIN_TF
+    assert "bundle_100" not in MAIN_TF
     assert "up to 70 endpoints" not in json.dumps(PLAN)
+    assert "up to 100 endpoints" not in json.dumps(PLAN)
 
 
 def test_the_stale_key_check_detects_a_reintroduced_old_key() -> None:
     """Negative control for the test above: put the old key back and the same assertion trips."""
-    sabotaged = MAIN_TF.replace('"bundle_100"', '"bundle_70"')
+    sabotaged = MAIN_TF.replace('"bundle_150"', '"bundle_70"')
     assert sabotaged != MAIN_TF, "sabotage did not apply"
     assert "bundle_70" in sabotaged

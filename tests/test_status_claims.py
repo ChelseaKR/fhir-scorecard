@@ -60,14 +60,18 @@ NUMBER_WORDS = {
     "ninety-nine": 99,
     "one hundred and thirteen": 113,
     "one hundred and fourteen": 114,
+    "one hundred and twenty-two": 122,
     "one hundred and twenty-five": 125,
     "one hundred and thirty-one": 131,
+    "one hundred and forty-four": 144,
     "thirteen": 13,
     "seventeen": 17,
     "twenty": 20,
     "twenty-one": 21,
+    "twenty-two": 22,
     "thirty": 30,
     "thirty-one": 31,
+    "fifty-one": 51,
 }
 """Only the words this paragraph actually uses, plus enough neighbors that a changed count
 fails on the number rather than on a missing dictionary entry."""

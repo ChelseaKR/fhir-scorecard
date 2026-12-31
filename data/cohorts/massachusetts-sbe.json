@@ -1,0 +1,159 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "massachusetts-sbe",
+    "name": "Massachusetts state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on Massachusetts Health Connector in Massachusetts for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Massachusetts State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (48 standard plans across 167 plan-variant rows and 8 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as massachusetts-sbe.sbe-roster.csv.",
+    "Massachusetts Health Connector is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (MA PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "blue-cross-and-blue-shield-of-massachusetts-hmo-blue-i-ma",
+      "name": "Blue Cross and Blue Shield of Massachusetts HMO Blue, Inc",
+      "roster_name": "Blue Cross and Blue Shield of Massachusetts HMO Blue, Inc",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Blue Cross Blue Shield of Massachusetts's developer portal (developer.bluecrossma.com/interops-fhir) serves a client-rendered JavaScript shell carrying no FHIR base URL in the HTML returned to an unauthenticated automated client.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.bluecrossma.com/ and https://developer.bluecrossma.com/interops-fhir (both HTTP 200) on this date from the davis-ca residential vantage; neither response body contains a FHIR server hostname or base path",
+          "date": "2026-12-31",
+          "source": "https://developer.bluecrossma.com/interops-fhir"
+        }
+      }
+    },
+    {
+      "id": "fallon-community-health-plan-ma",
+      "name": "Fallon Community Health Plan (Fallon Health)",
+      "roster_name": "Fallon Community Health Plan",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "fallon-health-provider-directory"
+      ]
+    },
+    {
+      "id": "harvard-pilgrim-healthcare-inc-ma",
+      "name": "Harvard Pilgrim Healthcare, Inc. (Point32Health)",
+      "roster_name": "Harvard Pilgrim Healthcare, Inc.",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Point32Health's Tufts Health Plan and Harvard Pilgrim interoperability pages route third-party developers to Onyx Health's generic developer documentation (docs.onyxos.io) without printing a production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.tuftshealthplan.com/legal-notices/interoperability and https://www.point32health.org/provider/advancing-interoperability-making-health-information-more-connected-102026 on this date from the davis-ca residential vantage; confirmed only docs.onyxos.io and web provider portals are linked",
+          "date": "2026-12-31",
+          "source": "https://www.tuftshealthplan.com/legal-notices/interoperability"
+        }
+      }
+    },
+    {
+      "id": "health-new-england-ma",
+      "name": "Health New England",
+      "roster_name": "Health New England",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Health New England's Interoperability APIs page routes developers to an Edifecs Federal Cloud portal fragment (fdp.edifecsfedcloud.com/#/portal/health.new.england.inc) and a HealthSparq web search UI without printing a FHIR R4 base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://healthnewengland.org/Interoperability-APIs in full on this date from the davis-ca residential vantage and enumerated every outbound link; no FHIR base URL is printed on the issuer's domain",
+          "date": "2026-12-31",
+          "source": "https://healthnewengland.org/Interoperability-APIs"
+        }
+      }
+    },
+    {
+      "id": "mass-general-brigham-health-plan-ma",
+      "name": "Mass General Brigham Health Plan",
+      "roster_name": "Mass General Brigham Health Plan",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Mass General Brigham Health Plan's payer interoperability page delegates third-party app onboarding to 1upHealth's generic help center (docs.1up.health) and prints no health-plan FHIR base URL (distinct from Mass General Brigham's Epic care-delivery endpoint, mass-general-brigham-fhir).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://massgeneralbrighamhealthplan.org/interoperability in full on this date from the davis-ca residential vantage; confirmed only docs.1up.health help-center articles and provider.massgeneralbrighamhealthplan.org are linked",
+          "date": "2026-12-31",
+          "source": "https://massgeneralbrighamhealthplan.org/interoperability"
+        }
+      }
+    },
+    {
+      "id": "tufts-health-public-plans-inc-ma",
+      "name": "Tufts Health Public Plans, Inc. (Point32Health)",
+      "roster_name": "Tufts Health Public Plans, Inc.",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Point32Health's Tufts Health Plan and Harvard Pilgrim interoperability pages route third-party developers to Onyx Health's generic developer documentation (docs.onyxos.io) without printing a production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.tuftshealthplan.com/legal-notices/interoperability and https://www.point32health.org/provider/advancing-interoperability-making-health-information-more-connected-102026 on this date from the davis-ca residential vantage; confirmed only docs.onyxos.io and web provider portals are linked",
+          "date": "2026-12-31",
+          "source": "https://www.tuftshealthplan.com/legal-notices/interoperability"
+        }
+      }
+    },
+    {
+      "id": "unitedhealthcare-insurance-company-ma",
+      "name": "UnitedHealthcare Insurance Company",
+      "roster_name": "UnitedHealthcare Insurance Company",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    },
+    {
+      "id": "wellsense-health-plan-ma",
+      "name": "WellSense Health Plan",
+      "roster_name": "WellSense Health Plan",
+      "programs": [
+        "ma-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "WellSense Health Plan's member and interoperability pages delegate FHIR API access to 1upHealth (docs.1up.health) and print no WellSense FHIR base URL for either Patient Access or Provider Directory.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.wellsense.org/about-us/accessing-your-health-information and https://www.wellsense.org/about-us/interoperability in full on this date from the davis-ca residential vantage; confirmed no FHIR base URL is printed, matching the New Hampshire review",
+          "date": "2026-12-31",
+          "source": "https://www.wellsense.org/about-us/accessing-your-health-information"
+        }
+      }
+    }
+  ]
+}

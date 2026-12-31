@@ -89,8 +89,8 @@ def test_parse_request_enforces_the_plans_cap_not_just_the_ceiling() -> None:
 
 
 def test_parse_request_over_the_hard_ceiling_names_the_ceiling() -> None:
-    ids = ",".join(f"endpoint-{i}" for i in range(120))
-    with pytest.raises(bundle.BundleError, match="at most 100 endpoints"):
+    ids = ",".join(f"endpoint-{i}" for i in range(160))
+    with pytest.raises(bundle.BundleError, match="at most 150 endpoints"):
         bundle.parse_request(_base_request(endpoint_ids=ids))
 
 

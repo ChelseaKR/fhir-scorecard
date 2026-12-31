@@ -14,6 +14,24 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- **Expanded curated cohort coverage to all 50 US states and the District of Columbia (Wave
+  eighteen: 20 State-Based Exchange jurisdictions, 131 state-issuer organizations, 13 registry
+  endpoints, `/sbe-coverage/`).** Joined CMS/CCIIO's PY2026 State-Based Exchange QHP Public Use
+  Files (`Individual`, non-dental) on 5-digit HIOS Issuer ID to CMS's PY2026 Unified Rate Review
+  Worksheet 1 PUF (`data/frames/sbe-qhp-puf-py2026-individual-medical.csv`), freezing per-state
+  `.sbe-roster.csv` slices and curating 20 `/<state>-sbe/` cohorts across `CO`, `CT`, `DC`,
+  `GA`, `ID`, `IL`, `KY`, `MA`, `MD`, `ME`, `MN`, `NJ`, `NM`, `NV`, `NY`, `PA`, `RI`, `VA`,
+  `VT`, and `WA` (`63` verified — `48.1%`, 95% Wilson CI `39.7%`–`56.6%`, `6`
+  documented-unreachable, `62` reviewed with no public base URL, `0` not yet reviewed). Added 8
+  `live_capability` endpoints (`mvp-patient-access`, `mvp-provider-directory`,
+  `fallon-health-provider-directory`, `bcbsri-patient-access`, `bcbsri-provider-directory`,
+  `stlukes-health-plan-provider-directory`, `jefferson-health-plans-patient-access`,
+  `jefferson-health-plans-provider-directory`) and 5 `publisher_documented` endpoints
+  (`chpw-patient-access`, `cdphp-provider-directory`, `independent-health-provider-directory`,
+  `sentara-patient-access`, `sentara-provider-directory`), bringing `data/registry.json` to
+  **144** enabled endpoints (**122** `live_capability`, **22** `publisher_documented`) across
+  **51** curated cohorts (**334** state-program roster organizations) and publishing
+  `/sbe-coverage/` + `api/sbe-coverage.json` separately from `/coverage/`.
 - **Completed 100% of the PY2026 Federal Marketplace census (Wave seventeen: 10 states, 43
   state-issuer organizations, 6 registry endpoints) and published the national findings brief.**
   Added committed rosters and reviews for Arkansas, Hawaii, Montana, New Hampshire, North
@@ -49,6 +67,11 @@ Merged changes land here until the next tag.
 
 ### Changed
 
+- **The compliance report bundle's top tier covers up to 150 endpoints, up from 100.** Wave
+  eighteen moved the payer-side registry (`payer` + `payer_provider_directory`) to 102 endpoints,
+  past the 100-endpoint ceiling; renamed `bundle_100` to `bundle_150` across `bundle.py`,
+  `site.py`, `plan.json`, `bundle-setup.js`, `infra/compliance-bundle/`, `scripts/stripe-setup.sh`,
+  and `docs/tier-owner-pack/stripe-objects.json` while `paymentsAvailable` remains `false`.
 - **Grade-history recording is enabled by default behind a non-destructive kill-switch
   (ADR 0008).** `pages.yml` now records `grade-history.json` on `capability-history` by default
   on the publishing job unless `GRADE_HISTORY_RECORDING` is set to `'false'` or a manual

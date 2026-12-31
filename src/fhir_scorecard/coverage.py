@@ -73,6 +73,8 @@ from fhir_scorecard.statistics import Estimate, Proportion, estimate_proportion
 #: Site path of the coverage tracker, and its machine-readable API path.
 COVERAGE_PATH = "coverage"
 COVERAGE_API_PATH = "api/coverage.json"
+SBE_COVERAGE_PATH = "sbe-coverage"
+SBE_COVERAGE_API_PATH = "api/sbe-coverage.json"
 
 #: Small-cell suppression floor for named-organization publishing shares (ADR 0010, matching
 #: mrf-honest ADR 0007). Below 20 reviewed organizations a 95% Wilson interval spans more than
@@ -82,6 +84,7 @@ ORG_SHARE_SUPPRESSION_THRESHOLD = 20
 #: How a cohort's committed roster file is named beside its cohort JSON. The stem either side
 #: of it is the cohort id, which is what ties a roster's rows to the members that reviewed them.
 ROSTER_SUFFIX = ".roster.csv"
+SBE_ROSTER_SUFFIX = ".sbe-roster.csv"
 
 VERIFIED = "verified"
 DOCUMENTED_UNREACHABLE = "documented_unreachable"
@@ -144,7 +147,9 @@ def read_frame(path: Path) -> list[tuple[str, str]]:
         return [(row["state_code"], row["issuer_name"]) for row in csv.DictReader(handle)]
 
 
-def read_reviewed_rows_by_cohort(cohort_dir: Path) -> dict[str, frozenset[tuple[str, str]]]:
+def read_reviewed_rows_by_cohort(
+    cohort_dir: Path, *, suffix: str = ROSTER_SUFFIX
+) -> dict[str, frozenset[tuple[str, str]]]:
     """Every (state, issuer name) a committed cohort roster covers, kept per cohort.
 
     Per cohort rather than pooled into one set, because two questions have to be answered and a
@@ -153,17 +158,19 @@ def read_reviewed_rows_by_cohort(cohort_dir: Path) -> dict[str, frozenset[tuple[
     how one state's review came to be published under another state's heading.
 
     The key is the roster file's stem, which is the cohort id: ``texas-marketplace.json`` and
-    ``texas-marketplace.roster.csv``. :func:`classify` reads it back through ``cohort_id``, so a
-    roster naming no loaded cohort contributes rows no member can answer for, and those rows
-    stay unreviewed rather than picking up somebody else's review.
+    ``texas-marketplace.roster.csv`` (or ``colorado-sbe.json`` and
+    ``colorado-sbe.sbe-roster.csv`` when ``suffix=SBE_ROSTER_SUFFIX``). :func:`classify` reads
+    it back through ``cohort_id``, so a roster naming no loaded cohort contributes rows no
+    member can answer for, and those rows stay unreviewed rather than picking up somebody
+    else's review.
 
-    A cohort with no roster CSV beside it - California's, whose frame is a state's own program
-    roster rather than a slice of the federal file - contributes nothing here, correctly: its
-    members are not rows of this frame.
+    A cohort with no matching roster CSV beside it - California's, whose frame is a state's own
+    program roster rather than a slice of the federal file - contributes nothing here,
+    correctly: its members are not rows of this frame.
     """
     return {
-        roster.name[: -len(ROSTER_SUFFIX)]: frozenset(read_frame(roster))
-        for roster in sorted(cohort_dir.glob("*" + ROSTER_SUFFIX))
+        roster.name[: -len(suffix)]: frozenset(read_frame(roster))
+        for roster in sorted(cohort_dir.glob("*" + suffix))
     }
 
 
@@ -313,7 +320,13 @@ def publishing_estimate(
     )
 
 
-def coverage_json(orgs: list[FrameOrg], *, generated_at: str, origin: str) -> str:
+def coverage_json(
+    orgs: list[FrameOrg],
+    *,
+    generated_at: str,
+    origin: str,
+    path: str = COVERAGE_PATH,
+) -> str:
     """Machine-readable coverage census and Wilson interval estimate (ADR 0010)."""
     tally = counts(orgs)
     reviewed = [org for org in orgs if org.reviewed]
@@ -324,7 +337,7 @@ def coverage_json(orgs: list[FrameOrg], *, generated_at: str, origin: str) -> st
     return json.dumps(
         {
             "generated_at": generated_at,
-            "url": f"{origin.rstrip('/')}/{COVERAGE_PATH}/",
+            "url": f"{origin.rstrip('/')}/{path}/",
             "frame_organizations": len(orgs),
             "frame_states": len({org.state for org in orgs}),
             "reviewed_organizations": len(reviewed),
@@ -517,7 +530,16 @@ def _svg_bar_row(label: str, count: int, total: int, y: int, color: str, *, extr
     )
 
 
-def coverage_svg(orgs: list[FrameOrg], *, standalone: bool = False) -> str:
+def coverage_svg(
+    orgs: list[FrameOrg],
+    *,
+    standalone: bool = False,
+    heading: str = "PY2026 Federal Marketplace Public FHIR Endpoint Census",
+    jurisdiction_noun: str = "HealthCare.gov states",
+    source_note: str = (
+        "Source: CMS QHP Landscape PY2026 Individual Medical frame + committed state cohort reviews."
+    ),
+) -> str:
     """Deterministic zero-JS SVG comparison of the four separate frame populations."""
     tally = counts(orgs)
     total = len(orgs)
@@ -556,24 +578,21 @@ def coverage_svg(orgs: list[FrameOrg], *, standalone: bool = False) -> str:
         'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
         '<rect x="1" y="1" width="718" height="230" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>'
         '<text x="20" y="28" fill="#0f172a" font-size="15" font-weight="700">'
-        "PY2026 Federal Marketplace Public FHIR Endpoint Census</text>"
+        f"{html.escape(heading)}</text>"
         '<text x="20" y="48" fill="#475569" font-size="12">'
         f"{len(reviewed)} of {total} state-issuer organizations reviewed across "
-        f"{reviewed_states} of {states} HealthCare.gov states (four populations, never summed)"
+        f"{reviewed_states} of {states} {html.escape(jurisdiction_noun)} (four populations, never summed)"
         "</text>"
         f"{rows_svg}"
         '<text x="20" y="220" fill="#64748b" font-size="11">'
-        "Source: CMS QHP Landscape PY2026 Individual Medical frame + committed state cohort reviews."
+        f"{html.escape(source_note)}"
         "</text></svg>"
     )
 
 
-def page(orgs: list[FrameOrg], origin: str) -> Page:
-    """The coverage tracker: four populations over the frame, none of them added together."""
+def _headline_and_tail(orgs: list[FrameOrg]) -> tuple[str, str]:
     tally = counts(orgs)
     reviewed = [org for org in orgs if org.reviewed]
-    states = {org.state for org in orgs}
-    reviewed_states = {org.state for org in reviewed}
     if reviewed:
         verified, denominator = publishing_rate(reviewed)
         estimate = publishing_estimate(orgs)
@@ -599,6 +618,118 @@ def page(orgs: list[FrameOrg], origin: str) -> Page:
         if tally[NOT_YET_REVIEWED]
         else " Zero organizations on the frame remain unreviewed."
     )
+    return headline, unreviewed_tail
+
+
+def sbe_page(orgs: list[FrameOrg], origin: str) -> Page:
+    """Coverage tracker for the 20 non-California State-Based Exchange jurisdictions."""
+    tally = counts(orgs)
+    reviewed = [org for org in orgs if org.reviewed]
+    states = {org.state for org in orgs}
+    reviewed_states = {org.state for org in reviewed}
+    headline, unreviewed_tail = _headline_and_tail(orgs)
+    svg = coverage_svg(
+        orgs,
+        heading="PY2026 State-Based Exchange Public FHIR Endpoint Census",
+        jurisdiction_noun="State-Based Exchange jurisdictions",
+        source_note=(
+            "Source: CMS PY2026 SBE QHP PUFs + URR Worksheet 1 frame + committed SBE cohort reviews."
+        ),
+    )
+    pop_rows = "".join(
+        f'<tr><th scope="row">{html.escape(population.replace("_", " "))}</th>'
+        f"<td>{tally[population]}</td><td>{html.escape(meaning)}</td></tr>"
+        for population, meaning in POPULATIONS.items()
+    )
+    body = f"""
+<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
+<li class="usa-breadcrumb__list-item">
+<a href="/" class="usa-breadcrumb__link"><span>Home</span></a></li>
+<li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+<span>State-based exchange coverage</span></li>
+</ol></nav>
+<p class="eyebrow">State-based exchange coverage</p>
+<h1>How much of the State-Based Exchange individual market has a publicly checkable FHIR endpoint</h1>
+<p class="lede">{headline} That figure is over the reviewed part of the PY2026 State-Based
+Exchange frame: {len(reviewed)} of {len(orgs)} state-issuer organizations, across
+{len(reviewed_states)} of {len(states)} jurisdictions.{unreviewed_tail}</p>
+<div class="usa-alert usa-alert--info usa-alert--slim"><div class="usa-alert__body">
+<p class="usa-alert__text">Tracked separately from the <a href="/{COVERAGE_PATH}/">30-state
+HealthCare.gov federal-marketplace census</a> on purpose: CMS-9115-F's qualified-health-plan
+prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, whereas these 20
+jurisdictions (plus <a href="/california/">California</a>) operate State-Based Exchanges. Every
+member here carries <code>obligation_basis: none-through-this-roster</code>, and the four
+populations below are never summed.</p>
+</div></div>
+<h2>The four populations</h2>
+{svg}
+<table class="usa-table usa-table--striped">
+<caption>Organizations on the CMS PY2026 State-Based Exchange QHP + URR Individual Medical frame</caption>
+<thead><tr><th scope="col">Population</th><th scope="col">Organizations</th>
+<th scope="col">What it means</th></tr></thead>
+<tbody>{pop_rows}</tbody></table>
+<h2>By jurisdiction</h2>
+<table class="usa-table usa-table--striped">
+<caption>State-Based Exchange frame organizations by jurisdiction and population</caption>
+<thead><tr><th scope="col">Jurisdiction</th><th scope="col">On the frame</th>
+<th scope="col">Verified</th><th scope="col">Documented, unreachable</th>
+<th scope="col">No public URL found</th><th scope="col">Not yet reviewed</th>
+<th scope="col">Review status</th></tr></thead>
+<tbody>{_state_rows(orgs)}</tbody></table>
+<h2>Publishes a base URL that answered</h2>
+{_population_list(orgs, VERIFIED)}
+<h2>Publishes a base URL that did not answer</h2>
+<p>Listed on the issuer's own publication of a base URL whose conformance document could not be
+retrieved unauthenticated on the review date.</p>
+{_population_list(orgs, DOCUMENTED_UNREACHABLE)}
+<h3>What "did not answer" was</h3>
+{_conditions_section(orgs)}
+<h2>Reviewed, no base URL a stranger could read</h2>
+<p>No rule this project reads requires an issuer to print its FHIR base URL where an
+unregistered visitor can read it; this records only whether public conformance is independently
+checkable without registration.</p>
+{_population_list(orgs, NO_PUBLIC_URL_FOUND)}
+<h2>Not yet reviewed</h2>
+<p>{tally[NOT_YET_REVIEWED]} organizations remain unreviewed on the PY2026 State-Based Exchange
+frame. See <a href="https://github.com/ChelseaKR/fhir-scorecard/blob/main/docs/SAMPLING-FRAME.md">the
+sampling frame</a>.</p>
+{
+        json_ld(
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "Public FHIR endpoint coverage of the PY2026 State-Based Exchange frame",
+                "description": (
+                    "Every individual-market medical issuer across the 20 non-California "
+                    "State-Based Exchange jurisdictions in CMS's PY2026 SBE QHP Public Use Files "
+                    "joined to URR Worksheet 1, assigned to one of four separate populations."
+                ),
+                "url": f"{origin}/{SBE_COVERAGE_PATH}/",
+                "isAccessibleForFree": True,
+            }
+        )
+    }
+"""
+    return Page(
+        path=SBE_COVERAGE_PATH,
+        title="State-based exchange coverage: which SBE issuers publish a checkable FHIR endpoint",
+        description=(
+            f"{len(reviewed)} of {len(orgs)} organizations across {len(states)} State-Based "
+            "Exchange jurisdictions reviewed in four separate populations: verified, documented "
+            "but unreachable, no public URL found, and not yet reviewed."
+        ),
+        body=body,
+        priority="0.8",
+    )
+
+
+def page(orgs: list[FrameOrg], origin: str) -> Page:
+    """The coverage tracker: four populations over the frame, none of them added together."""
+    tally = counts(orgs)
+    reviewed = [org for org in orgs if org.reviewed]
+    states = {org.state for org in orgs}
+    reviewed_states = {org.state for org in reviewed}
+    headline, unreviewed_tail = _headline_and_tail(orgs)
     body = f"""
 <nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
 <li class="usa-breadcrumb__list-item">

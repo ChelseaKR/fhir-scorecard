@@ -773,3 +773,43 @@ registry to 131 endpoints and completing 30 of 30 states (176 of 176 state-issue
 | BCBS of South Carolina Patient Access | api.bcbssc.com/interoperability/patient-access | **Listed** → registry (`payer`, `publisher_documented`; HTTP 401 on `/metadata`), promoted from `data/rejected.json` |
 | BCBS of South Carolina Provider Directory | api.bcbssc.com/interoperability/provider-directory | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 401 on `/metadata`; publisher documentation states authentication is required) |
 | Providence Health Plan OHP Medicaid Directory | fhir.phtech.com/php/provider/v1/fhir | Answers HTTP 200 (HAPI FHIR 8.6.1, 8 resource types), not attributed to `oregon-marketplace` because Providence's page explicitly labels it `Medicaid Provider Directory API` under Health Share / Providence OHP rather than an individual-market QHP surface |
+
+## Wave eighteen: completing all twenty remaining State-Based Exchange jurisdictions (2026-12-31)
+
+With California (`/california/`) and all 30 HealthCare.gov states complete, the remaining 20 US
+jurisdictions (`CO`, `CT`, `DC`, `GA`, `ID`, `IL`, `KY`, `MA`, `MD`, `ME`, `MN`, `NJ`, `NM`,
+`NV`, `NY`, `PA`, `RI`, `VA`, `VT`, `WA`) operate State-Based Exchanges (SBEs). Their PY2026
+individual-market medical issuer denominator (`131` state-issuer organizations, `131` 5-digit
+HIOS Issuer IDs across `20` jurisdictions) was frozen before any URL was probed by joining CMS/
+CCIIO's official PY2026 State-Based Exchange QHP Public Use Files (`MARKET COVERAGE = Individual`,
+`DENTAL ONLY PLAN = No`) to CMS's PY2026 Unified Rate Review Worksheet 1 PUF on HIOS Issuer ID,
+committed at `data/frames/sbe-qhp-puf-py2026-individual-medical.csv` and per-state
+`data/cohorts/<state>-sbe.sbe-roster.csv`. Because 45 CFR 156.221 reaches QHPs on the
+federally-facilitated exchanges rather than State-Based Exchanges, every SBE cohort member
+carries `"obligation_basis": "none-through-this-roster"`, and the SBE census is tracked on its
+own surface (`/sbe-coverage/` and `api/sbe-coverage.json`) rather than pooled into `/coverage/`.
+
+**Added 13 registry entries (`8` `live_capability`, `5` `publisher_documented`), bringing the
+registry to 144 enabled endpoints (`122` `live_capability`, `22` `publisher_documented`) and
+extending curated cohort coverage to all 50 US states and the District of Columbia (`51` cohorts,
+`334` state-program roster organizations).**
+
+| Candidate | Base URL | Outcome |
+|---|---|---|
+| MVP Health Care Patient Access | api.mvphealthcare.com/patientfhirapi | **Verified** → registry (`payer`, `live_capability`; FHIR 4.0.1, 25 resource types, publisher `MVP Healthcare`), serving NY and VT |
+| MVP Health Care Provider Directory | api.mvphealthcare.com/provdirfhirapi | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 8 Plan-Net resource types), serving NY and VT |
+| MVP Health Care Drug Formulary | api.mvphealthcare.com/formularyfhirapi | Not listed: printed on the same page, out of kind (formulary is not a registry kind) |
+| Fallon Health Provider Directory | gateway.1up.health/v1/fallon-health/r4/public | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 144 resource types on `1up FHIR Server`), attributed from five resource links on `fallonhealth.org/about/privacy` |
+| BCBS of Rhode Island Patient Access | api.bcbsri.com/PatientAccessAPI/fhir | **Verified** → registry (`payer`, `live_capability`; FHIR 4.0.1, 45 resource entries, publisher `BCBSRI`), printed in BCBSRI's `Patient-Access-API-2026-10-27.pdf` |
+| BCBS of Rhode Island Provider Directory | transmitapi.goperspecta.com/v2/bcbsri | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 7 Plan-Net resource types, software `BCBSRI FHIR Plan-Net Server`), printed in `BCBSRI_FHIR_Technical_Documentation_v2.2.pdf` |
+| St. Luke's Health Plan Provider Directory | developer.stlukeshealthplan.org/api/FHIR | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 7 Plan-Net resource types, publisher `St. Luke's Health Plan`; `robots.txt` explicitly declares `Allow: /api/FHIR/`) |
+| Jefferson Health Plans Patient Access | smilercdr.healthpartnersplans.com/fhir-request-apps | **Verified** → registry (`payer`, `live_capability`; FHIR 4.0.1, 22 resource types on `Smile CDR` + HTTP 200 SMART discovery), serving both PA Jefferson entities |
+| Jefferson Health Plans Provider Directory | providerfhirapi.healthpartnersplans.com | **Verified** → registry (`payer_provider_directory`, `live_capability`; FHIR 4.0.1, 8 Plan-Net resource types on `Smile CDR`), serving both PA Jefferson entities |
+| Community Health Plan of Washington Patient Access | cdr-prd-chpw.smilecdr.com/member-fhir | **Listed** → registry (`payer`, `publisher_documented`; HTTP 502 on `/metadata` and SMART discovery; `robots.txt` HTTP 502) |
+| Community Health Plan of Washington Provider Directory | chpw-prd-prvdr.smilecdr.com/endpoint-fhir-rest | Held, not listed: `/metadata` answered HTTP 200 (`Smile CDR`, 8 Plan-Net resources), but `chpw-prd-prvdr.smilecdr.com/robots.txt` served HTTP 200 with `User-agent: *` / `Disallow: /`, which holds the host under the Wave 16 rule |
+| CDPHP Provider Directory | cdphpfhir.healthsparq.com/api/provider-fhir-service | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 404 on `/metadata`), printed on `cdphp.com/interoperability/app-developers` |
+| CDPHP Drug Formulary | api.cdphpfhir.com/r4/public | Not listed: CDPHP prints `List` and `MedicationKnowledge` endpoints here specifically for its Formulary API (out of kind) and routes Patient Access registration to 1upHealth without printing a Patient Access base URL |
+| Independent Health Provider Directory | ihfhir.healthsparq.com/api/provider-fhir-service | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 404 on `/metadata`), printed on Independent Health's Interop API Developer page |
+| Sentara Health Plans Patient Access | shpp.interop.sentara.com/api/v1/shpp | **Listed** → registry (`payer`, `publisher_documented`; HTTP 500 on `/metadata`), printed in Sentara's App Developer Guide PDF |
+| Sentara Health Plans Provider Directory | shpp.interop.sentara.com/shpp/api/plannet | **Listed** → registry (`payer_provider_directory`, `publisher_documented`; HTTP 404 on `/metadata`), printed on Sentara's Machine Readable Data page |
+

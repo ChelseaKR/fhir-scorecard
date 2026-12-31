@@ -1644,6 +1644,180 @@
         "observed": "HTTP 401 to an unauthenticated GET of /metadata on 2026-12-31; the publisher's own page states that 'The Provider Directory API requires authorization, user on-boarding and authentication will need to be established to be granted access'."
       },
       "enabled": true
+    },
+    {
+      "id": "mvp-patient-access",
+      "name": "MVP Health Care Patient Access API",
+      "kind": "payer",
+      "base_url": "https://api.mvphealthcare.com/patientfhirapi",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 25 resource types, 16 supportedProfile canonicals) from the davis-ca residential vantage; publisher confirmed via publisher 'MVP Healthcare', software 'MVP FHIR Server' 2023, and implementation.description 'MVP Healthcare Patient Access FHIR Server' on an mvphealthcare.com host. MVP Health Care prints both https://api.mvphealthcare.com/patientfhirapi/metadata and /.well-known/smart-configuration verbatim on its public developer API page, serving its New York and Vermont plans. robots.txt on api.mvphealthcare.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.mvphealthcare.com/developers/apis"
+      },
+      "enabled": true
+    },
+    {
+      "id": "mvp-provider-directory",
+      "name": "MVP Health Care Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://api.mvphealthcare.com/provdirfhirapi",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 8 Plan-Net resource types, 2 supportedProfile canonicals) from the davis-ca residential vantage; publisher confirmed via publisher 'MVP Healthcare', software 'MVP FHIR Server' 2023, and implementation.description 'MVP Healthcare Provider Directory FHIR Server', matching https://api.mvphealthcare.com/provdirfhirapi/metadata printed verbatim on MVP Health Care's developer API page. robots.txt on api.mvphealthcare.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.mvphealthcare.com/developers/apis"
+      },
+      "enabled": true
+    },
+    {
+      "id": "fallon-health-provider-directory",
+      "name": "Fallon Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://gateway.1up.health/v1/fallon-health/r4/public",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 144 resource types, 37 supportedProfile canonicals) from the davis-ca residential vantage; the document names the platform vendor (publisher '1upHealth', software '1up FHIR Server' 4.0.1 1.11.0), so attribution rests on Fallon Health publishing five hyperlinked public FHIR R4 resource endpoints (InsurancePlan, Location, Organization, Practitioner, PractitionerRole) under this exact base URL on its own domain. robots.txt on gateway.1up.health returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://fallonhealth.org/about/privacy"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbsri-patient-access",
+      "name": "Blue Cross & Blue Shield of Rhode Island Patient Access API",
+      "kind": "payer",
+      "base_url": "https://api.bcbsri.com/PatientAccessAPI/fhir",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 45 declared resource entries, 4 supportedProfile canonicals) from the davis-ca residential vantage; publisher confirmed via publisher 'BCBSRI' and software 'CMS Interoperability ' 1.0.0 on api.bcbsri.com, printed across worked production request URLs in BCBSRI's Patient Access API technical specification PDF linked from https://www.bcbsri.com/developers. robots.txt on api.bcbsri.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.bcbsri.com/sites/default/files/developers/Patient-Access-API-2026-10-27.pdf"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bcbsri-provider-directory",
+      "name": "Blue Cross & Blue Shield of Rhode Island Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://transmitapi.goperspecta.com/v2/bcbsri",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 7 Plan-Net resource types) from the davis-ca residential vantage; software identifies as 'BCBSRI FHIR Plan-Net Server', and the exact base URL is printed verbatim in BCBSRI's Provider Directory FHIR Technical Documentation v2.2 PDF linked from https://www.bcbsri.com/developers. robots.txt on transmitapi.goperspecta.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.bcbsri.com/sites/default/files/developers/BCBSRI_FHIR_Technical_Documentation_v2.2.pdf"
+      },
+      "enabled": true
+    },
+    {
+      "id": "stlukes-health-plan-provider-directory",
+      "name": "St. Luke's Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://developer.stlukeshealthplan.org/api/FHIR",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 7 Plan-Net resource types, 7 rest.resource.profile canonicals) from the davis-ca residential vantage; publisher confirmed via publisher \"St. Luke's Health Plan\", implementation.description \"St. Luke's Health Plan Provider Directory API\", and implementation.url matching the requested base verbatim. Printed as 'Production Path /api/FHIR' on St. Luke's Health Plan's public developer portal and OpenAPI specification (/openapi/v1.json); robots.txt on developer.stlukeshealthplan.org returned HTTP 200 and explicitly declares 'Allow: /api/FHIR/'.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://developer.stlukeshealthplan.org/"
+      },
+      "enabled": true
+    },
+    {
+      "id": "jefferson-health-plans-patient-access",
+      "name": "Jefferson Health Plans Patient Access API",
+      "kind": "payer",
+      "base_url": "https://smilercdr.healthpartnersplans.com/fhir-request-apps",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 22 resource types, software 'Smile CDR' 2024.02.R05, implementation.description 'Swagger JHP - OpenAPI 3.0 [Patient Access API]') and HTTP 200 SMART configuration from the davis-ca residential vantage. Printed as 'FHIR Server Base URL' on the Swagger UI page linked as 'Patient Access API' from Jefferson Health Plans' public Authentication and Data Endpoints page (Jefferson Health Plans formerly operated as Health Partners Plans, healthpartnersplans.com). robots.txt on smilercdr.healthpartnersplans.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.jeffersonhealthplans.com/home/about-us/interoperability/authentication-and-data-endpoints.html"
+      },
+      "enabled": true
+    },
+    {
+      "id": "jefferson-health-plans-provider-directory",
+      "name": "Jefferson Health Plans Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://providerfhirapi.healthpartnersplans.com",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 8 Plan-Net resource types, software 'Smile CDR' 2026.02.R02, implementation.description 'Swagger JHP - OpenAPI 3.0 [Provider Directory API]') from the davis-ca residential vantage. Linked directly under 'Provider Directory API' on Jefferson Health Plans' public Authentication and Data Endpoints page and printed as 'FHIR Server Base URL' on its /swagger-ui/ page. robots.txt on providerfhirapi.healthpartnersplans.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.jeffersonhealthplans.com/home/about-us/interoperability/authentication-and-data-endpoints.html"
+      },
+      "enabled": true
+    },
+    {
+      "id": "chpw-patient-access",
+      "name": "Community Health Plan of Washington Patient Access API",
+      "kind": "payer",
+      "base_url": "https://cdr-prd-chpw.smilecdr.com/member-fhir",
+      "verification": {
+        "method": "base URL printed verbatim as 'FHIR Server Base URL https://cdr-prd-chpw.smilecdr.com/member-fhir' on Community Health Plan of Washington's Patient Access Swagger UI (https://patientaccessapi.chpw.org/swagger-ui/), linked from CHPW's Interoperability Developer Portal at https://www.chpw.org/contact-us/chpw-interoperability-developer-portal/. robots.txt on cdr-prd-chpw.smilecdr.com returned HTTP 502 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://patientaccessapi.chpw.org/swagger-ui/",
+        "observed": "HTTP 502 to an unauthenticated GET of /metadata (and HTTP 502 on /.well-known/smart-configuration) on 2026-12-31. CHPW's sibling Provider Directory host (chpw-prd-prvdr.smilecdr.com) answered HTTP 200 on /metadata on the same date, and is held out of the registry because chpw-prd-prvdr.smilecdr.com/robots.txt served 'User-agent: * / Disallow: /'."
+      },
+      "enabled": true
+    },
+    {
+      "id": "cdphp-provider-directory",
+      "name": "CDPHP Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://cdphpfhir.healthsparq.com/api/provider-fhir-service",
+      "verification": {
+        "method": "base URL printed verbatim as 'Endpoint: https://cdphpfhir.healthsparq.com/api/provider-fhir-service' under 'Provider Directory Data' on CDPHP's public App Developers page, followed by the sentence 'we recommend querying the metadata endpoint first to generate a capability statement for our API'. robots.txt on cdphpfhir.healthsparq.com returned an HTML error page carrying no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.cdphp.com/interoperability/app-developers",
+        "observed": "HTTP 404 to an unauthenticated GET of /metadata on 2026-12-31; the same page documents a HealthSparq public-token POST exchange yielding a Subject-Token header, matching the pattern observed on christus-provider-directory."
+      },
+      "enabled": true
+    },
+    {
+      "id": "independent-health-provider-directory",
+      "name": "Independent Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://ihfhir.healthsparq.com/api/provider-fhir-service",
+      "verification": {
+        "method": "base URL printed verbatim under 'Provider Directory API' on Independent Health's public Interop API Developer page alongside a HealthSparq public-token endpoint; Patient Access endpoint details are issued only after registration approval. robots.txt on ihfhir.healthsparq.com returned an HTML error page carrying no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.independenthealth.com/individuals-and-families/tools-forms-and-more/interop-api-developer",
+        "observed": "HTTP 404 to an unauthenticated GET of /metadata on 2026-12-31."
+      },
+      "enabled": true
+    },
+    {
+      "id": "sentara-patient-access",
+      "name": "Sentara Health Plans Patient Access API",
+      "kind": "payer",
+      "base_url": "https://shpp.interop.sentara.com/api/v1/shpp",
+      "verification": {
+        "method": "base URL printed across five production FHIR R4 resource endpoints (Coverage, ExplanationOfBenefit, Organization, Patient, Practitioner) in Sentara Health Plans' App Developer Guide PDF, linked from https://www.sentara.com/en/health-plans/vendor/machine-readable-data, on the same corporate platform as Sentara subsidiary AvMed (avmed-patient-access). robots.txt on shpp.interop.sentara.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.sentara.com/en/health-plans/documents/general-documents/a/app-developer-guide-pdf",
+        "observed": "HTTP 500 to an unauthenticated GET of /metadata (and HTTP 404 on /.well-known/smart-configuration) on 2026-12-31."
+      },
+      "enabled": true
+    },
+    {
+      "id": "sentara-provider-directory",
+      "name": "Sentara Health Plans Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://shpp.interop.sentara.com/shpp/api/plannet",
+      "verification": {
+        "method": "base URL printed as the common root of nine hyperlinked FHIR R4 Plan-Net and Formulary resource endpoints on Sentara Health Plans' public Machine Readable Data page and repeated in its App Developer Guide PDF. robots.txt on shpp.interop.sentara.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://www.sentara.com/en/health-plans/vendor/machine-readable-data",
+        "observed": "HTTP 404 to an unauthenticated GET of /metadata on 2026-12-31, matching the HTTP 404 observed on sibling Sentara subsidiary AvMed's Provider Directory surface (avmed-provider-directory)."
+      },
+      "enabled": true
     }
   ]
 }

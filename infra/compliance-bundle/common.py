@@ -103,13 +103,13 @@ ORDER_REF_RE = re.compile(r"[a-f0-9]{32}")
 # so price_plans() below can never recognize one, and a refresh checkout is refused unread.
 PLAN_ENDPOINT_CAPS: dict[str, int] = {
     "bundle_15": 15,
-    "bundle_100": 100,
-    "refresh_qtr": 100,
-    "refresh_yr": 100,
+    "bundle_150": 150,
+    "refresh_qtr": 150,
+    "refresh_yr": 150,
 }
 # The one-time archives, and the subscriptions that renew one. Every key of PLAN_ENDPOINT_CAPS
 # belongs to exactly one of these two.
-ONE_TIME_PLANS = ("bundle_15", "bundle_100")
+ONE_TIME_PLANS = ("bundle_15", "bundle_150")
 SUBSCRIPTION_PLANS = ("refresh_qtr", "refresh_yr")
 # Key prefixes in the bundles table. A bare bundle id is a capability row; a `session#` row is
 # the setup route's claim on a Checkout Session, and a `checkout#` row is the webhook's note of

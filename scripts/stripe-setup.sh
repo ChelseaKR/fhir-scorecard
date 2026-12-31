@@ -35,7 +35,7 @@ SITE="https://fhir.chelseakr.com"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PLAN="$REPO_ROOT/data/bundle/plan.json"
 TFVARS="$REPO_ROOT/infra/compliance-bundle/terraform.tfvars"
-PLANS=(bundle_15 bundle_100)
+PLANS=(bundle_15 bundle_150)
 DRY_RUN=0
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=1
 
@@ -90,7 +90,7 @@ product=$(api products create "${product_args[@]}" | jq -er .id)
 # must be set to ${SITE}/bundle/trust/ before this runs.
 success="${SITE}/bundle/setup/?session_id={CHECKOUT_SESSION_ID}"
 # Plain variables, not an associative array: macOS still ships bash 3.2.
-price_bundle_15="" price_bundle_100="" link_bundle_15="" link_bundle_100=""
+price_bundle_15="" price_bundle_150="" link_bundle_15="" link_bundle_150=""
 for key in "${PLANS[@]}"; do
   price=$(api prices create --product "$product" --currency usd \
     --unit-amount "$(cents "$key")" --nickname "$key" | jq -er .id)
@@ -118,19 +118,19 @@ cat > "$TFVARS" <<EOF
 stripe_mode = "$MODE"
 stripe_price_ids = {
   bundle_15  = "${price_bundle_15}"
-  bundle_100 = "${price_bundle_100}"
+  bundle_150 = "${price_bundle_150}"
 }
 payments_enabled = "0"
 EOF
 echo "Wrote $TFVARS" >&2
 
-python3 - "$PLAN" "${link_bundle_15}" "${link_bundle_100}" <<'PY'
+python3 - "$PLAN" "${link_bundle_15}" "${link_bundle_150}" <<'PY'
 import json, sys
-path, link_15, link_100 = sys.argv[1:4]
+path, link_15, link_150 = sys.argv[1:4]
 with open(path, encoding="utf-8") as fh:
     plan = json.load(fh)
 plan["products"]["bundle_15"]["checkout_url"] = link_15
-plan["products"]["bundle_100"]["checkout_url"] = link_100
+plan["products"]["bundle_150"]["checkout_url"] = link_150
 with open(path, "w", encoding="utf-8") as fh:
     json.dump(plan, fh, indent=2)
     fh.write("\n")

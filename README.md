@@ -35,7 +35,7 @@ flowchart LR
 
 | Operational boundary | Enforced invariant |
 |---|---|
-| **Registry scale** | `131` enabled endpoints across `5` categories (`47` Payer Patient Access APIs, `42` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `31` curated cohorts |
+| **Registry scale** | `144` enabled endpoints across `5` categories (`52` Payer Patient Access APIs, `50` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `51` curated cohorts covering all `50` US states and the District of Columbia |
 | **Discovery requests** | `2` unauthenticated GET discovery paths per endpoint (`[base]/metadata` and `[base]/.well-known/smart-configuration`); redirect-guarded ceiling of `8` GETs/run and `24`/day across `3` probing vantages (`0` probes during publish) |
 | **Zero PHI / zero auth** | Zero patient data, zero authentication headers or cookies, HTTPS enforced on every hop, and fail-closed redirect confinement (`DiscoveryRedirectHandler`) |
 | **IG & discovery diagnostics** | Ungraded detection across `CapabilityStatement`, SMART discovery, and HTTP headers for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, FHIR Bulk Data (`$export` and SMART `system/` Backend Services), browser-launch CORS headers, and cross-document OAuth URI consistency |
@@ -47,7 +47,7 @@ Every figure below is computed directly from committed artifacts in this reposit
 
 ![PY2026 Federal Marketplace Public FHIR Endpoint Census](docs/assets/national-marketplace-census-2026.svg)
 
-- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `131` enabled endpoints (`47` `payer`, `42` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `114` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `17` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `30` marketplace cohorts have reviewed `176` organizations (`94` verified live — `53.4%`, 95% Wilson score interval `46.0%` to `60.6%`; `9` documented unreachable; `73` publishing no public base URL to an unregistered visitor) and `0` remain explicitly marked not yet reviewed (see the [national census findings brief](docs/findings/2026-12-31-national-marketplace-fhir-census.md) and [`/coverage/`](https://chelseakr.github.io/fhir-scorecard/coverage/)).
+- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `144` enabled endpoints (`52` `payer`, `50` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `122` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `22` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `30` marketplace cohorts have reviewed `176` organizations (`94` verified live — `53.4%`, 95% Wilson score interval `46.0%` to `60.6%`; `9` documented unreachable; `73` publishing no public base URL to an unregistered visitor) and `0` remain explicitly marked not yet reviewed (see the [national census findings brief](docs/findings/2026-12-31-national-marketplace-fhir-census.md) and [`/coverage/`](https://chelseakr.github.io/fhir-scorecard/coverage/)). Across the `131` state-issuer organizations in the PY2026 State-Based Exchange individual-market frame (`20` non-California SBE jurisdictions), `20` SBE cohorts have reviewed `131` organizations (`63` verified live — `48.1%`, 95% Wilson score interval `39.7%` to `56.6%`; `6` documented unreachable; `62` publishing no public base URL) and `0` are not yet reviewed ([`/sbe-coverage/`](https://chelseakr.github.io/fhir-scorecard/sbe-coverage/)). Together with California's `27`-organization payer cohort, curated rosters cover all `50` US states and the District of Columbia (`51` cohorts, `334` state-program roster organizations).
 - **Seed availability and capability-drift history (`data/history.json`, observations `2026-08-05` to `2026-08-07`):** Across the `2026-08-05` to `2026-08-07` seed window covering `19` endpoints and `38` recorded checks (`38` of `38` answering `/metadata`), `2` surfaces recorded `3` forward software-version drift events (`cms-blue-button-2` moving `2.259.0 -> 2.260.0` on `2026-08-07`; `medplum` advancing `5.1.27-042f741 -> 5.1.28-9e40e9c -> 5.1.28-cc10540` across `2026-08-05` and `2026-08-07`). In those `2026-08-07` fingerprints, `5` of `19` surfaces declare `0` `rest.resource.supportedProfile` canonicals and `8` of `19` omit `software.name` or `software.version`.
 - **Dated production discovery captures (`tests/fixtures/`, captured `2026-08-14` and `2026-09-12`; dated fixture snapshots, not live claims about today):**
   - `oracle-health-open` (captured `2026-08-14`): answers `/metadata` with a `42`-resource R4 `CapabilityStatement` (`48` `supportedProfile` canonicals, `1` `instantiates` canonical, `6` operations) while returning HTTP `404` on `/.well-known/smart-configuration` and omitting OAuth security declarations (`declares_oauth_security: false`).
@@ -370,7 +370,11 @@ reach. The frame behind the thirty marketplace cohorts is national - 176 state-i
 across 30 federally-facilitated-exchange states, committed under `data/frames/` - of which those
 cohorts have reviewed 176; the other 0 are *not yet reviewed*, a statement about this
 project's progress that is never rendered as "publishes nothing"
-(see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md)).
+(see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md)). Beside it, the remaining twenty US
+jurisdictions operating State-Based Exchanges (`data/frames/sbe-qhp-puf-py2026-individual-medical.csv`,
+131 state-issuer organizations across 20 jurisdictions) are curated in twenty `/<state>-sbe/`
+cohorts (with `0` not yet reviewed) and tracked separately at `/sbe-coverage/`, because 45 CFR
+156.221 reaches only the federally-facilitated exchanges.
 
 ## Findings
 
@@ -431,7 +435,11 @@ fourth is a fact about this project's progress, never about an issuer, and `publ
 raises rather than compute a rate over a set that contains one. Published shares carry a 95%
 Wilson score confidence interval with a 20-organization small-cell suppression floor
 ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)), also exported at
-`api/coverage.json`.
+`api/coverage.json`. `/sbe-coverage/` (`api/sbe-coverage.json`) applies the identical
+four-population classification across the 20 non-California State-Based Exchange jurisdictions
+(131 state-issuer organizations: 63 verified, 6 documented-unreachable, 62 with no public base
+URL found, and 0 not yet reviewed), kept separate from `/coverage/` so the federal-exchange prong
+and state-based exchanges are never silently pooled.
 
 `/availability/` orders the endpoints that have enough recorded observations to state a share,
 within each kind and never across one, and names the endpoints that do not with their counts
@@ -572,7 +580,7 @@ and registry size is gated on payers publishing base URLs.
 | `dataset.schema.json` | Column names, types, and meanings |
 | `api/index.json` | Every endpoint with links to its detail and its page |
 | `api/endpoint/<id>.json` | Full scorecard: dimensions, findings, citations, drift, `network_split`, `app_to_server`, and `discovery_diagnostics` (zero-extra-request CORS header and cross-document OAuth URI checks), observed and never graded |
-| `api/coverage.json` | Machine-readable federal-marketplace coverage census and per-state populations, with 95% Wilson score intervals and 20-organization small-cell suppression ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)) |
+| `api/coverage.json`, `api/sbe-coverage.json` | Machine-readable federal-marketplace (`30` HealthCare.gov states, `176` state-issuer rows) and State-Based Exchange (`20` SBE jurisdictions, `131` state-issuer rows) coverage censuses and per-jurisdiction populations, with 95% Wilson score intervals and 20-organization small-cell suppression ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)) |
 | `api/history/<id>.json` | Every recorded observation for one endpoint, with its date and whether it answered, plus its declaration timeline and `answered_estimate` (95% Wilson interval at or above the 14-observation floor; `answered_percent` is `null`, never `0`, below it, and `declaration_returns` is never merged into `declaration_changes`) |
 | `scorecards.json` | The complete graded payload in one file |
 | `feed.xml` | Atom 1.0 feed of every recorded event, newest 100, with the count it carries out of the count the record holds |
@@ -678,14 +686,17 @@ v0.3.0, the version this tree declares and the one a consumer pins; it is on
 [PyPI](https://pypi.org/project/fhir-scorecard/0.3.0/). Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
-GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and thirty-one
+GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and forty-four
 endpoints across payers, payer provider directories, large health systems, a federal provider
-API, EHR vendor endpoints, and reference servers, in thirty-one curated cohorts (California payers
-and the marketplace issuers of Alabama, Alaska, Arizona, Arkansas, Delaware, Florida, Hawaii,
+API, EHR vendor endpoints, and reference servers, in fifty-one curated cohorts (California payers,
+the federal-marketplace issuers of Alabama, Alaska, Arizona, Arkansas, Delaware, Florida, Hawaii,
 Indiana, Iowa, Kansas, Louisiana, Michigan, Mississippi, Missouri, Montana, Nebraska, New
 Hampshire, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, South Carolina, South Dakota,
-Tennessee, Texas, Utah, West Virginia, Wisconsin and Wyoming). One hundred and fourteen were
-verified from a retrieved conformance document; seventeen are listed on the organization's own
+Tennessee, Texas, Utah, West Virginia, Wisconsin and Wyoming, and the State-Based Exchange
+issuers of Colorado, Connecticut, District of Columbia, Georgia, Idaho, Illinois, Kentucky,
+Maine, Maryland, Massachusetts, Minnesota, Nevada, New Jersey, New Mexico, New York,
+Pennsylvania, Rhode Island, Vermont, Virginia and Washington). One hundred and twenty-two were
+verified from a retrieved conformance document; twenty-two are listed on the organization's own
 publication of a base URL that does not answer, which is a finding about the public record rather
 than a gap in this one. Registry
 curation continues one roster at a time - see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md) -

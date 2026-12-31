@@ -1,0 +1,203 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "new-york-sbe",
+    "name": "New York state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on NY State of Health in New York for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the New York State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (334 standard plans across 1,247 plan-variant rows and 12 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as new-york-sbe.sbe-roster.csv.",
+    "NY State of Health is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (NY PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "anthem-hp-llc-ny",
+      "name": "Anthem HP, LLC (Anthem Blue Cross and Blue Shield / Elevance)",
+      "roster_name": "Anthem HP, LLC",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "cdphp-ny",
+      "name": "CDPHP (Capital District Physicians' Health Plan)",
+      "roster_name": "CDPHP",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "cdphp-provider-directory"
+      ]
+    },
+    {
+      "id": "excellus-health-plan-inc-ny",
+      "name": "Excellus Health Plan, Inc. (Excellus BlueCross BlueShield)",
+      "roster_name": "Excellus Health Plan, Inc",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "excellus-bcbs-fhir-api"
+      ]
+    },
+    {
+      "id": "health-insurance-plan-of-greater-new-york-hip-ny",
+      "name": "Health Insurance Plan of Greater New York (HIP) (EmblemHealth)",
+      "roster_name": "Health Insurance Plan of Greater New York (HIP)",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "EmblemHealth and its ConnectiCare affiliate route developers from EmblemHealth's Interoperability Information page to a TriZetto HealthTranzform developer portal (prodtzinterop.developer.healthtranzformdev.com) requiring registration, printing no FHIR base URL on the public page (connecticare.com/interoperability returned HTTP 403).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.emblemhealth.com/legal/interoperability-information in full on this date from the davis-ca residential vantage and checked https://www.connecticare.com/interoperability (HTTP 403); no FHIR server base URL is printed on the public page",
+          "date": "2026-12-31",
+          "source": "https://www.emblemhealth.com/legal/interoperability-information"
+        }
+      }
+    },
+    {
+      "id": "healthfirst-phsp-inc-ny",
+      "name": "Healthfirst PHSP, Inc.",
+      "roster_name": "Healthfirst PHSP, Inc.",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Healthfirst's developer portal (devportal.healthfirst.org) and interoperability landing page (interoperability.healthfirst.org) serve client-rendered JavaScript shells carrying no FHIR base URL in the HTML returned to an unauthenticated client.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://devportal.healthfirst.org/ and https://interoperability.healthfirst.org/ (both HTTP 200) on this date from the davis-ca residential vantage; confirmed neither response body prints a FHIR server hostname or base path",
+          "date": "2026-12-31",
+          "source": "https://devportal.healthfirst.org/"
+        }
+      }
+    },
+    {
+      "id": "highmark-bluecross-blueshield-of-western-and-northeast-ny",
+      "name": "Highmark BlueCross BlueShield of Western and Northeastern New York",
+      "roster_name": "Highmark BlueCross BlueShield of Western and Northeastern New York",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Highmark's Interoperability Developer Portal (cmsapiportal.hmhs.com) returned HTTP 503 Service Unavailable across its landing, Getting Started, and API catalog URLs on 2026-12-31 (and during earlier HTTP 200 checks on 2026-09-13 rendered 'Host:' and 'Base path:' only via client-side JavaScript).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://cmsapiportal.hmhs.com/ and https://cmsapiportal.hmhs.com/highmark-getting-started on this date from the davis-ca residential vantage (both HTTP 503), corroborating the 2026-09-13 Delaware and West Virginia Highmark portal reviews",
+          "date": "2026-12-31",
+          "source": "https://cmsapiportal.hmhs.com/highmark-getting-started"
+        }
+      }
+    },
+    {
+      "id": "independent-health-benefits-corporation-ny",
+      "name": "Independent Health Benefits Corporation",
+      "roster_name": "Independent Health Benefits Corporation",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "independent-health-provider-directory"
+      ]
+    },
+    {
+      "id": "metroplus-ny",
+      "name": "MetroPlusHealth",
+      "roster_name": "MetroPlus",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "No public MetroPlusHealth developer page printing a FHIR R4 base URL could be located; metroplus.org's public sitemap index and retrievable compliance presentations carry no FHIR endpoint addresses.",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "retrieved https://metroplus.org/sitemap.xml (HTTP 200) and MetroPlusHealth's public compliance committee PDFs on metroplus.org on this date from the davis-ca residential vantage; no FHIR base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://metroplus.org/sitemap.xml"
+        }
+      }
+    },
+    {
+      "id": "mvp-health-plan-inc-ny",
+      "name": "MVP Health Plan, Inc.",
+      "roster_name": "MVP Health Plan, Inc.",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "mvp-patient-access",
+        "mvp-provider-directory"
+      ]
+    },
+    {
+      "id": "new-york-quality-healthcare-corporation-ny",
+      "name": "New York Quality Healthcare Corporation (Fidelis Care / Ambetter / Centene)",
+      "roster_name": "New York Quality Healthcare Corporation",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "oscar-insurance-corporation-ny",
+      "name": "Oscar Insurance Corporation",
+      "roster_name": "Oscar Insurance Corporation",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Oscar delegates its Patient Access API to a vendor platform without printing a FHIR base URL for unregistered visitors and publishes no Provider Directory FHIR base URL on its developer page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.hioscar.com/cms_patient_access_developer_page in full on this date from the davis-ca residential vantage; confirmed all outbound technical links point to standards or vendor onboarding with no printed FHIR base URL",
+          "date": "2026-12-31",
+          "source": "https://www.hioscar.com/cms_patient_access_developer_page"
+        }
+      }
+    },
+    {
+      "id": "uhc-ny",
+      "name": "UnitedHealthcare of New York (UHC)",
+      "roster_name": "UHC",
+      "programs": [
+        "ny-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    }
+  ]
+}

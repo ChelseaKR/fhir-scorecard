@@ -79,7 +79,7 @@ def test_national_census_json_matches_committed_frame_and_cohorts() -> None:
     assert evidence["verified_publishing_share"] == estimate.as_dict()
 
     ep_by_id = {e.endpoint_id: e for e in endpoints}
-    mp_cohorts = [c for c in cohorts if c.cohort_id != "california"]
+    mp_cohorts = [c for c in cohorts if c.cohort_id.endswith("-marketplace")]
     mp_eids = sorted({eid for c in mp_cohorts for m in c.included for eid in m.endpoint_ids})
     eid_counts = Counter(eid for c in mp_cohorts for m in c.included for eid in m.endpoint_ids)
     assert evidence["distinct_marketplace_endpoints"] == {

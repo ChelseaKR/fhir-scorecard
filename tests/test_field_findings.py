@@ -20,6 +20,7 @@ from fhir_scorecard.coverage import (
     DOCUMENTED_UNREACHABLE,
     NO_PUBLIC_URL_FOUND,
     NOT_YET_REVIEWED,
+    SBE_ROSTER_SUFFIX,
     VERIFIED,
     classify,
     read_frame,
@@ -33,6 +34,7 @@ README = ROOT / "README.md"
 REGISTRY = ROOT / "data" / "registry.json"
 COHORTS = ROOT / "data" / "cohorts"
 FRAME = ROOT / "data" / "frames" / "qhp-landscape-py2026-individual-medical.csv"
+SBE_FRAME = ROOT / "data" / "frames" / "sbe-qhp-puf-py2026-individual-medical.csv"
 HISTORY = ROOT / "data" / "history.json"
 FIXTURES = ROOT / "tests" / "fixtures"
 FIXTURES_README = FIXTURES / "README.md"
@@ -58,18 +60,29 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
     ffe_states = {org.state for org in classified}
     marketplace_cohorts = [c for c in cohorts if c.cohort_id.endswith("-marketplace")]
 
-    assert len(endpoints) == 131
+    sbe_classified = classify(
+        read_frame(SBE_FRAME),
+        cohorts,
+        endpoints,
+        read_reviewed_rows_by_cohort(COHORTS, suffix=SBE_ROSTER_SUFFIX),
+    )
+    sbe_pop = Counter(org.population for org in sbe_classified)
+    sbe_states = {org.state for org in sbe_classified}
+    sbe_cohorts = [c for c in cohorts if c.cohort_id.endswith("-sbe")]
+
+    assert len(endpoints) == 144
     assert dict(by_kind) == {
-        "payer": 47,
-        "payer_provider_directory": 42,
+        "payer": 52,
+        "payer_provider_directory": 50,
         "provider": 27,
         "ehr": 8,
         "reference": 7,
     }
     assert sum(by_kind.values()) == len(endpoints)
-    assert dict(by_basis) == {"live_capability": 114, "publisher_documented": 17}
-    assert len(cohorts) == 31
+    assert dict(by_basis) == {"live_capability": 122, "publisher_documented": 22}
+    assert len(cohorts) == 51
     assert len(marketplace_cohorts) == 30
+    assert len(sbe_cohorts) == 20
     assert len(classified) == 176
     assert len(ffe_states) == 30
     assert pop[VERIFIED] == 94
@@ -77,6 +90,14 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
     assert pop[NO_PUBLIC_URL_FOUND] == 73
     assert pop[NOT_YET_REVIEWED] == 0
     assert pop[VERIFIED] + pop[DOCUMENTED_UNREACHABLE] + pop[NO_PUBLIC_URL_FOUND] == 176
+
+    assert len(sbe_classified) == 131
+    assert len(sbe_states) == 20
+    assert sbe_pop[VERIFIED] == 63
+    assert sbe_pop[DOCUMENTED_UNREACHABLE] == 6
+    assert sbe_pop[NO_PUBLIC_URL_FOUND] == 62
+    assert sbe_pop[NOT_YET_REVIEWED] == 0
+    assert sbe_pop[VERIFIED] + sbe_pop[DOCUMENTED_UNREACHABLE] + sbe_pop[NO_PUBLIC_URL_FOUND] == 131
 
     readme = _flat(README.read_text(encoding="utf-8"))
     assert "## Architecture and operational scale" in readme
@@ -100,6 +121,13 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
         f"`{pop[DOCUMENTED_UNREACHABLE]}` documented unreachable",
         f"`{pop[NO_PUBLIC_URL_FOUND]}` publishing no public base URL",
         f"`{pop[NOT_YET_REVIEWED]}` remain explicitly marked not yet reviewed",
+        f"`{len(sbe_classified)}` state-issuer organizations",
+        f"`{len(sbe_states)}` non-California SBE jurisdictions",
+        f"`{len(sbe_cohorts)}` SBE cohorts",
+        f"`{sbe_pop[VERIFIED]}` verified live",
+        f"`{sbe_pop[DOCUMENTED_UNREACHABLE]}` documented unreachable",
+        f"`{sbe_pop[NO_PUBLIC_URL_FOUND]}` publishing no public base URL",
+        f"`{len(cohorts)}` cohorts, `334` state-program roster organizations",
     ):
         assert required in readme, f"README Field findings missing verified figure: {required}"
 
@@ -217,9 +245,9 @@ def test_captured_fixture_defects_and_honest_capture_dates_match_published_findi
 
 def test_negative_control_drifted_count_or_missing_capture_disclaimer_fails() -> None:
     front = _plain_html(home_page([], DEFAULT_ORIGIN).body)
-    sabotaged_count = front.replace("131 enabled endpoints", "130 enabled endpoints", 1)
+    sabotaged_count = front.replace("144 enabled endpoints", "143 enabled endpoints", 1)
     assert sabotaged_count != front
-    assert "131 enabled endpoints" not in sabotaged_count
+    assert "144 enabled endpoints" not in sabotaged_count
 
     sabotaged_disclaimer = front.replace(", not live claims today", "", 1)
     assert sabotaged_disclaimer != front

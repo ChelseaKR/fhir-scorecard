@@ -500,3 +500,54 @@ def test_the_coverage_page_satisfies_every_gate(tmp_path: Path) -> None:
     assert audit_site(out, DEFAULT_ORIGIN) == []
     assert audit_accessibility(out) == []
     assert audit_weight(out) == []
+    assert (out / "sbe-coverage" / "index.html").is_file()
+    assert (out / "api" / "sbe-coverage.json").is_file()
+
+
+def test_committed_sbe_frame_and_sbe_coverage_surface() -> None:
+    import json
+
+    from fhir_scorecard.coverage import (
+        SBE_COVERAGE_PATH,
+        SBE_ROSTER_SUFFIX,
+        coverage_json,
+        sbe_page,
+    )
+
+    sbe_frame_csv = DATA / "frames" / "sbe-qhp-puf-py2026-individual-medical.csv"
+    endpoints = [e for e in load_registry(DATA / "registry.json") if e.enabled]
+    cohorts = load_cohort_dir(COHORT_DIR, frozenset(e.endpoint_id for e in endpoints))
+    sbe_orgs = classify(
+        read_frame(sbe_frame_csv),
+        cohorts,
+        endpoints,
+        read_reviewed_rows_by_cohort(COHORT_DIR, suffix=SBE_ROSTER_SUFFIX),
+    )
+    assert len(sbe_orgs) == 131
+    assert len({org.state for org in sbe_orgs}) == 20
+    tally = counts(sbe_orgs)
+    assert tally == {
+        VERIFIED: 63,
+        DOCUMENTED_UNREACHABLE: 6,
+        NO_PUBLIC_URL_FOUND: 62,
+        NOT_YET_REVIEWED: 0,
+    }
+    rendered = sbe_page(sbe_orgs, DEFAULT_ORIGIN)
+    assert rendered.path == SBE_COVERAGE_PATH
+    assert "48.1%" in rendered.body
+    assert "none-through-this-roster" in rendered.body
+
+    api_payload = json.loads(
+        coverage_json(
+            sbe_orgs,
+            generated_at="2026-12-31 00:00 UTC",
+            origin=DEFAULT_ORIGIN,
+            path=SBE_COVERAGE_PATH,
+        )
+    )
+    assert api_payload["url"] == f"{DEFAULT_ORIGIN}/{SBE_COVERAGE_PATH}/"
+    assert api_payload["frame_organizations"] == 131
+    assert api_payload["frame_states"] == 20
+    assert api_payload["reviewed_organizations"] == 131
+    assert api_payload["reviewed_states"] == 20
+    assert api_payload["populations"] == tally

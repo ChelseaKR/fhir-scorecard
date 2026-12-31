@@ -1,0 +1,245 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "pennsylvania-sbe",
+    "name": "Pennsylvania state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on Pennie in Pennsylvania for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Pennsylvania State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (320 standard plans across 1,155 plan-variant rows and 14 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as pennsylvania-sbe.sbe-roster.csv.",
+    "Pennie is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (PA PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "ambetter-health-pa",
+      "name": "Ambetter Health (PA Health & Wellness / Centene)",
+      "roster_name": "Ambetter Health",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "capital-advantage-assurance-company-pa",
+      "name": "Capital Advantage Assurance Company (Capital Blue Cross)",
+      "roster_name": "Capital Advantage Assurance Company",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "capital-bluecross"
+      ]
+    },
+    {
+      "id": "geisinger-health-plan-pa",
+      "name": "Geisinger Health Plan",
+      "roster_name": "Geisinger Health Plan",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) serves a Salesforce client-rendered shell printing no payer FHIR base URL in unauthenticated HTML (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developerhub.geisinger.org/aeh/s/ and https://developerhub.geisinger.org/aeh/s/documentation/introduction (HTTP 200) on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is printed in the served HTML",
+          "date": "2026-12-31",
+          "source": "https://developerhub.geisinger.org/aeh/s/documentation/introduction"
+        }
+      }
+    },
+    {
+      "id": "geisinger-quality-options-pa",
+      "name": "Geisinger Quality Options",
+      "roster_name": "Geisinger Quality Options",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) serves a Salesforce client-rendered shell printing no payer FHIR base URL in unauthenticated HTML (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developerhub.geisinger.org/aeh/s/ and https://developerhub.geisinger.org/aeh/s/documentation/introduction (HTTP 200) on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is printed in the served HTML",
+          "date": "2026-12-31",
+          "source": "https://developerhub.geisinger.org/aeh/s/documentation/introduction"
+        }
+      }
+    },
+    {
+      "id": "highmark-benefits-group-pa",
+      "name": "Highmark Benefits Group",
+      "roster_name": "Highmark Benefits Group",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Highmark's Interoperability Developer Portal (cmsapiportal.hmhs.com) returned HTTP 503 Service Unavailable across its landing, Getting Started, and API catalog URLs on 2026-12-31 (and during earlier HTTP 200 checks on 2026-09-13 rendered 'Host:' and 'Base path:' only via client-side JavaScript).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://cmsapiportal.hmhs.com/ and https://cmsapiportal.hmhs.com/highmark-getting-started on this date from the davis-ca residential vantage (both HTTP 503), corroborating the 2026-09-13 Delaware and West Virginia Highmark portal reviews",
+          "date": "2026-12-31",
+          "source": "https://cmsapiportal.hmhs.com/highmark-getting-started"
+        }
+      }
+    },
+    {
+      "id": "highmark-coverage-advantage-pa",
+      "name": "Highmark Coverage Advantage",
+      "roster_name": "Highmark Coverage Advantage",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Highmark's Interoperability Developer Portal (cmsapiportal.hmhs.com) returned HTTP 503 Service Unavailable across its landing, Getting Started, and API catalog URLs on 2026-12-31 (and during earlier HTTP 200 checks on 2026-09-13 rendered 'Host:' and 'Base path:' only via client-side JavaScript).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://cmsapiportal.hmhs.com/ and https://cmsapiportal.hmhs.com/highmark-getting-started on this date from the davis-ca residential vantage (both HTTP 503), corroborating the 2026-09-13 Delaware and West Virginia Highmark portal reviews",
+          "date": "2026-12-31",
+          "source": "https://cmsapiportal.hmhs.com/highmark-getting-started"
+        }
+      }
+    },
+    {
+      "id": "highmark-inc-pa",
+      "name": "Highmark Inc.",
+      "roster_name": "Highmark Inc.",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Highmark's Interoperability Developer Portal (cmsapiportal.hmhs.com) returned HTTP 503 Service Unavailable across its landing, Getting Started, and API catalog URLs on 2026-12-31 (and during earlier HTTP 200 checks on 2026-09-13 rendered 'Host:' and 'Base path:' only via client-side JavaScript).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://cmsapiportal.hmhs.com/ and https://cmsapiportal.hmhs.com/highmark-getting-started on this date from the davis-ca residential vantage (both HTTP 503), corroborating the 2026-09-13 Delaware and West Virginia Highmark portal reviews",
+          "date": "2026-12-31",
+          "source": "https://cmsapiportal.hmhs.com/highmark-getting-started"
+        }
+      }
+    },
+    {
+      "id": "jefferson-health-plan-pa",
+      "name": "Jefferson Health Plan",
+      "roster_name": "Jefferson Health Plan",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "jefferson-health-plans-patient-access",
+        "jefferson-health-plans-provider-directory"
+      ]
+    },
+    {
+      "id": "keystone-health-plan-east-pa",
+      "name": "Keystone Health Plan East (Independence Blue Cross)",
+      "roster_name": "Keystone Health Plan East",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Independence Blue Cross's developer-resources page links Pennie machine-readable JSON files (explicitly keyed to HIOS IDs 31609 for QCC Insurance Company and 33871 for Keystone Health Plan East) and routes FHIR API developers to a login-gated portal (devportal.ibx.com/login) without printing a FHIR base URL on the public page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.ibx.com/developer-resources/index.html and https://devportal.ibx.com/ (both HTTP 200) on this date from the davis-ca residential vantage; confirmed public pages print Pennie JSON links for 31609 and 33871 and gate FHIR documentation behind devportal.ibx.com/login (two legacy eapics.ibx.com paths noted in Wave 15 also remain held because they reject standard FHIR+JSON Accept negotiation with HTTP 400)",
+          "date": "2026-12-31",
+          "source": "https://www.ibx.com/developer-resources/index.html"
+        }
+      }
+    },
+    {
+      "id": "oscar-health-plan-of-pennsylvania-inc-pa",
+      "name": "Oscar Health Plan of Pennsylvania, Inc.",
+      "roster_name": "Oscar Health Plan of Pennsylvania, Inc.",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Oscar delegates its Patient Access API to a vendor platform without printing a FHIR base URL for unregistered visitors and publishes no Provider Directory FHIR base URL on its developer page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.hioscar.com/cms_patient_access_developer_page in full on this date from the davis-ca residential vantage; confirmed all outbound technical links point to standards or vendor onboarding with no printed FHIR base URL",
+          "date": "2026-12-31",
+          "source": "https://www.hioscar.com/cms_patient_access_developer_page"
+        }
+      }
+    },
+    {
+      "id": "partners-insurance-company-dba-jefferson-health-plans-pa",
+      "name": "Partners Insurance Company, dba Jefferson Health Plans",
+      "roster_name": "Partners Insurance Company, dba Jefferson Health Plans",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "jefferson-health-plans-patient-access",
+        "jefferson-health-plans-provider-directory"
+      ]
+    },
+    {
+      "id": "qcc-insurance-company-inc-pa",
+      "name": "QCC Insurance Company, Inc. (Independence Blue Cross)",
+      "roster_name": "QCC Insurance Company, Inc.",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Independence Blue Cross's developer-resources page links Pennie machine-readable JSON files (explicitly keyed to HIOS IDs 31609 for QCC Insurance Company and 33871 for Keystone Health Plan East) and routes FHIR API developers to a login-gated portal (devportal.ibx.com/login) without printing a FHIR base URL on the public page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.ibx.com/developer-resources/index.html and https://devportal.ibx.com/ (both HTTP 200) on this date from the davis-ca residential vantage; confirmed public pages print Pennie JSON links for 31609 and 33871 and gate FHIR documentation behind devportal.ibx.com/login (two legacy eapics.ibx.com paths noted in Wave 15 also remain held because they reject standard FHIR+JSON Accept negotiation with HTTP 400)",
+          "date": "2026-12-31",
+          "source": "https://www.ibx.com/developer-resources/index.html"
+        }
+      }
+    },
+    {
+      "id": "upmc-health-options-inc-pa",
+      "name": "UPMC Health Options, Inc. (UPMC Health Plan)",
+      "roster_name": "UPMC Health Options, Inc.",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "upmc-health-plan-fhir"
+      ]
+    },
+    {
+      "id": "upmc-health-plan-inc-pa",
+      "name": "UPMC Health Plan, Inc.",
+      "roster_name": "UPMC Health Plan, Inc.",
+      "programs": [
+        "pa-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "upmc-health-plan-fhir"
+      ]
+    }
+  ]
+}

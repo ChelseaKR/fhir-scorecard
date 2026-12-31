@@ -8,7 +8,7 @@ get there, and the honest constraints on it.
 
 `gtfs-scorecard` earns organic search because **1,128 agencies means 1,128 indexable pages**,
 each answering a real query ("is my transit agency's GTFS feed any good"). `fhir-scorecard` has
-**131 endpoints** across **thirty-one cohort pages**. One hundred and thirty-one pages is still not an SEO surface,
+**144 endpoints** across **fifty-one cohort pages**. One hundred and forty-four pages is still not an SEO surface,
 so the conclusion this section used to draw from a smaller number survives on the real one.
 
 Where the numbers in this document come from: they are measured from `data/registry.json`,
@@ -20,20 +20,22 @@ document once argued from 19 endpoints while the registry held 30.
 So the sequencing below is deliberate: build the page infrastructure early because it is cheap
 and shapes everything after it, but understand that **search traffic is gated on registry
 growth, and registry growth is gated on payers publishing base URLs**. That gate is now
-measured with fixed denominators instead of anecdotes: across the thirty-one published cohorts -
-California's 27 organizations, and 176 marketplace roster organizations across thirty states - **111 of 203 roster
+measured with fixed denominators instead of anecdotes: across the fifty-one published cohorts -
+California's 27 organizations, 176 federal-marketplace roster organizations across thirty states, and 131 state-based-exchange roster organizations across twenty jurisdictions - **180 of 334 roster
 organizations publish a base URL this project could verify from the organization's own
-documentation**, and every one of the other 92 carries a dated exclusion record saying exactly
+documentation**, and every one of the other 154 carries a dated exclusion record saying exactly
 what its review found. That is a curation problem and partly an industry problem, not a build problem, and no
 amount of markup fixes it.
 
-The national federal-marketplace frame is now 100% reviewed. The roster committed at
+Both national individual-market frames are now 100% reviewed, covering all 50 US states and the
+District of Columbia alongside California. The federal-marketplace roster committed at
 `data/frames/qhp-landscape-py2026-individual-medical.csv` enumerates **176 state-issuer
 organizations across 30 states**, of which the thirty marketplace cohorts have
 reviewed 176; the other 0 are *not yet reviewed*, which is a statement about this project's
-progress and never about what any issuer publishes (`docs/SAMPLING-FRAME.md`). The denominator for a national
-payer-side coverage tracker is complete for PY2026; extending to state-based exchanges or
-future plan years still requires per-issuer manual review.
+progress and never about what any issuer publishes (`docs/SAMPLING-FRAME.md`). Beside it, the
+State-Based Exchange roster committed at `data/frames/sbe-qhp-puf-py2026-individual-medical.csv`
+enumerates **131 state-issuer organizations across 20 jurisdictions**, of which the twenty SBE
+cohorts have reviewed 131 (0 not yet reviewed), tracked separately at `/sbe-coverage/`.
 
 Two ways the registry can realistically grow:
 
@@ -45,7 +47,7 @@ Two ways the registry can realistically grow:
    is how `gtfs-scorecard` grows without the maintainer doing all the work, and it only becomes
    possible once the site is worth landing on.
 
-One hundred and thirty-one endpoints with a defensible method beats two hundred with a guessed registry. The
+One hundred and forty-four endpoints with a defensible method beats two hundred with a guessed registry. The
 project's credibility is the asset; the page count follows it, not the other way round.
 
 ---

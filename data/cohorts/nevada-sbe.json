@@ -1,0 +1,157 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. `basis` says how far the review behind an exclusion went, not what it found: `portal_reviewed` means the plan's own developer or interoperability documentation was retrieved on the stated date, `not_located` means no such documentation could be retrieved at all. The outcome lives in `reason`, because 'the plan publishes a base URL that returns 404' and 'the plan publishes nothing' are different findings that a single field would flatten. `obligation_basis` names the CMS-9115-F prong through which the member's place on this cohort's roster makes it an impacted payer: `medicaid-managed-care` for a Medi-Cal managed care plan, and `none-through-this-roster` for an organization that is here only as a Covered California issuer, because the rule's qualified health plan prong reaches the federally-facilitated exchanges and Covered California is state-based. The second value is a statement about the roster, not about the organization, which may be obliged through a line of business this project has not reviewed.",
+  "cohort": {
+    "id": "nevada-sbe",
+    "name": "Nevada state-based exchange issuer cohort",
+    "description": "The Patient Access and Provider Directory APIs of every issuer selling an individual-market medical qualified health plan on Nevada Health Link in Nevada for 2026, graded on the same public surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from two official CMS/CCIIO PY2026 files joined on 5-digit HIOS Issuer ID before any URL was probed: the Nevada State-Based Exchange QHP Public Use File filtered to Individual-market non-dental plans (138 standard plans across 582 plan-variant rows and 9 HIOS issuer IDs) and the PY2026 Single Risk Pool Unified Rate Review Worksheet 1 PUF for issuer legal names. The frozen state slice is committed beside this file as nevada-sbe.sbe-roster.csv.",
+    "Nevada Health Link is a State-Based Exchange rather than a federally-facilitated exchange. Because CMS-9115-F's qualified-health-plan prong (45 CFR 156.221) reaches issuers on the federally-facilitated exchanges, every member here carries obligation_basis 'none-through-this-roster' \u2014 a statement strictly about what this roster establishes by itself, never a claim that an issuer lacks Medicare Advantage, Medicaid, CHIP, or state-exchange interoperability obligations.",
+    "Every member either points at endpoints verified in data/registry.json or carries a dated exclusion naming the exact source that was read. Where a national or regional carrier operates one shared public surface across states, that registry entry is cited rather than duplicated."
+  ],
+  "sources": [
+    {
+      "label": "CMS / CCIIO: State-Based Exchange QHP Public Use Files (NV PY2026 Individual Medical)",
+      "url": "https://www.cms.gov/marketplace/resources/data/state-based-public-use-files",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS / CCIIO: PY2026 Single Risk Pool Unified Rate Review Public Use File (Worksheet 1)",
+      "url": "https://www.cms.gov/marketplace/resources/data/rate-review-data",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "caresource-nevada-co-nv",
+      "name": "CareSource Nevada Co.",
+      "roster_name": "CareSource Nevada Co.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "caresource-patient-access",
+        "caresource-provider-directory"
+      ]
+    },
+    {
+      "id": "community-care-health-plan-of-nevada-inc-nv",
+      "name": "Community Care Health Plan of Nevada, Inc. (Anthem / Elevance)",
+      "roster_name": "Community Care Health Plan of Nevada, Inc",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "health-plan-of-nevada-inc-nv",
+      "name": "Health Plan of Nevada, Inc. (UnitedHealthcare)",
+      "roster_name": "Health Plan of Nevada, Inc.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    },
+    {
+      "id": "hmo-colorado-inc-dba-hmo-nevada-nv",
+      "name": "HMO Colorado, Inc. dba HMO Nevada (Anthem / Elevance)",
+      "roster_name": "HMO Colorado, Inc. dba HMO Nevada",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "hometown-health-plan-inc-nv",
+      "name": "Hometown Health Plan Inc.",
+      "roster_name": "Hometown Health Plan Inc.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Hometown Health's interoperability pages route Patient Access developers to Change Healthcare's portal and link a Renown Health Developer API Guidelines PDF whose only printed endpoint is a GraphQL provider directory path (/Services/_V3.0/ProviderDirectory/gql), not an HL7 FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.hometownhealth.com/interoperability/, https://www.seniorcareplus.com/interoperability/, and https://www.hometownhealth.com/wp-content/uploads/2025/09/Renown-Health-Developer-API-Guidelines-092025.pdf on this date from the davis-ca residential vantage; extracted all URLs from the PDF and confirmed no FHIR R4 endpoint base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://www.hometownhealth.com/interoperability/"
+        }
+      }
+    },
+    {
+      "id": "imperial-insurance-companies-inc-nv",
+      "name": "Imperial Insurance Companies Inc.",
+      "roster_name": "Imperial Insurance Companies Inc.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "imperial-provider-directory",
+        "imperial-patient-access"
+      ]
+    },
+    {
+      "id": "molina-healthcare-of-nevada-inc-nv",
+      "name": "Molina Healthcare of Nevada, Inc.",
+      "roster_name": "Molina Healthcare of Nevada, Inc.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "Molina's Azure API Management interoperability developer portal prints no FHIR base URL that an unregistered visitor can read, requiring account registration before API hostnames are shown.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.interop.molinahealthcare.com/ on this date from the davis-ca residential vantage; confirmed no production FHIR base URL appears in the served HTML, matching the federal-marketplace cohort reviews",
+          "date": "2026-12-31",
+          "source": "https://developer.interop.molinahealthcare.com/"
+        }
+      }
+    },
+    {
+      "id": "selecthealth-nv",
+      "name": "SelectHealth",
+      "roster_name": "SelectHealth",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "excluded": {
+        "reason": "SelectHealth's developer and developer-resources pages introduce HL7 FHIR and OAuth 2.0 in prose and direct developers to contact support for credentials, printing no production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://selecthealth.org/developers and https://selecthealth.org/developers/resources (plus selecthealth.org/sitemap.xml) on this date from the davis-ca residential vantage; confirmed no FHIR server base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://selecthealth.org/developers/resources"
+        }
+      }
+    },
+    {
+      "id": "silversummit-healthplan-inc-nv",
+      "name": "SilverSummit Healthplan Inc. (Ambetter / Centene)",
+      "roster_name": "SilverSummit Healthplan Inc.",
+      "programs": [
+        "nv-sbe"
+      ],
+      "obligation_basis": "none-through-this-roster",
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    }
+  ]
+}

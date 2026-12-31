@@ -261,20 +261,29 @@ def _resolve(reference: str, page_path: str, origin: str) -> str | None:
 
     ``None`` covers every reference this build cannot be held responsible for: another
     origin, a fragment on the page itself, and non-http schemes such as ``mailto:``.
+    When ``origin`` carries a project path prefix (such as ``/fhir-scorecard``), an absolute
+    URL on the same host outside that prefix is off-origin (``None``), while a root-relative
+    reference missing that prefix escapes the build and resolves to a sentinel path that
+    cannot exist under ``root``.
     """
+    prefix = _origin_prefix(origin)
     split = urlsplit(reference)
     if split.scheme or split.netloc:
         if urlunsplit((split.scheme, split.netloc, "", "", "")) != _site_root(origin):
             return None
         path = split.path
+        if prefix and path != prefix and not path.startswith(prefix + "/"):
+            return None
     else:
         path = split.path
         if not path:
             return None
-    prefix = _origin_prefix(origin)
     if path.startswith("/"):
-        if prefix and path.startswith(prefix + "/"):
-            path = path[len(prefix) :]
+        if prefix:
+            if path == prefix or path.startswith(prefix + "/"):
+                path = path[len(prefix) :] or "/"
+            else:
+                return f".escaped-origin-prefix/{path.lstrip('/')}"
         target = path.lstrip("/")
     else:
         base = page_path + "/" if page_path else ""

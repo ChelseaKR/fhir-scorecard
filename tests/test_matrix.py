@@ -580,7 +580,7 @@ def test_the_build_writes_a_declaration_for_every_endpoint(built: Path) -> None:
     for endpoint_id in ids:
         assert (built / "endpoint" / endpoint_id / "capabilities" / "index.html").is_file()
         page = (built / "endpoint" / endpoint_id / "index.html").read_text(encoding="utf-8")
-        assert f'href="/endpoint/{endpoint_id}/capabilities/"' in page
+        assert f'href="/fhir-scorecard/endpoint/{endpoint_id}/capabilities/"' in page
 
 
 def test_the_published_files_validate_against_the_published_schema(built: Path) -> None:

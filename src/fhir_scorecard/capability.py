@@ -82,6 +82,11 @@ class CapabilityFacts:
     # listed and never dropped silently: a matrix that quietly omitted them would be a truncated
     # declaration published as a complete one.
     unreadable_declarations: int = 0
+    # ``CapabilityStatement.implementationGuide``: canonical URLs of implementation guides the
+    # capability statement declares support for. Read by ``readiness.py`` for the ungraded IG
+    # readiness report; deliberately outside ``drift._FINGERPRINT_FIELDS`` and ``grading.py``
+    # so stored drift records and deterministic grade letters never move.
+    implementation_guides: tuple[str, ...] = field(default=())
 
 
 @dataclass(frozen=True)
@@ -348,6 +353,10 @@ def parse_capability(body: bytes) -> CapabilityFacts:
             if isinstance(p, str):
                 profiles.append(p)
 
+    guides = tuple(
+        c for c in (_canonical(v) for v in _as_list(doc.get("implementationGuide"))) if c
+    )
+
     return CapabilityFacts(
         parsed=True,
         resource_type_ok=True,
@@ -371,6 +380,7 @@ def parse_capability(body: bytes) -> CapabilityFacts:
         system_interactions=declarations.system_interactions,
         resource_profiles=declarations.resource_profiles,
         unreadable_declarations=declarations.unreadable,
+        implementation_guides=guides,
     )
 
 

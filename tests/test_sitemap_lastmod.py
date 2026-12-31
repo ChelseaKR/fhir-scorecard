@@ -83,7 +83,7 @@ def test_a_real_build_writes_feeds_and_lists_none_of_them(site: Path) -> None:
 def test_the_feeds_are_still_advertised_by_the_pages_that_have_them(site: Path) -> None:
     home = (site / "index.html").read_text(encoding="utf-8")
     assert 'rel="alternate" type="application/atom+xml"' in home
-    assert 'href="/feed.xml"' in home
+    assert 'href="/fhir-scorecard/feed.xml"' in home
 
 
 def test_robots_still_allows_everything_and_names_the_sitemap(site: Path) -> None:

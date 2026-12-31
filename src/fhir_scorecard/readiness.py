@@ -59,6 +59,316 @@ from fhir_scorecard.site import KIND_LABELS, Page
 #: Site path of the report.
 READINESS_PATH = "cms-0057-f"
 
+#: Site path of the full implementation guide readiness matrix across all endpoint categories.
+IG_READINESS_PATH = "ig-readiness"
+
+#: States an implementation guide readiness check can report, never merged.
+IG_STATES: tuple[str, ...] = (DECLARED, NOT_LISTED, UNREADABLE, NOT_RETRIEVED)
+
+_IG_CAPABILITY_CITATION = "https://hl7.org/fhir/R4/capabilitystatement.html"
+_IG_SMART_CITATION = "https://hl7.org/fhir/smart-app-launch/conformance.html"
+_IG_OBSERVATION_NOTE = (
+    "What the endpoint's public CapabilityStatement and SMART discovery document declare about "
+    "high-value healthcare implementation guides, observed on this run. Nothing here was "
+    "exercised, and none of it changes any grade, score, or weight."
+)
+
+
+@dataclass(frozen=True)
+class IgTrack:
+    """One healthcare implementation guide family inspected across public discovery files."""
+
+    key: str
+    title: str
+    short_label: str
+    where: str
+    citation: str
+
+
+@dataclass(frozen=True)
+class IgSignal:
+    """One endpoint's observed public declaration state for one implementation guide track."""
+
+    track: IgTrack
+    state: str
+    detail: str
+
+    def as_json(self) -> dict[str, str]:
+        return {
+            "key": self.track.key,
+            "title": self.track.title,
+            "short_label": self.track.short_label,
+            "where": self.track.where,
+            "citation": self.track.citation,
+            "state": self.state,
+            "state_text": ANSWERS[self.state],
+            "detail": self.detail,
+        }
+
+
+IG_TRACKS: tuple[IgTrack, ...] = (
+    IgTrack(
+        "davinci_drug_formulary",
+        "Da Vinci PDex US Drug Formulary",
+        "Drug Formulary",
+        "CapabilityStatement conformance elements and InsurancePlan or MedicationKnowledge profiles",
+        _IG_CAPABILITY_CITATION,
+    ),
+    IgTrack(
+        "davinci_pas_pdex",
+        "Da Vinci Prior Authorization and Payer Data Exchange (PAS, PDex, CRD, DTR)",
+        "PAS / PDex / CRD / DTR",
+        "CapabilityStatement conformance elements and PAS, PDex, or DTR operations",
+        _IG_CAPABILITY_CITATION,
+    ),
+    IgTrack(
+        "carin_bb",
+        "CARIN Consumer Directed Payer Data Exchange (Blue Button)",
+        "CARIN Blue Button",
+        "CapabilityStatement conformance elements (carin-bb and C4BB profiles)",
+        _IG_CAPABILITY_CITATION,
+    ),
+    IgTrack(
+        "bulk_data",
+        "FHIR Bulk Data Access and SMART Backend Services",
+        "Bulk Data ($export)",
+        "CapabilityStatement instantiates, implementationGuide, or $export, and SMART system/ scopes",
+        _IG_SMART_CITATION,
+    ),
+)
+
+
+def _all_canonicals(facts: CapabilityFacts) -> list[tuple[str, str]]:
+    """Every declared conformance canonical, including ``CapabilityStatement.implementationGuide``."""
+    return [
+        *facts.conformance_profiles,
+        *(("CapabilityStatement.implementationGuide", url) for url in facts.implementation_guides),
+    ]
+
+
+def _is_formulary_canonical(url: str) -> bool:
+    lowered = url.lower()
+    return any(
+        marker in lowered
+        for marker in ("davinci-drug-formulary", "drug-formulary", "usdf-", "/usdf/")
+    )
+
+
+def _formulary_resource_profiles(facts: CapabilityFacts) -> list[str]:
+    found: list[str] = []
+    for resource_type, canonicals in facts.resource_profiles:
+        if resource_type in {"InsurancePlan", "MedicationKnowledge", "List", "Basic", "Location"}:
+            for url in canonicals:
+                if "formulary" in url.lower() or _is_formulary_canonical(url):
+                    found.append(f"{resource_type} ({url})")
+    return found
+
+
+def _pas_pdex_tag(url: str) -> str | None:
+    lowered = url.lower()
+    if "davinci-pas" in lowered:
+        return "PAS"
+    if "davinci-crd" in lowered:
+        return "CRD"
+    if "davinci-dtr" in lowered:
+        return "DTR"
+    if "davinci-pdex" in lowered and not any(
+        plan_net in lowered
+        for plan_net in ("davinci-pdex-plan-net", "plan-net", "plannet", "drug-formulary")
+    ):
+        return "PDex"
+    return None
+
+
+def _is_carin_bb_canonical(url: str) -> bool:
+    lowered = url.lower()
+    return any(marker in lowered for marker in ("carin-bb", "/carin/", "c4bb"))
+
+
+def _capability_guard(facts: CapabilityFacts) -> tuple[str, str] | None:
+    if not facts.observed:
+        return NOT_RETRIEVED, "no vantage retrieved the CapabilityStatement"
+    if not facts.parsed or not facts.resource_type_ok:
+        return UNREADABLE, facts.parse_error or "the document is not a CapabilityStatement"
+    return None
+
+
+def _formulary_signal(facts: CapabilityFacts) -> tuple[str, str]:
+    refused = _capability_guard(facts)
+    if refused is not None:
+        return refused
+    matched = [
+        (element, url) for element, url in _all_canonicals(facts) if _is_formulary_canonical(url)
+    ]
+    resource_hits = _formulary_resource_profiles(facts)
+    if not matched and not resource_hits:
+        return NOT_LISTED, "no Da Vinci Drug Formulary canonical declared in conformance elements"
+    elements = sorted({element for element, _ in matched})
+    count = len({url for _, url in matched} | set(resource_hits))
+    where = ", ".join(elements) if elements else "rest.resource profile"
+    return DECLARED, f"{count} formulary declaration(s) in {where}"
+
+
+def _pas_pdex_operations(facts: CapabilityFacts) -> list[str]:
+    found: list[str] = []
+    for owner, name, definition in facts.operations:
+        bare = name.lstrip("$").lower()
+        tag = _pas_pdex_tag(definition) if definition else None
+        if tag is not None:
+            found.append(f"${bare} ({tag})")
+        elif bare in {"member-match", "questionnaire-package"}:
+            found.append(f"${bare}")
+        elif owner in {"Claim", "ClaimResponse"} and bare in {"submit", "inquire"}:
+            found.append(f"{owner}/${bare}")
+    return sorted(set(found))
+
+
+def _pas_pdex_signal(facts: CapabilityFacts) -> tuple[str, str]:
+    refused = _capability_guard(facts)
+    if refused is not None:
+        return refused
+    tagged = [
+        (element, tag, url)
+        for element, url in _all_canonicals(facts)
+        if (tag := _pas_pdex_tag(url)) is not None
+    ]
+    ops = _pas_pdex_operations(facts)
+    if not tagged and not ops:
+        return NOT_LISTED, "no Da Vinci PAS, PDex, CRD, or DTR canonical or operation declared"
+    guides = sorted({tag for _, tag, _ in tagged})
+    elements = sorted({element for element, _, _ in tagged})
+    parts: list[str] = []
+    if tagged:
+        parts.append(f"{', '.join(guides)} in {', '.join(elements)}")
+    if ops:
+        parts.append("operations " + ", ".join(ops))
+    return DECLARED, "; ".join(parts)
+
+
+def _carin_signal(facts: CapabilityFacts) -> tuple[str, str]:
+    refused = _capability_guard(facts)
+    if refused is not None:
+        return refused
+    matched = [
+        (element, url) for element, url in _all_canonicals(facts) if _is_carin_bb_canonical(url)
+    ]
+    if not matched:
+        return NOT_LISTED, "no CARIN Blue Button canonical declared in conformance elements"
+    elements = sorted({element for element, _ in matched})
+    count = len({url for _, url in matched})
+    return DECLARED, f"{count} CARIN Blue Button canonical(s) in {', '.join(elements)}"
+
+
+def _bulk_smart_parts(smart: SmartFacts) -> list[str]:
+    if not smart.observed or smart.not_served or not smart.parsed:
+        return []
+    system_scopes = [s for s in (smart.scopes or ()) if s.startswith("system/")]
+    if not system_scopes:
+        return []
+    parts = [f"SMART system/ scopes ({len(system_scopes)})"]
+    if "client_credentials" in (smart.grant_types or ()):
+        parts.append("SMART client_credentials")
+    return parts
+
+
+def _bulk_signal(facts: CapabilityFacts, smart: SmartFacts) -> tuple[str, str]:
+    parts: list[str] = []
+    if facts.observed and facts.parsed and facts.resource_type_ok:
+        guides = sorted(
+            {
+                element
+                for element, url in _all_canonicals(facts)
+                if "bulkdata" in url.lower() or "bulk-data" in url.lower()
+            }
+        )
+        if guides:
+            parts.append("Bulk Data canonical in " + ", ".join(guides))
+        exports = sorted(
+            {
+                "server" if owner is None else owner
+                for owner, name, _ in facts.operations
+                if name.lstrip("$").lower() == "export"
+            }
+        )
+        if exports:
+            parts.append("$export operation on " + ", ".join(exports))
+    parts.extend(_bulk_smart_parts(smart))
+    if parts:
+        return DECLARED, "; ".join(parts)
+    refused = _capability_guard(facts)
+    if refused is not None:
+        return refused
+    return NOT_LISTED, "no Bulk Data canonical, $export operation, or SMART system/ scope declared"
+
+
+def ig_signals(facts: CapabilityFacts, smart: SmartFacts) -> tuple[IgSignal, ...]:
+    """Evaluate all four healthcare implementation guide tracks for one endpoint."""
+    by_key = {
+        "davinci_drug_formulary": _formulary_signal(facts),
+        "davinci_pas_pdex": _pas_pdex_signal(facts),
+        "carin_bb": _carin_signal(facts),
+        "bulk_data": _bulk_signal(facts, smart),
+    }
+    return tuple(IgSignal(track, *by_key[track.key]) for track in IG_TRACKS)
+
+
+def ig_tally(
+    cards: Sequence[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+    *,
+    kinds: tuple[str, ...] | None = None,
+) -> tuple[int, dict[str, Counter[str]]]:
+    """Count endpoints per implementation guide track and state, optionally filtered by kind."""
+    out: dict[str, Counter[str]] = {track.key: Counter() for track in IG_TRACKS}
+    total = 0
+    for card in cards:
+        if kinds is not None and card.kind not in kinds:
+            continue
+        facts, smart = declared.get(card.endpoint_id), smart_declared.get(card.endpoint_id)
+        if facts is None or smart is None:
+            raise ValueError(
+                f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
+            )
+        total += 1
+        for signal in ig_signals(facts, smart):
+            out[signal.track.key][signal.state] += 1
+    return total, out
+
+
+def ig_block_json(facts: CapabilityFacts, smart: SmartFacts) -> dict[str, object]:
+    """Declared IG readiness block for ``api/endpoint/<id>.json``."""
+    return {
+        "note": _IG_OBSERVATION_NOTE,
+        "tracks": [signal.as_json() for signal in ig_signals(facts, smart)],
+    }
+
+
+def ig_block_html(facts: CapabilityFacts, smart: SmartFacts) -> str:
+    """Declared IG readiness table rendered on each endpoint page."""
+    rows_html = "".join(
+        f'<tr><th scope="row">{html.escape(signal.track.title)}</th>'
+        f"<td>{html.escape(ANSWERS[signal.state])}</td>"
+        f"<td>{html.escape(signal.detail)}</td>"
+        f'<td><a href="{html.escape(signal.track.citation)}" rel="nofollow">'
+        f"{html.escape(signal.track.where)}</a></td></tr>"
+        for signal in ig_signals(facts, smart)
+    )
+    return (
+        "<h2>Declared implementation guide readiness</h2>"
+        f"<p>{html.escape(_IG_OBSERVATION_NOTE)} "
+        '<a class="usa-link" href="/ig-readiness/">Compare across the IG readiness matrix →</a></p>'
+        '<div class="usa-table-container--scrollable" tabindex="0" role="region" '
+        'aria-label="Declared implementation guide readiness">'
+        '<table class="usa-table usa-table--striped"><caption>Declared support for Drug '
+        "Formulary, Prior Authorization and Payer Data Exchange, CARIN Blue Button, and Bulk "
+        "Data</caption>"
+        '<thead><tr><th scope="col">Implementation guide track</th><th scope="col">Answer</th>'
+        '<th scope="col">What the documents declare</th><th scope="col">Where inspected</th>'
+        f"</tr></thead><tbody>{rows_html}</tbody></table></div>"
+    )
+
+
 #: The registry kinds this report covers. Payer-side surfaces only: an EHR vendor's sandbox or a
 #: reference server is not a payer, and a count over them would say nothing to this reader.
 PAYER_KINDS: tuple[str, ...] = ("payer", "payer_provider_directory")
@@ -422,6 +732,134 @@ def _documents_sentence(built: Sequence[Row]) -> str:
     )
 
 
+def _ig_summary_table(
+    cards: Sequence[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+    *,
+    kinds: tuple[str, ...] | None = None,
+    population_label: str = "listed",
+) -> str:
+    total, counted = ig_tally(cards, declared, smart_declared, kinds=kinds)
+    head = "".join(f'<th scope="col">{_e(ANSWERS[s])}</th>' for s in IG_STATES)
+    body = "".join(
+        f'<tr><th scope="row">{_e(track.title)}</th>'
+        + "".join(f"<td>{counted[track.key][s]}</td>" for s in IG_STATES)
+        + "</tr>"
+        for track in IG_TRACKS
+    )
+    return (
+        '<div class="usa-table-container--scrollable" tabindex="0" role="region" '
+        'aria-label="Declared implementation guides, counted by answer">'
+        '<table class="usa-table usa-table--striped"><caption>How many of the '
+        f"{total} {population_label} endpoints declare each implementation guide track. Each row "
+        f"sums to {total}; unretrieved and unreadable documents stay in their own columns."
+        "</caption>"
+        f'<thead><tr><th scope="col">Implementation guide track</th>{head}</tr></thead>'
+        f"<tbody>{body}</tbody></table></div>"
+    )
+
+
+_ALL_KINDS_ORDER: tuple[str, ...] = (
+    "payer",
+    "payer_provider_directory",
+    "provider",
+    "ehr",
+    "reference",
+)
+
+
+def _ig_kind_table(
+    kind: str,
+    members: Sequence[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+) -> str:
+    label = KIND_LABELS.get(kind, kind)
+    head = "".join(f'<th scope="col">{_e(track.short_label)}</th>' for track in IG_TRACKS)
+    lines: list[str] = []
+    for card in sorted(members, key=lambda c: (c.name.lower(), c.endpoint_id)):
+        signals = {
+            s.track.key: s
+            for s in ig_signals(declared[card.endpoint_id], smart_declared[card.endpoint_id])
+        }
+        cells = "".join(f"<td>{_e(ANSWERS[signals[track.key].state])}</td>" for track in IG_TRACKS)
+        lines.append(
+            f'<tr><th scope="row"><a href="/endpoint/{_e(card.endpoint_id)}/">{_e(card.name)}</a>'
+            f"</th>{cells}</tr>"
+        )
+    return (
+        f"<h3>{_e(label)}</h3>"
+        f'<div class="usa-table-container--scrollable" tabindex="0" role="region" '
+        f'aria-label="{_e(label)} implementation guide declarations">'
+        f'<table class="usa-table usa-table--striped"><caption>{_e(label)}: declared '
+        "implementation guide tracks in public discovery documents</caption>"
+        f'<thead><tr><th scope="col">Endpoint</th>{head}</tr></thead>'
+        f"<tbody>{''.join(lines)}</tbody></table></div>"
+    )
+
+
+def ig_matrix_page(
+    cards: Sequence[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+    *,
+    as_of: str,
+    origin: str,
+) -> Page:
+    """Full IG Readiness Matrix page across all endpoint categories, grouped within kind."""
+    by_kind: dict[str, list[Scorecard]] = defaultdict(list)
+    for card in cards:
+        if card.endpoint_id not in declared or card.endpoint_id not in smart_declared:
+            raise ValueError(
+                f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
+            )
+        by_kind[card.kind].append(card)
+    ordered_kinds = [
+        *[k for k in _ALL_KINDS_ORDER if by_kind[k]],
+        *[k for k in sorted(by_kind) if k not in _ALL_KINDS_ORDER],
+    ]
+    tables = "".join(
+        _ig_kind_table(kind, by_kind[kind], declared, smart_declared) for kind in ordered_kinds
+    )
+    body = f"""
+<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
+<li class="usa-breadcrumb__list-item">
+<a href="/" class="usa-breadcrumb__link"><span>Home</span></a></li>
+<li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+<span>Implementation guide readiness matrix</span></li>
+</ol></nav>
+<p class="eyebrow">Interoperability declarations</p>
+<h1>Implementation guide readiness matrix</h1>
+<p class="lede">What {len(cards)} listed FHIR endpoints declare in their public
+<code>/metadata</code> and <code>/.well-known/smart-configuration</code> files across four
+healthcare implementation guide tracks. Data from the run of {_e(as_of)}.</p>
+<div class="usa-alert usa-alert--info"><div class="usa-alert__body">
+<h2 class="usa-alert__heading">Observed declarations, never compliance determinations</h2>
+<p class="usa-alert__text">Every cell below reports whether a public discovery document declares
+canonical URLs, operations, or SMART Backend Services scopes for a track. Nothing here exercises
+an authenticated endpoint, makes a regulatory determination, or changes any grade. Unretrieved
+and unreadable documents stay in their own columns rather than counting as undeclared. For the
+payer-side regulatory scope report, see <a href="/cms-0057-f/">the readiness report</a>.</p>
+</div></div>
+<h2>Summary across all listed endpoints</h2>
+{_ig_summary_table(cards, declared, smart_declared)}
+<h2>Declarations by endpoint category</h2>
+<p>Endpoints are grouped within their category and never ranked across categories.</p>
+{tables or "<p>No endpoints were listed in this build.</p>"}
+"""
+    return Page(
+        path=IG_READINESS_PATH,
+        title="FHIR implementation guide readiness matrix",
+        description=(
+            f"Declared support across {len(cards)} public FHIR endpoints for Da Vinci Drug "
+            "Formulary, PAS, PDex, CRD, DTR, CARIN Blue Button, and FHIR Bulk Data Access."
+        ),
+        body=body,
+        priority="0.6",
+    )
+
+
 def page(
     cards: Sequence[Scorecard],
     declared: Mapping[str, CapabilityFacts],
@@ -442,7 +880,19 @@ def page(
             "document that was not retrieved, or arrived and could not be read, is counted in "
             "its own column and is never read as a field the publisher left out.</p>"
             f"{_summary_table(built)}"
-            "<h2>Each endpoint</h2>"
+            "<h2>Declared implementation guides, counted</h2>"
+            "<p>How many payer-side endpoints declare canonical URLs, operations, or SMART "
+            "Backend Services scopes for each healthcare implementation guide track, with "
+            "unretrieved and unreadable documents kept apart. "
+            '<a href="/ig-readiness/">Open the full implementation guide readiness matrix.</a></p>'
+            + _ig_summary_table(
+                cards,
+                declared,
+                smart_declared,
+                kinds=PAYER_KINDS,
+                population_label="payer-side",
+            )
+            + "<h2>Each endpoint</h2>"
             + "".join(_endpoint_table(kind, by_kind[kind]) for kind in PAYER_KINDS if by_kind[kind])
             + "<h2>By the software the CapabilityStatement names</h2>"
             "<p>This is what each document says, not who operates the server. A multi-tenant "

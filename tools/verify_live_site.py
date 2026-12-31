@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when fhir.chelseakr.com stops being the site this repository publishes.
+"""Fail when chelseakr.github.io/fhir-scorecard stops being the site this repository publishes.
 
 grade-and-publish runs `audit-site` on the local `site/` directory before the
 upload, and the deploy job returns. After that nothing has ever looked at the
@@ -131,9 +131,9 @@ from fhir_scorecard import published as published_module  # noqa: E402
 from fhir_scorecard import site as site_module  # noqa: E402
 from fhir_scorecard.registry import Endpoint, load_registry  # noqa: E402
 
-# The origin the publish stamps into every canonical, and the one that serves the
-# site: https://chelseakr.github.io/fhir-scorecard/ answers 301 to here.
-LIVE_URL = "https://fhir.chelseakr.com/"
+# The GitHub Pages origin the publish stamps into every canonical, and the one that serves
+# the public observatory directly.
+LIVE_URL = "https://chelseakr.github.io/fhir-scorecard/"
 
 ASSETS = REPO / "src" / "fhir_scorecard" / "assets"
 REGISTRY = REPO / "data" / "registry.json"

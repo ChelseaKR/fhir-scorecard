@@ -82,4 +82,4 @@ jobs:
           python-version: "3.12"
 
       - name: Compare the live site with this checkout's committed inputs
-        run: python3 tools/verify_live_site.py
+        run: python3 tools/verify_live_site.py --url "https://chelseakr.github.io/fhir-scorecard/"

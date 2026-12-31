@@ -22,7 +22,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://fhir.chelseakr.com/"
+Homepage = "https://chelseakr.github.io/fhir-scorecard/"
 Repository = "https://github.com/ChelseaKR/fhir-scorecard"
 Issues = "https://github.com/ChelseaKR/fhir-scorecard/issues"
 Changelog = "https://github.com/ChelseaKR/fhir-scorecard/blob/main/CHANGELOG.md"

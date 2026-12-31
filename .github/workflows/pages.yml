@@ -195,7 +195,7 @@ jobs:
             uv run python -m fhir_scorecard.cli grade \
               --registry data/registry.json \
               --out site \
-              --origin "https://fhir.chelseakr.com" \
+              --origin "https://chelseakr.github.io/fhir-scorecard" \
               "${recording[@]}" \
               --from-probes \
               --probes-in "${peers[@]}"
@@ -204,7 +204,7 @@ jobs:
             uv run python -m fhir_scorecard.cli grade \
               --registry data/registry.json \
               --out site \
-              --origin "https://fhir.chelseakr.com" \
+              --origin "https://chelseakr.github.io/fhir-scorecard" \
               "${recording[@]}" \
               --vantage "github-actions/ubuntu-latest"
           fi
@@ -221,7 +221,7 @@ jobs:
         # fails here is not published: the deploy job needs this one.
         run: >
           uv run python -m fhir_scorecard.cli audit-site site
-          --origin "https://fhir.chelseakr.com"
+          --origin "https://chelseakr.github.io/fhir-scorecard"
       - name: Persist drift and availability history
         # History is data this run observed, not source, and it lives on a branch of
         # its own. It used to be pushed straight to main, which could never work: main

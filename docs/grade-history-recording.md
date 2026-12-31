@@ -27,7 +27,7 @@ because each grades one vantage and must not write the record.
    Variables tab): name `GRADE_HISTORY_RECORDING`, value `true`. Or with the CLI,
    `gh variable set GRADE_HISTORY_RECORDING --body true`.
 3. After the next run, check that the `capability-history` branch has `grade-history.json` beside
-   `history.json`, and that `https://fhir.chelseakr.com/api/grade-history/` files exist for the
+   `history.json`, and that `https://chelseakr.github.io/fhir-scorecard/api/grade-history/` files exist for the
    endpoints graded. The record starts on that run's date and says nothing about earlier days.
 4. Revisit the sentences that say the record "has never retained a grade" (`/over-time/` and the
    README). They stay true of `data/history.json`, and ADR 0008 asks that they say a separate

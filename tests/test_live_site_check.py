@@ -239,9 +239,9 @@ def test_an_index_that_publishes_an_endpoint_the_csv_does_not_is_reported(
 @pytest.mark.parametrize(
     "url",
     [
-        "http://fhir.chelseakr.com/",
-        "https://fhir.chelseakr.com/?x=1",
-        "https://fhir.chelseakr.com/#a",
+        "http://chelseakr.github.io/fhir-scorecard/",
+        "https://chelseakr.github.io/fhir-scorecard/?x=1",
+        "https://chelseakr.github.io/fhir-scorecard/#a",
         "https:///",
     ],
 )
@@ -253,19 +253,23 @@ def test_an_origin_that_is_not_a_canonical_https_root_is_refused(url: str) -> No
 @pytest.mark.parametrize("timeout", [0.0, 0.9, 61.0])
 def test_a_timeout_outside_the_bounds_is_refused(timeout: float) -> None:
     with pytest.raises(TOOL.LiveSiteError):
-        TOOL.Origin("https://fhir.chelseakr.com/", timeout_seconds=timeout)
+        TOOL.Origin("https://chelseakr.github.io/fhir-scorecard/", timeout_seconds=timeout)
 
 
 @pytest.mark.parametrize("relative", ["/assets/site.css", "a?b=c", "a#b"])
 def test_a_relative_path_that_could_leave_the_origin_is_refused(relative: str) -> None:
-    origin = TOOL.Origin("https://fhir.chelseakr.com/", timeout_seconds=20.0)
+    origin = TOOL.Origin("https://chelseakr.github.io/fhir-scorecard/", timeout_seconds=20.0)
     with pytest.raises(TOOL.LiveSiteError):
         origin.target(relative, "nonce")
 
 
 def test_a_nonce_is_carried_on_every_request_so_a_cache_cannot_answer_for_the_origin() -> None:
-    origin = TOOL.Origin("https://fhir.chelseakr.com/", timeout_seconds=20.0)
-    assert origin.target("dataset.csv", "abc123") == "/dataset.csv?live-integrity=abc123"
+    origin = TOOL.Origin("https://chelseakr.github.io/fhir-scorecard/", timeout_seconds=20.0)
+    assert (
+        origin.target("dataset.csv", "abc123")
+        == "/fhir-scorecard/dataset.csv?live-integrity=abc123"
+    )
+    assert origin.target("", "abc123") == "/fhir-scorecard/?live-integrity=abc123"
 
 
 def test_a_stale_publish_is_reported_and_a_recent_one_is_not() -> None:

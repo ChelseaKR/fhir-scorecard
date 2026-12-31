@@ -165,10 +165,12 @@ def test_render_report_never_invents_a_letter_for_not_observed() -> None:
 def test_render_report_has_no_leftover_root_relative_links() -> None:
     """Every internal href/src must be absolutized: this file is meant to open with no site
     behind it, and a root-relative link in a local file resolves against the local filesystem."""
-    html = bundle_report.render_report(_scorecard(), origin="https://fhir.chelseakr.com")
+    html = bundle_report.render_report(
+        _scorecard(), origin="https://chelseakr.github.io/fhir-scorecard"
+    )
     assert 'href="/' not in html
     assert 'src="/' not in html
-    assert "https://fhir.chelseakr.com/how-we-grade/" in html
+    assert "https://chelseakr.github.io/fhir-scorecard/how-we-grade/" in html
 
 
 def test_render_report_is_grounded_in_the_input_not_hardcoded() -> None:

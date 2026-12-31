@@ -204,6 +204,7 @@ def write_dataset(
     feeds: Sequence[str] = (),
     declarations: Sequence[str] = (),
     app_to_server: Mapping[str, Mapping[str, object]] | None = None,
+    ig_readiness: Mapping[str, Mapping[str, object]] | None = None,
     grades: GradeHistory | None = None,
 ) -> None:
     """Write dataset.csv, its schema, and a static per-endpoint JSON API.
@@ -311,6 +312,8 @@ def write_dataset(
         # where the build kept the facts it was built from.
         if app_to_server is not None and card.endpoint_id in app_to_server:
             payload["app_to_server"] = dict(app_to_server[card.endpoint_id])
+        if ig_readiness is not None and card.endpoint_id in ig_readiness:
+            payload["ig_readiness"] = dict(ig_readiness[card.endpoint_id])
         if grades is not None and card.endpoint_id in grades.changes:
             payload["grade_change"] = grades.changes[card.endpoint_id].as_json()
         (api_dir / f"{card.endpoint_id}.json").write_text(

@@ -223,7 +223,7 @@ def test_a_canonical_pointing_at_the_wrong_origin_is_caught(site: Path) -> None:
     """The live regression this rule exists for: the day the custom domain started serving,
     internal addresses still named the project-page host. A canonical is the one address a
     search engine is told to keep, so it gets its own assertion."""
-    assert "CANONICAL_MISMATCH" in _codes(site, "https://chelseakr.github.io/fhir-scorecard")
+    assert "CANONICAL_MISMATCH" in _codes(site, "https://elsewhere.test")
 
 
 def test_structured_data_that_does_not_parse_is_caught(site: Path) -> None:
@@ -264,7 +264,10 @@ def test_structured_data_that_is_not_an_object_is_caught(site: Path) -> None:
 def test_a_link_to_a_path_the_build_never_wrote_is_caught(site: Path) -> None:
     page = site / "payers" / "index.html"
     text = page.read_text(encoding="utf-8")
-    page.write_text(text.replace('href="/claim/"', 'href="/claim-form/"'), encoding="utf-8")
+    page.write_text(
+        text.replace('href="/fhir-scorecard/claim/"', 'href="/fhir-scorecard/claim-form/"'),
+        encoding="utf-8",
+    )
     assert "INTERNAL_LINK_UNBUILT" in _codes(site)
 
 
@@ -391,7 +394,9 @@ def _add_page(site: Path, path: str, body: str) -> None:
     )
     home = site / "index.html"
     home.write_text(
-        home.read_text(encoding="utf-8").replace("</body>", f'<a href="/{path}/">extra</a></body>'),
+        home.read_text(encoding="utf-8").replace(
+            "</body>", f'<a href="/fhir-scorecard/{path}/">extra</a></body>'
+        ),
         encoding="utf-8",
     )
     sitemap = site / "sitemap.xml"
@@ -781,7 +786,8 @@ def test_a_page_pointing_autodiscovery_at_something_that_is_not_a_feed_is_caught
     page = site / "endpoint" / "cms-blue-button-2" / "index.html"
     page.write_text(
         page.read_text(encoding="utf-8").replace(
-            'href="/endpoint/cms-blue-button-2/feed.xml"', 'href="/dataset.csv"'
+            'href="/fhir-scorecard/endpoint/cms-blue-button-2/feed.xml"',
+            'href="/fhir-scorecard/dataset.csv"',
         ),
         encoding="utf-8",
     )

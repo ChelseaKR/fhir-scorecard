@@ -628,7 +628,7 @@ def test_each_endpoint_page_links_its_report_and_the_link_resolves(built: Path) 
     """
     for endpoint_id in _endpoint_ids():
         page = (built / "endpoint" / endpoint_id / "index.html").read_text(encoding="utf-8")
-        assert f'href="/endpoint/{endpoint_id}/report/"' in page
+        assert f'href="/fhir-scorecard/endpoint/{endpoint_id}/report/"' in page
         # The literal the link names, not the path the generator computes: the point is that
         # the two agree, and reading both from one function cannot show that.
         assert (built / "endpoint" / endpoint_id / "report" / "index.html").is_file()

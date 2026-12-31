@@ -252,7 +252,7 @@ def test_the_archive_pages_satisfy_the_contract_the_accessibility_rules_and_the_
 
 def test_an_endpoint_page_links_its_own_record(site: Path) -> None:
     page = (site / "endpoint" / "cms-blue-button-2" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/history/cms-blue-button-2/"' in page
+    assert 'href="/fhir-scorecard/history/cms-blue-button-2/"' in page
 
 
 def test_the_json_record_matches_the_page_it_accompanies(site: Path) -> None:

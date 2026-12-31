@@ -165,7 +165,7 @@ def _absolute_links(markup: str, origin: str) -> str:
 
     ``entity_report.report_page`` links to ``/how-we-grade/#<code>``, ``/claim/``,
     ``/history/<id>/``, and its own breadcrumb, because it renders a page that lives *on*
-    fhir.chelseakr.com. This file does not: it is meant to be opened with no network in the
+    the public observatory. This file does not: it is meant to be opened with no network in the
     room, and a root-relative link inside a local file resolves against the local filesystem,
     not against the site. Reuses the exact substitution ``site._shell`` already applies for the
     analogous problem (a site served under a path prefix), so "make an internal link absolute"
@@ -322,7 +322,7 @@ def render_report(
     <footer class="report-foot">
       <p>{produced} Every finding cites the FHIR R4 or SMART App Launch spec passage behind it.
       Purchase buys no influence over grades, methodology, or which endpoints are listed; the
-      content above is the same page fhir.chelseakr.com publishes for this endpoint, generated
+      content above is the same page chelseakr.github.io/fhir-scorecard publishes for this endpoint, generated
       here rather than fetched, so this file works with no network in the room.
       Report generated {html.escape(when.strftime("%Y-%m-%d %H:%M UTC"))}.</p>
     </footer>

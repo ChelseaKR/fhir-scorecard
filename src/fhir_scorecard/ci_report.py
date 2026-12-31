@@ -32,7 +32,7 @@ from fhir_scorecard.grading import NOT_OBSERVED, DimensionScore, Finding, Scorec
 from fhir_scorecard.operator import OperatorEndpoint
 
 #: Where a reader can find out what this tool measures. SARIF requires an absolute URI here.
-_INFORMATION_URI = "https://fhir.chelseakr.com/"
+_INFORMATION_URI = "https://chelseakr.github.io/fhir-scorecard/"
 
 #: The SARIF value for a check that ran and passed. `none` is a real level in the 2.1.0 enum,
 #: and it is the honest one: a passing check is not a problem a dashboard should raise.

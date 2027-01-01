@@ -94,7 +94,7 @@ from fhir_scorecard.operator import (
     OperatorRegistryError,
     load_operator_registry,
 )
-from fhir_scorecard.over_time import page as over_time_page
+from fhir_scorecard.over_time import pages_for as over_time_pages
 from fhir_scorecard.platforms import PLATFORMS_API_PATH, platforms_json, platforms_page
 from fhir_scorecard.published import audit_published_grades
 from fhir_scorecard.readiness import ig_block_html, ig_block_json, ig_matrix_page
@@ -2261,7 +2261,7 @@ def _write_site(
     archive = records(history or {}, scorecards)
     pages.append(index_page(archive, origin, mode_of(history or {})))
     pages.append(availability_page(archive, origin))
-    pages.append(over_time_page(archive, origin, grades=grades))
+    pages.extend(over_time_pages(archive, origin, grades=grades))
     pages.extend(_optional_pages(coverage, sbe_coverage, us_map_pg))
     pages.extend(record_page(record, origin) for record in archive)
     cards_by_id = {card.endpoint_id: card for card in scorecards}

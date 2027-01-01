@@ -40,9 +40,19 @@ from fhir_scorecard.conditions import CONDITION_HEADINGS, CONDITION_NOT_OBSERVED
 from fhir_scorecard.grade_history import Published as GradeHistory
 from fhir_scorecard.grading import NOT_OBSERVED
 from fhir_scorecard.site import Page, json_ld
+from fhir_scorecard.weight import MAX_PAGE_BYTES
 
 #: Site path of the report.
 OVER_TIME_PATH = "over-time"
+
+#: Bytes of monthly section HTML (plus the grade-movement ledger on page 1) one page may carry.
+#: Derived from ``weight.MAX_PAGE_BYTES`` just like ``matrix.TABLE_BYTE_BUDGET`` so the site shell,
+#: intro, summary, and page list always fit comfortably inside ``MAX_PAGE_BYTES``.
+MONTH_BYTE_BUDGET = MAX_PAGE_BYTES * 5 // 8
+
+#: Ceiling on one month's itemized declaration-change list before per-event field lists collapse to
+#: field-change counts (full diffs remain on ``/history/<id>/``).
+CHANGE_BYTE_CEILING = MONTH_BYTE_BUDGET // 2
 
 
 @dataclass(frozen=True)
@@ -189,25 +199,39 @@ def _list_or_sentence(names: tuple[str, ...], nothing: str) -> str:
     return f"<ul>{items}</ul>"
 
 
-def _changes_block(section: MonthlySection) -> str:
+def _changes_block(section: MonthlySection, *, counted: bool = False) -> str:
     if not section.changes:
         return (
             "<p>No endpoint changed what it declares this month. That is a result, not a gap: "
             "a stable conformance document is the ordinary case and this report says so rather "
             "than printing an empty table.</p>"
         )
-    items = "".join(
-        f"<li><strong>{html.escape(date)}</strong> {html.escape(name)}"
-        + (
-            "<ul>"
-            + "".join(f"<li><code>{html.escape(one)}</code></li>" for one in detail)
-            + "</ul>"
-            if detail
-            else ": recorded with no detail on the record"
+    if counted:
+        items = "".join(
+            f"<li><strong>{html.escape(date)}</strong> {html.escape(name)}"
+            + (
+                f": {len(detail)} declared field "
+                f"{'change' if len(detail) == 1 else 'changes'} "
+                "(every field diff is on the endpoint's observation record)"
+                if detail
+                else ": recorded with no detail on the record"
+            )
+            + "</li>"
+            for date, name, detail in section.changes
         )
-        + "</li>"
-        for date, name, detail in section.changes
-    )
+    else:
+        items = "".join(
+            f"<li><strong>{html.escape(date)}</strong> {html.escape(name)}"
+            + (
+                "<ul>"
+                + "".join(f"<li><code>{html.escape(one)}</code></li>" for one in detail)
+                + "</ul>"
+                if detail
+                else ": recorded with no detail on the record"
+            )
+            + "</li>"
+            for date, name, detail in section.changes
+        )
     return (
         f"<p>{len(section.changes)} recorded "
         f"{'change' if len(section.changes) == 1 else 'changes'} to what an endpoint "
@@ -277,7 +301,10 @@ def _condition_moves_block(section: MonthlySection) -> str:
     )
 
 
-def _section_html(section: MonthlySection) -> str:
+def _section_html(section: MonthlySection, *, bounded: bool = False) -> str:
+    changes_html = _changes_block(section, counted=False)
+    if bounded and len(changes_html.encode("utf-8")) > CHANGE_BYTE_CEILING:
+        changes_html = _changes_block(section, counted=True)
     return f"""
 <h3>{html.escape(section.month)}</h3>
 <p>{section.observations} endpoints were observed at least once this month.
@@ -294,7 +321,7 @@ was not observed at all this month, which is a fact about this project's runs.</
         )
     }
 <h4>Changed what it declares</h4>
-{_changes_block(section)}
+{changes_html}
 {_returns_block(section)}
 <h4>Moved from one condition to another</h4>
 {_condition_moves_block(section)}
@@ -382,9 +409,65 @@ def _grade_ledger_section(records: list[Record], grades: GradeHistory | None) ->
     )
 
 
-def page(records: list[Record], origin: str, grades: GradeHistory | None = None) -> Page:
-    """The conformance-over-time report for the whole recorded window."""
-    built = sections(records)
+def page_path(number: int = 1) -> str:
+    """Site-relative directory of one page of the conformance-over-time report."""
+    return OVER_TIME_PATH if number == 1 else f"{OVER_TIME_PATH}/{number}"
+
+
+def _month_span(chunk: tuple[tuple[MonthlySection, str], ...]) -> str:
+    first = chunk[0][0].month
+    last = chunk[-1][0].month
+    return first if first == last else f"{first} to {last}"
+
+
+def _page_list(
+    chunks: tuple[tuple[tuple[MonthlySection, str], ...], ...],
+    current: int,
+) -> str:
+    items = []
+    for number, chunk in enumerate(chunks, start=1):
+        text = f"Page {number}: {html.escape(_month_span(chunk))}"
+        if number == current:
+            items.append(f'<li><span aria-current="page">{text}</span></li>')
+        else:
+            items.append(f'<li><a href="/{page_path(number)}/">{text}</a></li>')
+    return (
+        '<nav aria-label="Pages of this report"><ul class="usa-list">'
+        + "".join(items)
+        + "</ul></nav>"
+    )
+
+
+def _paginate_sections(
+    built: list[MonthlySection],
+    *,
+    first_page_overhead: int = 0,
+    budget: int = MONTH_BYTE_BUDGET,
+) -> tuple[tuple[tuple[MonthlySection, str], ...], ...]:
+    """Split rendered monthly sections between calendar months so each page fits ``budget``."""
+    chunks: list[list[tuple[MonthlySection, str]]] = [[]]
+    size = min(first_page_overhead, max(budget - 1, 0))
+    for section in built:
+        rendered = _section_html(section, bounded=True)
+        width = len(rendered.encode("utf-8"))
+        if chunks[-1] and size + width > budget:
+            chunks.append([])
+            size = 0
+        chunks[-1].append((section, rendered))
+        size += width
+    return tuple(tuple(chunk) for chunk in chunks if chunk)
+
+
+def _render_report_page(
+    records: list[Record],
+    built: list[MonthlySection],
+    origin: str,
+    *,
+    grade_html: str,
+    body_sections: str,
+    chunks: tuple[tuple[tuple[MonthlySection, str], ...], ...] = (),
+    number: int = 1,
+) -> Page:
     tally: Counter[str] = Counter()
     for section in built:
         tally["changes"] += len(section.changes)
@@ -395,7 +478,6 @@ def page(records: list[Record], origin: str, grades: GradeHistory | None = None)
             "<p>The observation record holds no observations, so there is no window to report "
             "over. This page fills in as the record accumulates.</p>"
         )
-        body_sections = ""
     else:
         summary = (
             f"<p>{len(records)} endpoints, {len(built)} "
@@ -405,7 +487,18 @@ def page(records: list[Record], origin: str, grades: GradeHistory | None = None)
             f"recorded {'return' if tally['returns'] == 1 else 'returns'}.</p>"
             + _what_the_window_leaves_out(records, built)
         )
-        body_sections = "".join(_section_html(section) for section in built)
+    paginated = len(chunks) > 1
+    where = (
+        f"<p>Page {number} of {len(chunks)}, covering "
+        f"{html.escape(_month_span(chunks[number - 1]))} of the {html.escape(window)} record. "
+        "Pages are split between calendar months and never inside one.</p>"
+        if paginated
+        else ""
+    )
+    nav_html = _page_list(chunks, number) if paginated else ""
+    current_path = page_path(number)
+    suffix = f", page {number} of {len(chunks)}" if paginated else ""
+    span_desc = f" ({_month_span(chunks[number - 1])})" if paginated else ""
     body = f"""
 <nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
 <li class="usa-breadcrumb__list-item">
@@ -418,6 +511,8 @@ def page(records: list[Record], origin: str, grades: GradeHistory | None = None)
 <p class="lede">Covering {html.escape(window)}. Every figure below is computed from the
 observation record on each publish; none of it is stored, and none of it is written by hand.</p>
 {summary}
+{where}
+{nav_html}
 <div class="usa-alert usa-alert--info usa-alert--slim"><div class="usa-alert__body">
 <p class="usa-alert__text"><strong>This report does not say whether grades moved.</strong> The
 observation record retains availability and a capability fingerprint; it has never retained a
@@ -425,9 +520,10 @@ grade, so no run can look up what an endpoint was graded last month. Deriving on
 fingerprint would be inventing a measurement nobody took. What is reported instead is what the
 record does hold: who was observed, who answered, and what changed in what they declare.</p>
 </div></div>
-{_grade_ledger_section(records, grades)}
+{grade_html}
 <h2>Month by month</h2>
 {body_sections}
+{nav_html}
 <h2>What a reader should take from this</h2>
 <p>Nothing here is a trend. A month is a window over one project's probing schedule, and a
 month with fewer observations is a month with fewer runs, not a month with less availability.
@@ -440,24 +536,81 @@ computation, and is deliberately not generated here.</p>
             {
                 "@context": "https://schema.org",
                 "@type": "Dataset",
-                "name": "Public FHIR endpoint conformance over time",
+                "name": f"Public FHIR endpoint conformance over time{suffix}",
                 "description": (
                     "Month-by-month record of which public FHIR endpoints were observed, which answered "
                     "every check, and which changed what they declare."
                 ),
-                "url": f"{origin}/{OVER_TIME_PATH}/",
+                "url": f"{origin}/{current_path}/",
                 "isAccessibleForFree": True,
             }
         )
     }
 """
     return Page(
-        path=OVER_TIME_PATH,
-        title="Conformance over time: what changed across the record",
+        path=current_path,
+        title=f"Conformance over time: what changed across the record{suffix}",
         description=(
-            f"Month-by-month conformance record covering {window}: who was observed, who "
-            "answered every check, and what changed in what they declare."
+            f"Month-by-month conformance record covering {window}{span_desc}: who was observed, "
+            "who answered every check, and what changed in what they declare."
         ),
         body=body,
-        priority="0.6",
+        priority="0.6" if number == 1 else "0.4",
     )
+
+
+def page(records: list[Record], origin: str, grades: GradeHistory | None = None) -> Page:
+    """Single-page conformance-over-time view for the whole recorded window."""
+    built = sections(records)
+    return _render_report_page(
+        records,
+        built,
+        origin,
+        grade_html=_grade_ledger_section(records, grades),
+        body_sections="".join(_section_html(section) for section in built),
+    )
+
+
+def pages_for(
+    records: list[Record],
+    origin: str,
+    grades: GradeHistory | None = None,
+    *,
+    budget: int = MONTH_BYTE_BUDGET,
+) -> list[Page]:
+    """Every page of the conformance-over-time report, split between months when needed.
+
+    Fits on one page whenever the rendered monthly sections (plus page 1's grade-movement
+    ledger) stay within ``budget``; splits cleanly between calendar months onto
+    ``/over-time/2/``, ``/over-time/3/``, ... once the rolling observation window outgrows a
+    single ``weight.MAX_PAGE_BYTES`` document.
+    """
+    built = sections(records)
+    grade_html = _grade_ledger_section(records, grades)
+    if not built:
+        return [
+            _render_report_page(
+                records,
+                built,
+                origin,
+                grade_html=grade_html,
+                body_sections="",
+            )
+        ]
+    chunks = _paginate_sections(
+        built,
+        first_page_overhead=len(grade_html.encode("utf-8")),
+        budget=budget,
+    )
+    return [
+        _render_report_page(
+            records,
+            built,
+            origin,
+            grade_html=grade_html if number == 1 else "",
+            body_sections="".join(rendered for _, rendered in chunk),
+            chunks=chunks,
+            number=number,
+        )
+        for number, chunk in enumerate(chunks, start=1)
+    ]

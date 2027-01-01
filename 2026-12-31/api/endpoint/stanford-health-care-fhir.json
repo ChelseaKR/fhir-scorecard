@@ -1,0 +1,290 @@
+{
+  "app_to_server": {
+    "answers": [
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares private_key_jwt client authentication at the token endpoint",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved .well-known/smart-configuration",
+        "key": "private_key_jwt",
+        "source": "SMART discovery: token_endpoint_auth_methods_supported"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares the client_credentials grant, which SMART Backend Services uses",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved .well-known/smart-configuration",
+        "key": "client_credentials",
+        "source": "SMART discovery: grant_types_supported"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares the client-confidential-asymmetric capability",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved .well-known/smart-configuration",
+        "key": "client_confidential_asymmetric",
+        "source": "SMART discovery: capabilities"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares system-level scopes",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved .well-known/smart-configuration",
+        "key": "system_scopes",
+        "source": "SMART discovery: scopes_supported"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares an export operation",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "export_operation",
+        "source": "CapabilityStatement: rest.operation and rest.resource.operation"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Instantiates the Bulk Data Access implementation guide",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "bulk_data_guide",
+        "source": "CapabilityStatement: instantiates"
+      }
+    ],
+    "note": "What the endpoint's own documents declare about app-to-server access, observed on this run. Nothing here was requested or exercised, and none of it is graded."
+  },
+  "dimensions": [
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/R4/http.html",
+          "code": "R1",
+          "max_points": 0,
+          "message": "/metadata not reached from any of the 1 vantages tried, all on one network (davis-ca), so this run cannot separate an endpoint that is down from one that does not answer this network: TLS certificate verification failed (unable to get local issuer certificate); likely a vantage-local interception, not an endpoint fault (observed 2027-01-01)",
+          "observed": false,
+          "ok": false,
+          "points": 0,
+          "unanswered": true,
+          "withheld_points": 60
+        },
+        {
+          "citation": "https://hl7.org/fhir/R4/http.html",
+          "code": "R2",
+          "max_points": 0,
+          "message": "latency not measured: no vantage was answered (observed 2027-01-01)",
+          "observed": false,
+          "ok": false,
+          "points": 0,
+          "unanswered": true,
+          "withheld_points": 40
+        }
+      ],
+      "key": "reachability",
+      "score": null,
+      "title": "Reachability"
+    },
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+          "code": "NR",
+          "max_points": 0,
+          "message": "no CapabilityStatement was retrieved from any vantage on this run",
+          "observed": false,
+          "ok": false,
+          "points": 0,
+          "unanswered": false,
+          "withheld_points": 0
+        }
+      ],
+      "key": "transparency",
+      "score": null,
+      "title": "Capability transparency"
+    },
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/us/core/",
+          "code": "NR",
+          "max_points": 0,
+          "message": "no CapabilityStatement was retrieved from any vantage on this run",
+          "observed": false,
+          "ok": false,
+          "points": 0,
+          "unanswered": false,
+          "withheld_points": 0
+        }
+      ],
+      "key": "interop",
+      "score": null,
+      "title": "Interop readiness"
+    }
+  ],
+  "discovery_diagnostics": {
+    "answers": [
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "/metadata response carries Access-Control-Allow-Origin for browser SMART apps",
+        "citation": "https://hl7.org/fhir/R4/http.html",
+        "detail": "no vantage retrieved /metadata on this run",
+        "key": "metadata_cors",
+        "source": "FHIR R4 HTTP: Cross-Origin Resource Sharing (CORS)"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "/.well-known/smart-configuration response carries Access-Control-Allow-Origin",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved .well-known/smart-configuration",
+        "key": "smart_cors",
+        "source": "SMART App Launch: Conformance discovery"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "CapabilityStatement.rest.security.cors agrees with observed /metadata CORS headers",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "cors_declaration_agreement",
+        "source": "CapabilityStatement: rest.security.cors"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declared OAuth authorization and token URIs use HTTPS on public hosts",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no discovery document was retrieved on this run",
+        "key": "oauth_uri_hygiene",
+        "source": "SMART App Launch: authorization_endpoint and token_endpoint"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "CapabilityStatement oauth-uris extension agrees with SMART discovery endpoints",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "cross_document_oauth_agreement",
+        "source": "SMART App Launch & CapabilityStatement: rest.security"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "SMART discovery declares S256 (and excludes plain) in code_challenge_methods_supported",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "SMART discovery document was not retrieved on this run",
+        "key": "pkce_s256",
+        "source": "SMART App Launch: code_challenge_methods_supported (PKCE)"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "CapabilityStatement rest.resource.type names only valid FHIR R4 ResourceType codes",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "r4_resource_type_hygiene",
+        "source": "CapabilityStatement: rest.resource.type (Required ResourceType binding)"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "/metadata response carries Strict-Transport-Security (HSTS) with positive max-age",
+        "citation": "https://hl7.org/fhir/R4/http.html",
+        "detail": "no vantage retrieved /metadata on this run",
+        "key": "hsts_header",
+        "source": "FHIR R4 HTTP: Transport security (HTTPS)"
+      }
+    ],
+    "note": "Browser-launch CORS headers and cross-document OAuth consistency, observed from the two public discovery responses with zero extra requests. None of this is exercised or graded."
+  },
+  "drift_alternations": [],
+  "drift_events": [],
+  "endpoint": {
+    "availability": "answered 0 of 1 checks so far; availability is reported once 14 observations exist",
+    "base_url": "https://sfd.stanfordmed.org/FHIR/api/FHIR/R4",
+    "endpoint_id": "stanford-health-care-fhir",
+    "expects_fhir": "r4",
+    "failure_kinds": [
+      "tls"
+    ],
+    "grade": "not observed",
+    "interop_score": "",
+    "kind": "provider",
+    "last_answered": "",
+    "name": "Stanford Health Care FHIR API",
+    "observed_since": "",
+    "reachability_score": "",
+    "reachable": "false",
+    "reverified_date": "",
+    "transparency_score": "",
+    "vantages_reached": 0,
+    "vantages_reporting": 1,
+    "verification_basis": "live_capability",
+    "verified_date": "2026-10-19",
+    "verified_method": "live CapabilityStatement fetch (FHIR 4.0.1, 59 resource types, software 'Epic'); attribution rests on the document itself: its implementation.description reads 'Stanford Health Care and Stanford Medicine Partners FHIR Server', which names the organization. The base URL was taken from Epic's public list of R4 endpoints, which supplied the address and is not the basis for naming the organization. The SMART configuration also answered HTTP 200; robots.txt on the host returned HTTP 404 with no rules."
+  },
+  "generated_at": "2027-01-01 01:07 UTC",
+  "ig_readiness": {
+    "note": "What the endpoint's public CapabilityStatement and SMART discovery document declare about high-value healthcare implementation guides, observed on this run. Nothing here was exercised, and none of it changes any grade, score, or weight.",
+    "tracks": [
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "davinci_drug_formulary",
+        "short_label": "Drug Formulary",
+        "state": "not_retrieved",
+        "state_text": "not retrieved on this run",
+        "title": "Da Vinci PDex US Drug Formulary",
+        "where": "CapabilityStatement conformance elements and InsurancePlan or MedicationKnowledge profiles"
+      },
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "davinci_pas_pdex",
+        "short_label": "PAS / PDex / CRD / DTR",
+        "state": "not_retrieved",
+        "state_text": "not retrieved on this run",
+        "title": "Da Vinci Prior Authorization and Payer Data Exchange (PAS, PDex, CRD, DTR)",
+        "where": "CapabilityStatement conformance elements and PAS, PDex, or DTR operations"
+      },
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "carin_bb",
+        "short_label": "CARIN Blue Button",
+        "state": "not_retrieved",
+        "state_text": "not retrieved on this run",
+        "title": "CARIN Consumer Directed Payer Data Exchange (Blue Button)",
+        "where": "CapabilityStatement conformance elements (carin-bb and C4BB profiles)"
+      },
+      {
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no vantage retrieved the CapabilityStatement",
+        "key": "bulk_data",
+        "short_label": "Bulk Data ($export)",
+        "state": "not_retrieved",
+        "state_text": "not retrieved on this run",
+        "title": "FHIR Bulk Data Access and SMART Backend Services",
+        "where": "CapabilityStatement instantiates, implementationGuide, or $export, and SMART system/ scopes"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "vantage": "reconciled from davis-ca/residential",
+  "vantages": [
+    {
+      "elapsed_ms": null,
+      "error": "TLS certificate verification failed (unable to get local issuer certificate); likely a vantage-local interception, not an endpoint fault",
+      "failure_kind": "tls",
+      "network": "davis-ca",
+      "reachable": false,
+      "status": null,
+      "vantage": "davis-ca/residential"
+    }
+  ]
+}

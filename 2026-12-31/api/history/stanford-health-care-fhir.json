@@ -1,0 +1,31 @@
+{
+  "answered_estimate": {
+    "code": "below_suppression_threshold",
+    "denominator": 1,
+    "outcome": "refused",
+    "reason": "the denominator is below the threshold this caller stated, at which an interval is wide enough that a percentage would say less than the counts do",
+    "suppressed": true,
+    "threshold": 14
+  },
+  "answered_percent": null,
+  "declaration_changes": [],
+  "declaration_returns": [],
+  "endpoint_id": "stanford-health-care-fhir",
+  "first_seen": "2027-01-01",
+  "generated_at": "2027-01-01 01:07 UTC",
+  "last_seen": null,
+  "minimum_observations_to_report": 14,
+  "name": "Stanford Health Care FHIR API",
+  "observations": [
+    {
+      "answered": false,
+      "condition": "no_answer",
+      "date": "2027-01-01",
+      "failure_kinds": [
+        "tls"
+      ]
+    }
+  ],
+  "observations_answered": 0,
+  "observations_recorded": 1
+}

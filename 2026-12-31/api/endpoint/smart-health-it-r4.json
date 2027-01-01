@@ -1,0 +1,343 @@
+{
+  "app_to_server": {
+    "answers": [
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares private_key_jwt client authentication at the token endpoint",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "the SMART discovery document was requested and not served on this run",
+        "key": "private_key_jwt",
+        "source": "SMART discovery: token_endpoint_auth_methods_supported"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares the client_credentials grant, which SMART Backend Services uses",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "the SMART discovery document was requested and not served on this run",
+        "key": "client_credentials",
+        "source": "SMART discovery: grant_types_supported"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares the client-confidential-asymmetric capability",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "the SMART discovery document was requested and not served on this run",
+        "key": "client_confidential_asymmetric",
+        "source": "SMART discovery: capabilities"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "Declares system-level scopes",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "the SMART discovery document was requested and not served on this run",
+        "key": "system_scopes",
+        "source": "SMART discovery: scopes_supported"
+      },
+      {
+        "answer": "not_listed",
+        "answer_text": "not listed",
+        "asks": "Declares an export operation",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "1188 operations are declared and none is named export",
+        "key": "export_operation",
+        "source": "CapabilityStatement: rest.operation and rest.resource.operation"
+      },
+      {
+        "answer": "not_listed",
+        "answer_text": "not listed",
+        "asks": "Instantiates the Bulk Data Access implementation guide",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "0 canonicals are instantiated and none is Bulk Data's",
+        "key": "bulk_data_guide",
+        "source": "CapabilityStatement: instantiates"
+      }
+    ],
+    "note": "What the endpoint's own documents declare about app-to-server access, observed on this run. Nothing here was requested or exercised, and none of it is graded."
+  },
+  "dimensions": [
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/R4/http.html",
+          "code": "R1",
+          "max_points": 60,
+          "message": "/metadata answers with HTTP 2xx over HTTPS: reachable from davis-ca/residential",
+          "observed": true,
+          "ok": true,
+          "points": 60,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/R4/http.html",
+          "code": "R2",
+          "max_points": 40,
+          "message": "/metadata responded in 789 ms (single vantage point: davis-ca/residential)",
+          "observed": true,
+          "ok": true,
+          "points": 40,
+          "unanswered": false,
+          "withheld_points": 0
+        }
+      ],
+      "key": "reachability",
+      "score": 100,
+      "title": "Reachability"
+    },
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+          "code": "T1",
+          "max_points": 30,
+          "message": "fhirVersion declared: '4.0.0' (expected 4.x)",
+          "observed": true,
+          "ok": true,
+          "points": 30,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+          "code": "T2",
+          "max_points": 20,
+          "message": "software name and version declared",
+          "observed": true,
+          "ok": true,
+          "points": 20,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+          "code": "T3",
+          "max_points": 25,
+          "message": "146 resource types declared",
+          "observed": true,
+          "ok": true,
+          "points": 25,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+          "code": "T4",
+          "max_points": 25,
+          "message": "146/146 declared resources document their interactions",
+          "observed": true,
+          "ok": true,
+          "points": 25,
+          "unanswered": false,
+          "withheld_points": 0
+        }
+      ],
+      "key": "transparency",
+      "score": 100,
+      "title": "Capability transparency"
+    },
+    {
+      "findings": [
+        {
+          "citation": "https://hl7.org/fhir/us/core/",
+          "code": "I1",
+          "max_points": 40,
+          "message": "146 profile canonical(s) declared in rest.resource.profile, none of them US Core, CARIN, or Da Vinci; also checked rest.resource.supportedProfile, instantiates, imports, meta.profile",
+          "observed": true,
+          "ok": false,
+          "points": 0,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+          "code": "I2",
+          "max_points": 35,
+          "message": "SMART .well-known/smart-configuration absent or incomplete",
+          "observed": true,
+          "ok": false,
+          "points": 0,
+          "unanswered": false,
+          "withheld_points": 0
+        },
+        {
+          "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+          "code": "I3",
+          "max_points": 25,
+          "message": "no OAuth security service declared",
+          "observed": true,
+          "ok": false,
+          "points": 0,
+          "unanswered": false,
+          "withheld_points": 0
+        }
+      ],
+      "key": "interop",
+      "score": 0,
+      "title": "Interop readiness"
+    }
+  ],
+  "discovery_diagnostics": {
+    "answers": [
+      {
+        "answer": "not_present",
+        "answer_text": "header not present",
+        "asks": "/metadata response carries Access-Control-Allow-Origin for browser SMART apps",
+        "citation": "https://hl7.org/fhir/R4/http.html",
+        "detail": "response omitted Access-Control-Allow-Origin when sent an Origin header",
+        "key": "metadata_cors",
+        "source": "FHIR R4 HTTP: Cross-Origin Resource Sharing (CORS)"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "/.well-known/smart-configuration response carries Access-Control-Allow-Origin",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "the SMART discovery document was requested and not served on this run",
+        "key": "smart_cors",
+        "source": "SMART App Launch: Conformance discovery"
+      },
+      {
+        "answer": "mismatch",
+        "answer_text": "contradiction or spec mismatch",
+        "asks": "CapabilityStatement.rest.security.cors agrees with observed /metadata CORS headers",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "rest.security.cors declares true, but /metadata sent no usable Access-Control-Allow-Origin header",
+        "key": "cors_declaration_agreement",
+        "source": "CapabilityStatement: rest.security.cors"
+      },
+      {
+        "answer": "field_absent",
+        "answer_text": "optional declaration absent",
+        "asks": "Declared OAuth authorization and token URIs use HTTPS on public hosts",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "neither discovery document declares an OAuth authorize or token URI",
+        "key": "oauth_uri_hygiene",
+        "source": "SMART App Launch: authorization_endpoint and token_endpoint"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "CapabilityStatement oauth-uris extension agrees with SMART discovery endpoints",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "SMART discovery was not served and CapabilityStatement has no oauth-uris",
+        "key": "cross_document_oauth_agreement",
+        "source": "SMART App Launch & CapabilityStatement: rest.security"
+      },
+      {
+        "answer": "not_retrieved",
+        "answer_text": "not retrieved on this run",
+        "asks": "SMART discovery declares S256 (and excludes plain) in code_challenge_methods_supported",
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "SMART discovery document was not retrieved on this run",
+        "key": "pkce_s256",
+        "source": "SMART App Launch: code_challenge_methods_supported (PKCE)"
+      },
+      {
+        "answer": "verified",
+        "answer_text": "verified",
+        "asks": "CapabilityStatement rest.resource.type names only valid FHIR R4 ResourceType codes",
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "all 146 distinct rest.resource.type code(s) match FHIR 4.0.0 ResourceType",
+        "key": "r4_resource_type_hygiene",
+        "source": "CapabilityStatement: rest.resource.type (Required ResourceType binding)"
+      },
+      {
+        "answer": "verified",
+        "answer_text": "verified",
+        "asks": "/metadata response carries Strict-Transport-Security (HSTS) with positive max-age",
+        "citation": "https://hl7.org/fhir/R4/http.html",
+        "detail": "Strict-Transport-Security: 'max-age=31536000 ; includeSubDomains'",
+        "key": "hsts_header",
+        "source": "FHIR R4 HTTP: Transport security (HTTPS)"
+      }
+    ],
+    "note": "Browser-launch CORS headers and cross-document OAuth consistency, observed from the two public discovery responses with zero extra requests. None of this is exercised or graded."
+  },
+  "drift_alternations": [],
+  "drift_events": [],
+  "endpoint": {
+    "availability": "answered 1 of 1 checks so far; availability is reported once 14 observations exist",
+    "base_url": "https://r4.smarthealthit.org",
+    "endpoint_id": "smart-health-it-r4",
+    "expects_fhir": "r4",
+    "failure_kinds": [],
+    "grade": "C",
+    "interop_score": 0,
+    "kind": "reference",
+    "last_answered": "2027-01-01",
+    "name": "SMART Health IT open sandbox (R4)",
+    "observed_since": "2027-01-01",
+    "reachability_score": 100,
+    "reachable": "true",
+    "reverified_date": "2026-08-19",
+    "transparency_score": 100,
+    "vantages_reached": 1,
+    "vantages_reporting": 1,
+    "verification_basis": "live_capability",
+    "verified_date": "2026-08-04",
+    "verified_method": "live CapabilityStatement fetch; publisher confirmed as SMART Health IT sandbox"
+  },
+  "generated_at": "2027-01-01 01:07 UTC",
+  "ig_readiness": {
+    "note": "What the endpoint's public CapabilityStatement and SMART discovery document declare about high-value healthcare implementation guides, observed on this run. Nothing here was exercised, and none of it changes any grade, score, or weight.",
+    "tracks": [
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no Da Vinci Drug Formulary canonical declared in conformance elements",
+        "key": "davinci_drug_formulary",
+        "short_label": "Drug Formulary",
+        "state": "not_listed",
+        "state_text": "not listed",
+        "title": "Da Vinci PDex US Drug Formulary",
+        "where": "CapabilityStatement conformance elements and InsurancePlan or MedicationKnowledge profiles"
+      },
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no Da Vinci PAS, PDex, CRD, or DTR canonical or operation declared",
+        "key": "davinci_pas_pdex",
+        "short_label": "PAS / PDex / CRD / DTR",
+        "state": "not_listed",
+        "state_text": "not listed",
+        "title": "Da Vinci Prior Authorization and Payer Data Exchange (PAS, PDex, CRD, DTR)",
+        "where": "CapabilityStatement conformance elements and PAS, PDex, or DTR operations"
+      },
+      {
+        "citation": "https://hl7.org/fhir/R4/capabilitystatement.html",
+        "detail": "no CARIN Blue Button canonical declared in conformance elements",
+        "key": "carin_bb",
+        "short_label": "CARIN Blue Button",
+        "state": "not_listed",
+        "state_text": "not listed",
+        "title": "CARIN Consumer Directed Payer Data Exchange (Blue Button)",
+        "where": "CapabilityStatement conformance elements (carin-bb and C4BB profiles)"
+      },
+      {
+        "citation": "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "detail": "no Bulk Data canonical, $export operation, or SMART system/ scope declared",
+        "key": "bulk_data",
+        "short_label": "Bulk Data ($export)",
+        "state": "not_listed",
+        "state_text": "not listed",
+        "title": "FHIR Bulk Data Access and SMART Backend Services",
+        "where": "CapabilityStatement instantiates, implementationGuide, or $export, and SMART system/ scopes"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "vantage": "reconciled from davis-ca/residential",
+  "vantages": [
+    {
+      "elapsed_ms": 789,
+      "error": null,
+      "failure_kind": null,
+      "network": "davis-ca",
+      "reachable": true,
+      "status": 200,
+      "vantage": "davis-ca/residential"
+    }
+  ]
+}

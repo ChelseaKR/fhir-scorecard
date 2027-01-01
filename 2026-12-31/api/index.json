@@ -1,0 +1,1518 @@
+{
+  "schema_version": 2,
+  "generated_at": "2027-01-01 01:07 UTC",
+  "vantage": "reconciled from davis-ca/residential",
+  "feed": "https://chelseakr.github.io/fhir-scorecard/feed.xml",
+  "capabilities_schema": "https://chelseakr.github.io/fhir-scorecard/capabilities.schema.json",
+  "count": 150,
+  "endpoints_listed": 150,
+  "answered_on_this_run": 114,
+  "networks_reporting": [
+    "davis-ca"
+  ],
+  "network_splits_count": 0,
+  "dataset_csv": "https://chelseakr.github.io/fhir-scorecard/dataset.csv",
+  "schema": "https://chelseakr.github.io/fhir-scorecard/dataset.schema.json",
+  "endpoints": [
+    {
+      "endpoint_id": "22-health-patient-access",
+      "name": "22 Health (Community Care Plan) Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/22-health-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/22-health-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/22-health-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/22-health-patient-access.json"
+    },
+    {
+      "endpoint_id": "22-health-provider-directory",
+      "name": "22 Health (Community Care Plan) Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/22-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/22-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/22-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/22-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "aetna-demo",
+      "name": "Aetna Patient Access (public demo instance)",
+      "kind": "payer",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/aetna-demo.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/aetna-demo/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/aetna-demo/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/aetna-demo.json"
+    },
+    {
+      "endpoint_id": "ambetter-centene-provider-directory",
+      "name": "Centene Provider Directory API (Ambetter)",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ambetter-centene-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ambetter-centene-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ambetter-centene-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ambetter-centene-provider-directory.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-de-patient-access",
+      "name": "AmeriHealth Caritas Next (Delaware) Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-de-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-de-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-de-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-de-patient-access.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-de-provider-directory",
+      "name": "AmeriHealth Caritas Next (Delaware) Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-de-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-de-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-de-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-de-provider-directory.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-la-patient-access",
+      "name": "AmeriHealth Caritas Next Louisiana Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-la-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-la-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-la-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-la-patient-access.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-la-provider-directory",
+      "name": "AmeriHealth Caritas Next Louisiana Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-la-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-la-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-la-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-la-provider-directory.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-nc-patient-access",
+      "name": "AmeriHealth Caritas Next North Carolina Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-nc-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-nc-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-nc-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-nc-patient-access.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-nc-provider-directory",
+      "name": "AmeriHealth Caritas Next North Carolina Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-nc-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-nc-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-nc-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-nc-provider-directory.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-patient-access",
+      "name": "AmeriHealth Caritas Next (Florida) Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-patient-access.json"
+    },
+    {
+      "endpoint_id": "amerihealth-caritas-next-provider-directory",
+      "name": "AmeriHealth Caritas Next (Florida) Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/amerihealth-caritas-next-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/amerihealth-caritas-next-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/amerihealth-caritas-next-provider-directory.json"
+    },
+    {
+      "endpoint_id": "aspirus-patient-access",
+      "name": "Aspirus Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/aspirus-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/aspirus-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/aspirus-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/aspirus-patient-access.json"
+    },
+    {
+      "endpoint_id": "aspirus-provider-directory",
+      "name": "Aspirus Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/aspirus-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/aspirus-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/aspirus-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/aspirus-provider-directory.json"
+    },
+    {
+      "endpoint_id": "atrium-health-fhir",
+      "name": "Atrium Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/atrium-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/atrium-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/atrium-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/atrium-health-fhir.json"
+    },
+    {
+      "endpoint_id": "avmed-patient-access",
+      "name": "AvMed Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/avmed-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/avmed-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/avmed-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/avmed-patient-access.json"
+    },
+    {
+      "endpoint_id": "avmed-provider-directory",
+      "name": "AvMed Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/avmed-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/avmed-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/avmed-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/avmed-provider-directory.json"
+    },
+    {
+      "endpoint_id": "baylor-scott-and-white-fhir",
+      "name": "Baylor Scott & White FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/baylor-scott-and-white-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/baylor-scott-and-white-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/baylor-scott-and-white-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/baylor-scott-and-white-fhir.json"
+    },
+    {
+      "endpoint_id": "bcbs-alabama-patient-access",
+      "name": "Blue Cross and Blue Shield of Alabama Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-alabama-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-alabama-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-alabama-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-alabama-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbs-alabama-provider-directory",
+      "name": "Blue Cross and Blue Shield of Alabama Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-alabama-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-alabama-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-alabama-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-alabama-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbs-arizona-patient-access",
+      "name": "Blue Cross Blue Shield of Arizona Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-arizona-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-arizona-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-arizona-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-arizona-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbs-kansas-provider-directory",
+      "name": "Blue Cross and Blue Shield of Kansas Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-kansas-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-kansas-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-kansas-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-kansas-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbs-louisiana-patient-access",
+      "name": "Louisiana Blue Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-louisiana-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-louisiana-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-louisiana-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-louisiana-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbs-mn",
+      "name": "Blue Cross Blue Shield of Minnesota Patient Access API (preview)",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-mn.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-mn/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-mn/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-mn.json"
+    },
+    {
+      "endpoint_id": "bcbs-mn-patient-access-production",
+      "name": "BCBS Minnesota Patient Access API (production)",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbs-mn-patient-access-production.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-mn-patient-access-production/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbs-mn-patient-access-production/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbs-mn-patient-access-production.json"
+    },
+    {
+      "endpoint_id": "bcbsm-provider-directory",
+      "name": "Blue Cross Blue Shield of Michigan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsm-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsm-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsm-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsm-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbsma-patient-access",
+      "name": "Blue Cross Blue Shield of Massachusetts Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsma-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsma-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsma-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsma-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbsnc-patient-access",
+      "name": "Blue Cross and Blue Shield of North Carolina Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsnc-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnc-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnc-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsnc-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbsnc-provider-directory",
+      "name": "Blue Cross and Blue Shield of North Carolina Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsnc-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnc-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnc-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsnc-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbsnd-patient-access",
+      "name": "Blue Cross Blue Shield of North Dakota Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsnd-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnd-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnd-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsnd-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbsnd-provider-directory",
+      "name": "Blue Cross Blue Shield of North Dakota Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsnd-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnd-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsnd-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsnd-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbsne-patient-access",
+      "name": "Blue Cross and Blue Shield of Nebraska Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsne-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsne-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsne-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsne-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbsri-patient-access",
+      "name": "Blue Cross & Blue Shield of Rhode Island Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsri-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsri-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsri-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsri-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbsri-provider-directory",
+      "name": "Blue Cross & Blue Shield of Rhode Island Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "F",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbsri-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsri-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbsri-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbsri-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bcbssc-patient-access",
+      "name": "BlueCross BlueShield of South Carolina Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbssc-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbssc-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbssc-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbssc-patient-access.json"
+    },
+    {
+      "endpoint_id": "bcbssc-provider-directory",
+      "name": "BlueCross BlueShield of South Carolina Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bcbssc-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbssc-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bcbssc-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bcbssc-provider-directory.json"
+    },
+    {
+      "endpoint_id": "bluekc-patient-access",
+      "name": "Blue KC Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bluekc-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bluekc-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bluekc-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bluekc-patient-access.json"
+    },
+    {
+      "endpoint_id": "bluekc-provider-directory",
+      "name": "Blue KC Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/bluekc-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/bluekc-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/bluekc-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/bluekc-provider-directory.json"
+    },
+    {
+      "endpoint_id": "capital-bluecross",
+      "name": "Capital Blue Cross Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/capital-bluecross.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/capital-bluecross/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/capital-bluecross/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/capital-bluecross.json"
+    },
+    {
+      "endpoint_id": "caresource-patient-access",
+      "name": "CareSource Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/caresource-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/caresource-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/caresource-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/caresource-patient-access.json"
+    },
+    {
+      "endpoint_id": "caresource-provider-directory",
+      "name": "CareSource Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/caresource-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/caresource-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/caresource-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/caresource-provider-directory.json"
+    },
+    {
+      "endpoint_id": "ccah-provider-directory",
+      "name": "Central California Alliance for Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ccah-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ccah-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ccah-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ccah-provider-directory.json"
+    },
+    {
+      "endpoint_id": "cdphp-provider-directory",
+      "name": "CDPHP Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cdphp-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cdphp-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cdphp-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cdphp-provider-directory.json"
+    },
+    {
+      "endpoint_id": "chg-provider-directory",
+      "name": "Community Health Group Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/chg-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/chg-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/chg-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/chg-provider-directory.json"
+    },
+    {
+      "endpoint_id": "chpw-patient-access",
+      "name": "Community Health Plan of Washington Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/chpw-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/chpw-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/chpw-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/chpw-patient-access.json"
+    },
+    {
+      "endpoint_id": "christus-provider-directory",
+      "name": "CHRISTUS Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/christus-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/christus-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/christus-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/christus-provider-directory.json"
+    },
+    {
+      "endpoint_id": "cigna-patientaccess",
+      "name": "Cigna Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cigna-patientaccess.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cigna-patientaccess/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cigna-patientaccess/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cigna-patientaccess.json"
+    },
+    {
+      "endpoint_id": "cigna-provider-directory",
+      "name": "Cigna Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cigna-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cigna-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cigna-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cigna-provider-directory.json"
+    },
+    {
+      "endpoint_id": "cleveland-clinic-fhir",
+      "name": "Cleveland Clinic FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cleveland-clinic-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cleveland-clinic-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cleveland-clinic-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cleveland-clinic-fhir.json"
+    },
+    {
+      "endpoint_id": "clover-health-patient-access",
+      "name": "Clover Health Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/clover-health-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/clover-health-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/clover-health-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/clover-health-patient-access.json"
+    },
+    {
+      "endpoint_id": "cms-blue-button-2",
+      "name": "CMS Blue Button 2.0 (Medicare)",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cms-blue-button-2.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cms-blue-button-2/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cms-blue-button-2/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cms-blue-button-2.json"
+    },
+    {
+      "endpoint_id": "communitycare-provider-directory-commercial",
+      "name": "CommunityCare Provider Directory API (commercial)",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/communitycare-provider-directory-commercial.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/communitycare-provider-directory-commercial/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/communitycare-provider-directory-commercial/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/communitycare-provider-directory-commercial.json"
+    },
+    {
+      "endpoint_id": "communitycare-provider-directory-qhp",
+      "name": "CommunityCare Provider Directory API (marketplace)",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/communitycare-provider-directory-qhp.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/communitycare-provider-directory-qhp/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/communitycare-provider-directory-qhp/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/communitycare-provider-directory-qhp.json"
+    },
+    {
+      "endpoint_id": "cox-healthplans-interoperability",
+      "name": "Cox HealthPlans Interoperability API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/cox-healthplans-interoperability.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/cox-healthplans-interoperability/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/cox-healthplans-interoperability/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/cox-healthplans-interoperability.json"
+    },
+    {
+      "endpoint_id": "devoted-health-provider-directory",
+      "name": "Devoted Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/devoted-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/devoted-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/devoted-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/devoted-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "duke-health-fhir",
+      "name": "Duke Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/duke-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/duke-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/duke-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/duke-health-fhir.json"
+    },
+    {
+      "endpoint_id": "elation-fhir-api",
+      "name": "Elation Health FHIR API (production)",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/elation-fhir-api.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/elation-fhir-api/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/elation-fhir-api/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/elation-fhir-api.json"
+    },
+    {
+      "endpoint_id": "elevance-anthem-bcbs-patient-access",
+      "name": "Anthem Blue Cross Blue Shield Patient Access API (Elevance)",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/elevance-anthem-bcbs-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/elevance-anthem-bcbs-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/elevance-anthem-bcbs-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/elevance-anthem-bcbs-patient-access.json"
+    },
+    {
+      "endpoint_id": "elevance-shared-provider-directory",
+      "name": "Elevance Health shared Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/elevance-shared-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/elevance-shared-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/elevance-shared-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/elevance-shared-provider-directory.json"
+    },
+    {
+      "endpoint_id": "epic-sandbox",
+      "name": "Epic on FHIR public sandbox",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/epic-sandbox.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/epic-sandbox/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/epic-sandbox/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/epic-sandbox.json"
+    },
+    {
+      "endpoint_id": "excellus-bcbs-fhir-api",
+      "name": "Excellus BlueCross BlueShield FHIR API (Patient Access and Public Access)",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/excellus-bcbs-fhir-api.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/excellus-bcbs-fhir-api/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/excellus-bcbs-fhir-api/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/excellus-bcbs-fhir-api.json"
+    },
+    {
+      "endpoint_id": "fallon-health-provider-directory",
+      "name": "Fallon Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/fallon-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/fallon-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/fallon-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/fallon-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "firely-public",
+      "name": "Firely public test server",
+      "kind": "reference",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/firely-public.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/firely-public/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/firely-public/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/firely-public.json"
+    },
+    {
+      "endpoint_id": "firely-r5",
+      "name": "Firely public test server (R5)",
+      "kind": "reference",
+      "grade": "D",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/firely-r5.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/firely-r5/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/firely-r5/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/firely-r5.json"
+    },
+    {
+      "endpoint_id": "florida-blue-patient-access",
+      "name": "Florida Blue Patient Access API (CMS Interoperability conformance endpoint)",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/florida-blue-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/florida-blue-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/florida-blue-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/florida-blue-patient-access.json"
+    },
+    {
+      "endpoint_id": "florida-blue-provider-directory",
+      "name": "Florida Blue Provider Directory API (CMS Interoperability conformance endpoint)",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/florida-blue-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/florida-blue-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/florida-blue-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/florida-blue-provider-directory.json"
+    },
+    {
+      "endpoint_id": "geisinger-fhir",
+      "name": "Geisinger FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/geisinger-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/geisinger-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/geisinger-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/geisinger-fhir.json"
+    },
+    {
+      "endpoint_id": "ghcscw-patient-access",
+      "name": "Group Health Cooperative-SCW Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ghcscw-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ghcscw-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ghcscw-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ghcscw-patient-access.json"
+    },
+    {
+      "endpoint_id": "ghcscw-provider-directory",
+      "name": "Group Health Cooperative-SCW Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ghcscw-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ghcscw-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ghcscw-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ghcscw-provider-directory.json"
+    },
+    {
+      "endpoint_id": "hap-patient-access",
+      "name": "Health Alliance Plan Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/hap-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/hap-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/hap-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/hap-patient-access.json"
+    },
+    {
+      "endpoint_id": "hapi-fhir-r4",
+      "name": "HAPI FHIR public test server (R4)",
+      "kind": "reference",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/hapi-fhir-r4.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/hapi-fhir-r4/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/hapi-fhir-r4/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/hapi-fhir-r4.json"
+    },
+    {
+      "endpoint_id": "hapi-fhir-r5",
+      "name": "HAPI FHIR public test server (R5)",
+      "kind": "reference",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/hapi-fhir-r5.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/hapi-fhir-r5/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/hapi-fhir-r5/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/hapi-fhir-r5.json"
+    },
+    {
+      "endpoint_id": "hcsc-provider-directory",
+      "name": "Health Care Service Corporation Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/hcsc-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/hcsc-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/hcsc-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/hcsc-provider-directory.json"
+    },
+    {
+      "endpoint_id": "healthfirst-provider-directory",
+      "name": "Healthfirst Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/healthfirst-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/healthfirst-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/healthfirst-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/healthfirst-provider-directory.json"
+    },
+    {
+      "endpoint_id": "healthpartners",
+      "name": "HealthPartners Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/healthpartners.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/healthpartners/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/healthpartners/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/healthpartners.json"
+    },
+    {
+      "endpoint_id": "houston-methodist-fhir",
+      "name": "Houston Methodist FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/houston-methodist-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/houston-methodist-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/houston-methodist-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/houston-methodist-fhir.json"
+    },
+    {
+      "endpoint_id": "hpsm-patient-access",
+      "name": "Health Plan of San Mateo Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/hpsm-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/hpsm-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/hpsm-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/hpsm-patient-access.json"
+    },
+    {
+      "endpoint_id": "humana",
+      "name": "Humana Patient Access API",
+      "kind": "payer",
+      "grade": "F",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/humana.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/humana/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/humana/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/humana.json"
+    },
+    {
+      "endpoint_id": "iehp-patient-access",
+      "name": "Inland Empire Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/iehp-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/iehp-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/iehp-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/iehp-patient-access.json"
+    },
+    {
+      "endpoint_id": "iehp-provider-directory",
+      "name": "Inland Empire Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/iehp-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/iehp-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/iehp-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/iehp-provider-directory.json"
+    },
+    {
+      "endpoint_id": "imperial-patient-access",
+      "name": "Imperial Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/imperial-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/imperial-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/imperial-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/imperial-patient-access.json"
+    },
+    {
+      "endpoint_id": "imperial-provider-directory",
+      "name": "Imperial Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/imperial-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/imperial-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/imperial-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/imperial-provider-directory.json"
+    },
+    {
+      "endpoint_id": "independent-health-provider-directory",
+      "name": "Independent Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/independent-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/independent-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/independent-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/independent-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "inferno-reference",
+      "name": "ONC Inferno reference server (US Core / SMART)",
+      "kind": "reference",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/inferno-reference.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/inferno-reference/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/inferno-reference/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/inferno-reference.json"
+    },
+    {
+      "endpoint_id": "jefferson-health-plans-patient-access",
+      "name": "Jefferson Health Plans Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/jefferson-health-plans-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/jefferson-health-plans-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/jefferson-health-plans-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/jefferson-health-plans-patient-access.json"
+    },
+    {
+      "endpoint_id": "jefferson-health-plans-provider-directory",
+      "name": "Jefferson Health Plans Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/jefferson-health-plans-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/jefferson-health-plans-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/jefferson-health-plans-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/jefferson-health-plans-provider-directory.json"
+    },
+    {
+      "endpoint_id": "johns-hopkins-medicine-fhir",
+      "name": "Johns Hopkins Medicine FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/johns-hopkins-medicine-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/johns-hopkins-medicine-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/johns-hopkins-medicine-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/johns-hopkins-medicine-fhir.json"
+    },
+    {
+      "endpoint_id": "kaiser-permanente-california-southern-fhir",
+      "name": "Kaiser Permanente - California - Southern FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/kaiser-permanente-california-southern-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/kaiser-permanente-california-southern-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/kaiser-permanente-california-southern-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/kaiser-permanente-california-southern-fhir.json"
+    },
+    {
+      "endpoint_id": "kaiser-permanente-health-plan",
+      "name": "Kaiser Permanente Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/kaiser-permanente-health-plan.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/kaiser-permanente-health-plan/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/kaiser-permanente-health-plan/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/kaiser-permanente-health-plan.json"
+    },
+    {
+      "endpoint_id": "la-care-provider-directory",
+      "name": "L.A. Care Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/la-care-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/la-care-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/la-care-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/la-care-provider-directory.json"
+    },
+    {
+      "endpoint_id": "mass-general-brigham-fhir",
+      "name": "Mass General Brigham FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mass-general-brigham-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mass-general-brigham-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mass-general-brigham-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mass-general-brigham-fhir.json"
+    },
+    {
+      "endpoint_id": "mcs-classicare-patient-access",
+      "name": "MCS Classicare Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mcs-classicare-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mcs-classicare-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mcs-classicare-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mcs-classicare-patient-access.json"
+    },
+    {
+      "endpoint_id": "mcs-classicare-provider-directory",
+      "name": "MCS Classicare Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mcs-classicare-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mcs-classicare-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mcs-classicare-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mcs-classicare-provider-directory.json"
+    },
+    {
+      "endpoint_id": "medmutual-provider-directory",
+      "name": "Medical Mutual of Ohio Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/medmutual-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/medmutual-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/medmutual-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/medmutual-provider-directory.json"
+    },
+    {
+      "endpoint_id": "medplum",
+      "name": "Medplum public API",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/medplum.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/medplum/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/medplum/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/medplum.json"
+    },
+    {
+      "endpoint_id": "medstar-family-choice-provider-directory",
+      "name": "MedStar Family Choice Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/medstar-family-choice-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/medstar-family-choice-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/medstar-family-choice-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/medstar-family-choice-provider-directory.json"
+    },
+    {
+      "endpoint_id": "mercycare-patient-access",
+      "name": "MercyCare Health Plans Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mercycare-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mercycare-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mercycare-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mercycare-patient-access.json"
+    },
+    {
+      "endpoint_id": "mercycare-provider-directory",
+      "name": "MercyCare Health Plans Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mercycare-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mercycare-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mercycare-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mercycare-provider-directory.json"
+    },
+    {
+      "endpoint_id": "michigan-medicine-fhir",
+      "name": "Michigan Medicine FHIR API",
+      "kind": "provider",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/michigan-medicine-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/michigan-medicine-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/michigan-medicine-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/michigan-medicine-fhir.json"
+    },
+    {
+      "endpoint_id": "mount-sinai-health-system-fhir",
+      "name": "Mount Sinai Health System FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mount-sinai-health-system-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mount-sinai-health-system-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mount-sinai-health-system-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mount-sinai-health-system-fhir.json"
+    },
+    {
+      "endpoint_id": "mvp-patient-access",
+      "name": "MVP Health Care Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mvp-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mvp-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mvp-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mvp-patient-access.json"
+    },
+    {
+      "endpoint_id": "mvp-provider-directory",
+      "name": "MVP Health Care Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/mvp-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/mvp-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/mvp-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/mvp-provider-directory.json"
+    },
+    {
+      "endpoint_id": "network-health-patient-access",
+      "name": "Network Health Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/network-health-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/network-health-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/network-health-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/network-health-patient-access.json"
+    },
+    {
+      "endpoint_id": "network-health-provider-directory",
+      "name": "Network Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/network-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/network-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/network-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/network-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "nextgen-enterprise-patient-access",
+      "name": "NextGen Enterprise Patient Access R4 API (shared production endpoint)",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/nextgen-enterprise-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/nextgen-enterprise-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/nextgen-enterprise-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/nextgen-enterprise-patient-access.json"
+    },
+    {
+      "endpoint_id": "nyc-health-plus-hospitals-fhir",
+      "name": "NYC Health + Hospitals FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/nyc-health-plus-hospitals-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/nyc-health-plus-hospitals-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/nyc-health-plus-hospitals-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/nyc-health-plus-hospitals-fhir.json"
+    },
+    {
+      "endpoint_id": "nyu-langone-medical-center-fhir",
+      "name": "NYU Langone Medical Center FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/nyu-langone-medical-center-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/nyu-langone-medical-center-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/nyu-langone-medical-center-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/nyu-langone-medical-center-fhir.json"
+    },
+    {
+      "endpoint_id": "ochsner-health-system-fhir",
+      "name": "Ochsner Health System FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ochsner-health-system-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ochsner-health-system-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ochsner-health-system-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ochsner-health-system-fhir.json"
+    },
+    {
+      "endpoint_id": "ohiohealth-fhir",
+      "name": "OhioHealth FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ohiohealth-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ohiohealth-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ohiohealth-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ohiohealth-fhir.json"
+    },
+    {
+      "endpoint_id": "oracle-health-open",
+      "name": "Oracle Health (Cerner) open sandbox",
+      "kind": "ehr",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/oracle-health-open.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/oracle-health-open/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/oracle-health-open/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/oracle-health-open.json"
+    },
+    {
+      "endpoint_id": "pacificsource-patient-access",
+      "name": "PacificSource Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/pacificsource-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/pacificsource-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/pacificsource-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/pacificsource-patient-access.json"
+    },
+    {
+      "endpoint_id": "pacificsource-provider-directory",
+      "name": "PacificSource Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "F",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/pacificsource-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/pacificsource-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/pacificsource-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/pacificsource-provider-directory.json"
+    },
+    {
+      "endpoint_id": "paramount-interoperability",
+      "name": "Paramount Health Care Interoperability API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/paramount-interoperability.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/paramount-interoperability/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/paramount-interoperability/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/paramount-interoperability.json"
+    },
+    {
+      "endpoint_id": "parkland-fhir",
+      "name": "Parkland FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/parkland-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/parkland-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/parkland-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/parkland-fhir.json"
+    },
+    {
+      "endpoint_id": "practice-fusion-fhir-followmyhealth",
+      "name": "Practice Fusion FHIR R4 (FollowMyHealth patient apps)",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/practice-fusion-fhir-followmyhealth.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/practice-fusion-fhir-followmyhealth/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/practice-fusion-fhir-followmyhealth/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/practice-fusion-fhir-followmyhealth.json"
+    },
+    {
+      "endpoint_id": "practice-fusion-fhir-patient-fusion",
+      "name": "Practice Fusion FHIR R4 (Patient Fusion patient apps)",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/practice-fusion-fhir-patient-fusion.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/practice-fusion-fhir-patient-fusion/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/practice-fusion-fhir-patient-fusion/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/practice-fusion-fhir-patient-fusion.json"
+    },
+    {
+      "endpoint_id": "premera-patient-access",
+      "name": "Premera Blue Cross Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/premera-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/premera-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/premera-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/premera-patient-access.json"
+    },
+    {
+      "endpoint_id": "premera-provider-directory",
+      "name": "Premera Blue Cross Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/premera-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/premera-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/premera-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/premera-provider-directory.json"
+    },
+    {
+      "endpoint_id": "priority-health-patient-access",
+      "name": "Priority Health Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/priority-health-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/priority-health-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/priority-health-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/priority-health-patient-access.json"
+    },
+    {
+      "endpoint_id": "priority-health-provider-directory",
+      "name": "Priority Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/priority-health-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/priority-health-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/priority-health-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/priority-health-provider-directory.json"
+    },
+    {
+      "endpoint_id": "providence-health-and-services-washington-montana-fhir",
+      "name": "Providence Health & Services - Washington/Montana FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/providence-health-and-services-washington-montana-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/providence-health-and-services-washington-montana-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/providence-health-and-services-washington-montana-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/providence-health-and-services-washington-montana-fhir.json"
+    },
+    {
+      "endpoint_id": "quartz-patient-access",
+      "name": "Quartz Patient Access API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/quartz-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/quartz-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/quartz-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/quartz-patient-access.json"
+    },
+    {
+      "endpoint_id": "quartz-provider-directory",
+      "name": "Quartz Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/quartz-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/quartz-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/quartz-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/quartz-provider-directory.json"
+    },
+    {
+      "endpoint_id": "san-bernardino-bhsd-provider-directory",
+      "name": "San Bernardino County Behavioral Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/san-bernardino-bhsd-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/san-bernardino-bhsd-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/san-bernardino-bhsd-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/san-bernardino-bhsd-provider-directory.json"
+    },
+    {
+      "endpoint_id": "sanford-health-fhir",
+      "name": "Sanford Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sanford-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sanford-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sanford-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sanford-health-fhir.json"
+    },
+    {
+      "endpoint_id": "scfhp-patient-access",
+      "name": "Santa Clara Family Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/scfhp-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/scfhp-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/scfhp-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/scfhp-patient-access.json"
+    },
+    {
+      "endpoint_id": "scfhp-provider-directory",
+      "name": "Santa Clara Family Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "F",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/scfhp-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/scfhp-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/scfhp-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/scfhp-provider-directory.json"
+    },
+    {
+      "endpoint_id": "security-health-plan-patient-access",
+      "name": "Security Health Plan Member API",
+      "kind": "payer",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/security-health-plan-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/security-health-plan-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/security-health-plan-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/security-health-plan-patient-access.json"
+    },
+    {
+      "endpoint_id": "security-health-plan-provider-directory",
+      "name": "Security Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/security-health-plan-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/security-health-plan-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/security-health-plan-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/security-health-plan-provider-directory.json"
+    },
+    {
+      "endpoint_id": "sentara-patient-access",
+      "name": "Sentara Health Plans Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sentara-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sentara-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sentara-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sentara-patient-access.json"
+    },
+    {
+      "endpoint_id": "sentara-provider-directory",
+      "name": "Sentara Health Plans Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sentara-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sentara-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sentara-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sentara-provider-directory.json"
+    },
+    {
+      "endpoint_id": "sharp-health-plan-patient-access",
+      "name": "Sharp Health Plan Patient Access API",
+      "kind": "payer",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sharp-health-plan-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sharp-health-plan-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sharp-health-plan-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sharp-health-plan-patient-access.json"
+    },
+    {
+      "endpoint_id": "sharp-health-plan-provider-directory",
+      "name": "Sharp Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sharp-health-plan-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sharp-health-plan-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sharp-health-plan-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sharp-health-plan-provider-directory.json"
+    },
+    {
+      "endpoint_id": "smart-health-it-r4",
+      "name": "SMART Health IT open sandbox (R4)",
+      "kind": "reference",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/smart-health-it-r4.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/smart-health-it-r4/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/smart-health-it-r4/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/smart-health-it-r4.json"
+    },
+    {
+      "endpoint_id": "smart-health-it-stu3",
+      "name": "SMART Health IT open sandbox (STU3)",
+      "kind": "reference",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/smart-health-it-stu3.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/smart-health-it-stu3/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/smart-health-it-stu3/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/smart-health-it-stu3.json"
+    },
+    {
+      "endpoint_id": "stanford-health-care-fhir",
+      "name": "Stanford Health Care FHIR API",
+      "kind": "provider",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/stanford-health-care-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/stanford-health-care-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/stanford-health-care-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/stanford-health-care-fhir.json"
+    },
+    {
+      "endpoint_id": "stlukes-health-plan-provider-directory",
+      "name": "St. Luke's Health Plan Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/stlukes-health-plan-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/stlukes-health-plan-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/stlukes-health-plan-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/stlukes-health-plan-provider-directory.json"
+    },
+    {
+      "endpoint_id": "sutter-health-fhir",
+      "name": "Sutter Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/sutter-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/sutter-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/sutter-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/sutter-health-fhir.json"
+    },
+    {
+      "endpoint_id": "texas-health-resources-fhir",
+      "name": "Texas Health Resources FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/texas-health-resources-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/texas-health-resources-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/texas-health-resources-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/texas-health-resources-fhir.json"
+    },
+    {
+      "endpoint_id": "trinity-health-fhir",
+      "name": "Trinity Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/trinity-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/trinity-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/trinity-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/trinity-health-fhir.json"
+    },
+    {
+      "endpoint_id": "ucsf-health-fhir",
+      "name": "UCSF Health FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/ucsf-health-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/ucsf-health-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/ucsf-health-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/ucsf-health-fhir.json"
+    },
+    {
+      "endpoint_id": "unitedhealthcare-provider-directory",
+      "name": "UnitedHealthcare Provider Directory API",
+      "kind": "payer_provider_directory",
+      "grade": "C",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/unitedhealthcare-provider-directory.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/unitedhealthcare-provider-directory/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/unitedhealthcare-provider-directory/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/unitedhealthcare-provider-directory.json"
+    },
+    {
+      "endpoint_id": "upmc-health-plan-fhir",
+      "name": "UPMC Health Plan FHIR API",
+      "kind": "payer",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/upmc-health-plan-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/upmc-health-plan-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/upmc-health-plan-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/upmc-health-plan-fhir.json"
+    },
+    {
+      "endpoint_id": "uw-medicine-washington-fhir",
+      "name": "UW Medicine (Washington) FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/uw-medicine-washington-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/uw-medicine-washington-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/uw-medicine-washington-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/uw-medicine-washington-fhir.json"
+    },
+    {
+      "endpoint_id": "va-lighthouse",
+      "name": "VA Lighthouse Patient Health API (production)",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/va-lighthouse.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/va-lighthouse/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/va-lighthouse/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/va-lighthouse.json"
+    },
+    {
+      "endpoint_id": "vanderbilt-university-medical-center-fhir",
+      "name": "Vanderbilt University Medical Center FHIR API",
+      "kind": "provider",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/vanderbilt-university-medical-center-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/vanderbilt-university-medical-center-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/vanderbilt-university-medical-center-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/vanderbilt-university-medical-center-fhir.json"
+    },
+    {
+      "endpoint_id": "veradigm-ehr-sandbox",
+      "name": "Veradigm EHR FHIR R4 sandbox",
+      "kind": "ehr",
+      "grade": "A",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/veradigm-ehr-sandbox.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/veradigm-ehr-sandbox/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/veradigm-ehr-sandbox/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/veradigm-ehr-sandbox.json"
+    },
+    {
+      "endpoint_id": "wellmark-patient-access",
+      "name": "Wellmark Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/wellmark-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/wellmark-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/wellmark-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/wellmark-patient-access.json"
+    },
+    {
+      "endpoint_id": "wellpoint-patient-access",
+      "name": "Wellpoint Patient Access API",
+      "kind": "payer",
+      "grade": "B",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/wellpoint-patient-access.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/wellpoint-patient-access/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/wellpoint-patient-access/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/wellpoint-patient-access.json"
+    },
+    {
+      "endpoint_id": "yale-new-haven-health-system-fhir",
+      "name": "Yale New Haven Health System FHIR API",
+      "kind": "provider",
+      "grade": "not observed",
+      "url": "https://chelseakr.github.io/fhir-scorecard/api/endpoint/yale-new-haven-health-system-fhir.json",
+      "page": "https://chelseakr.github.io/fhir-scorecard/endpoint/yale-new-haven-health-system-fhir/",
+      "feed": "https://chelseakr.github.io/fhir-scorecard/endpoint/yale-new-haven-health-system-fhir/feed.xml",
+      "capabilities": "https://chelseakr.github.io/fhir-scorecard/api/capabilities/yale-new-haven-health-system-fhir.json"
+    }
+  ]
+}

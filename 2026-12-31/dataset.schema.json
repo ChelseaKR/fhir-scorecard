@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "name": "fhir-scorecard",
+  "title": "Public FHIR endpoint grades",
+  "homepage": "https://chelseakr.github.io/fhir-scorecard",
+  "licenses": [
+    {
+      "name": "Apache-2.0",
+      "path": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  ],
+  "description": "Grades for publicly observable FHIR endpoint discovery surfaces. Derived only from unauthenticated /metadata and SMART discovery documents. Observational, not an audit or a compliance determination. Grades are comparable within a kind only.",
+  "resources": [
+    {
+      "name": "endpoints",
+      "path": "dataset.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "endpoint_id",
+            "type": "string",
+            "description": "Stable identifier for this endpoint within the registry"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Human-readable name of the endpoint as published"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Category: payer, payer_provider_directory, provider, ehr, or reference. Grades are comparable within a kind only"
+          },
+          {
+            "name": "base_url",
+            "type": "string",
+            "description": "FHIR base URL; the CapabilityStatement is at <base_url>/metadata"
+          },
+          {
+            "name": "grade",
+            "type": "string",
+            "description": "Letter grade A-F for an endpoint whose documents were retrieved and graded, or the literal 'not observed' when no vantage retrieved them on this run. 'not observed' is a statement about the run, not about the endpoint; F is a statement about the endpoint"
+          },
+          {
+            "name": "reachable",
+            "type": "string",
+            "description": "Whether /metadata answered on this run, from any vantage"
+          },
+          {
+            "name": "reachability_score",
+            "type": "integer",
+            "description": "0-100 for the reachability dimension, empty when no vantage reached the endpoint on this run. It was previously 0 in that case, which read as a measured zero against the organization; whether /metadata answers 2xx is not established by a run whose vantages all sit on one network"
+          },
+          {
+            "name": "transparency_score",
+            "type": "integer",
+            "description": "0-100 for the capability transparency dimension, empty when no CapabilityStatement was retrieved on this run"
+          },
+          {
+            "name": "interop_score",
+            "type": "integer",
+            "description": "0-100 for the interoperability readiness dimension, empty when no CapabilityStatement was retrieved on this run"
+          },
+          {
+            "name": "expects_fhir",
+            "type": "string",
+            "description": "FHIR release this endpoint is registered as intending to serve"
+          },
+          {
+            "name": "availability",
+            "type": "string",
+            "description": "Rolling reachability across recorded runs, as published text"
+          },
+          {
+            "name": "last_answered",
+            "type": "string",
+            "description": "Most recent recorded date this endpoint answered, empty when no observation in the recorded window is a success. The window is bounded, so empty means 'not in the recorded window', never 'not ever'"
+          },
+          {
+            "name": "vantages_reached",
+            "type": "string",
+            "description": "How many reporting vantages reached the endpoint. Read with vantages_reporting: this project publishes both numbers and never a verdict that hides their disagreement"
+          },
+          {
+            "name": "vantages_reporting",
+            "type": "string",
+            "description": "How many vantages reported on this endpoint at all. Zero means nobody looked, which is a different fact from every vantage looking and none being answered"
+          },
+          {
+            "name": "observed_since",
+            "type": "string",
+            "description": "First date this endpoint was observed"
+          },
+          {
+            "name": "verified_method",
+            "type": "string",
+            "description": "How the entry was verified before entering the registry"
+          },
+          {
+            "name": "verified_date",
+            "type": "string",
+            "description": "Date of that verification"
+          },
+          {
+            "name": "verification_basis",
+            "type": "string",
+            "description": "live_capability when a conformance document was retrieved and the publisher established from it; publisher_documented when the organization publishes this base URL in its own materials and the document was not retrievable on that date"
+          },
+          {
+            "name": "reverified_date",
+            "type": "string",
+            "description": "Date this entry was last re-checked against the live endpoint, empty when it has not been re-checked since it was curated. Empty is not 'today'"
+          },
+          {
+            "name": "failure_kinds",
+            "type": "string",
+            "description": "Why no vantage reached this endpoint, from the closed vocabulary authentication_required, forbidden, not_found, dns, tls, timeout, connection_refused, server_error, redirect_refused, unclassified. Empty when the endpoint was reached. Space-separated and sorted when vantages disagreed, which is published as the disagreement it is and never resolved to one. 'unclassified' means this project has no label for what happened and is never the nearest guess. This column reports a condition and makes no claim about whose choice it was"
+          }
+        ]
+      }
+    }
+  ]
+}

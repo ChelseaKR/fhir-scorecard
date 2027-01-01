@@ -12,7 +12,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -277,6 +277,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -299,7 +303,7 @@
       "software_version": "3.2.1"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -564,6 +568,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -589,7 +597,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -906,6 +914,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -928,7 +940,7 @@
       "software_version": "7.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-10-10",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -1241,6 +1253,10 @@
           "forbidden"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -1271,7 +1287,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -1419,6 +1435,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -1457,7 +1477,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -1606,6 +1626,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -1640,7 +1664,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -1853,6 +1877,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -1891,7 +1919,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2099,6 +2127,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -2133,7 +2165,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2337,6 +2369,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -2375,7 +2411,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -2580,6 +2616,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -2614,7 +2654,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -2878,6 +2918,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -2916,7 +2960,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -3180,6 +3224,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -3524,6 +3572,13 @@
           "unclassified"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "unclassified"
+        ],
+        "up": false
       }
     ]
   },
@@ -3857,6 +3912,13 @@
           "unclassified"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "unclassified"
+        ],
+        "up": false
       }
     ]
   },
@@ -3882,7 +3944,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -3898,6 +3960,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -4189,6 +4255,13 @@
       },
       {
         "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "server_error"
         ],
@@ -4591,6 +4664,13 @@
           "not_found"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -4607,7 +4687,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -4623,6 +4703,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -4653,7 +4737,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -4801,6 +4885,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -4828,7 +4916,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -4982,6 +5070,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -5321,6 +5413,13 @@
           "forbidden"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "forbidden"
+        ],
+        "up": false
       }
     ]
   },
@@ -5337,7 +5436,7 @@
       "software_version": "2025.1.0HSPD.1005.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -5553,6 +5652,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -5585,7 +5688,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -5790,6 +5893,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -5816,7 +5923,7 @@
       "software_version": "0.5.0"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -6133,6 +6240,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -6155,7 +6266,7 @@
       "software_version": "0.5.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -6171,6 +6282,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -6194,7 +6309,7 @@
       "software_version": "7.6.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6399,12 +6514,28 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "4565a7a0e07d745a",
         "first_seen": "2026-09-04"
+      }
+    ]
+  },
+  "bcbsma-patient-access": {
+    "first_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -6421,7 +6552,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6625,6 +6756,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -6657,7 +6792,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -6862,6 +6997,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -6884,6 +7023,13 @@
           "authentication_required"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
       }
     ]
   },
@@ -6892,6 +7038,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "authentication_required"
         ],
@@ -6918,6 +7071,12 @@
           "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -6928,10 +7087,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -7080,6 +7239,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -7098,6 +7261,10 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -7114,10 +7281,14 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -7141,10 +7312,14 @@
       "software_version": null
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -7164,6 +7339,13 @@
           "authentication_required"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
       }
     ]
   },
@@ -7172,6 +7354,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "authentication_required"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "authentication_required"
         ],
@@ -7192,7 +7381,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -7396,6 +7585,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -7434,7 +7627,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -7638,6 +7831,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -8001,6 +8198,14 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error",
+          "tls"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -8056,7 +8261,7 @@
       "software_version": "0.66.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -8260,6 +8465,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -8336,7 +8545,7 @@
       "software_version": "0.66.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -8540,6 +8749,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -8583,7 +8796,7 @@
       "software_version": "5.4.1.13_edfx"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -8892,6 +9105,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -8906,6 +9123,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "not_found"
         ],
@@ -8926,7 +9150,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -9235,6 +9459,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -9249,6 +9477,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "server_error"
         ],
@@ -9650,6 +9885,13 @@
           "not_found"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -9666,7 +9908,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -9982,6 +10224,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -10005,7 +10251,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -10322,6 +10568,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -10344,7 +10594,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -10361,12 +10611,43 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-10-21"
+      }
+    ]
+  },
+  "clover-health-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.3.0",
+      "profile_count": 35,
+      "profile_digest": "fdde390e6c466f17",
+      "resource_count": 10,
+      "resources_with_interactions": 10,
+      "software_name": null,
+      "software_version": null
+    },
+    "first_seen": "2027-01-01",
+    "last_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "912c442aa031eb0a",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -10474,7 +10755,7 @@
       "software_version": "2.299.0"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -10791,6 +11072,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -10873,6 +11158,12 @@
           "software_version: '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -10883,10 +11174,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -11091,6 +11382,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -11105,6 +11400,10 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -11121,6 +11420,12 @@
           "software_version: '4.0.1 3.11.3 v1.0.0-rc+202610121200 c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -11131,10 +11436,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -11339,6 +11644,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -11353,6 +11662,10 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -11375,6 +11688,12 @@
           "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -11385,10 +11704,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -11593,6 +11912,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -11611,6 +11934,37 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
+      }
+    ]
+  },
+  "devoted-health-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": false,
+      "fhir_version": "4.0.1",
+      "profile_count": 8,
+      "profile_digest": "372122e067afc6e3",
+      "resource_count": 15,
+      "resources_with_interactions": 12,
+      "software_name": "HAPI FHIR Server",
+      "software_version": "8.12.0"
+    },
+    "first_seen": "2027-01-01",
+    "last_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "c63ff1ed4a4101d3",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -11627,7 +11981,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -11643,6 +11997,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -11674,7 +12032,7 @@
       "software_version": "v5.12.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -11690,6 +12048,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -11717,7 +12079,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -12043,6 +12405,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -12073,7 +12439,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-19",
@@ -12342,6 +12708,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -12383,7 +12753,7 @@
       "software_version": "November 2026"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -12700,6 +13070,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -12730,7 +13104,7 @@
       "software_version": "8.6.0"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -12746,6 +13120,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -12769,10 +13147,14 @@
       "software_version": "4.0.1 1.11.0"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -12843,7 +13225,7 @@
       "software_version": "6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -13160,6 +13542,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -13217,7 +13603,7 @@
       "software_version": "6.12.0+14f89bec46ed57d049229af6f20d7b0282413d20"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -13538,6 +13924,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -13572,7 +13962,7 @@
       "software_version": "5.4.1.12_edfx"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -13836,6 +14226,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -13859,7 +14253,7 @@
       "software_version": "5.4.1.12_edfx"
     },
     "first_seen": "2026-08-20",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-20",
@@ -14123,6 +14517,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -14155,7 +14553,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -14171,6 +14569,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -14205,7 +14607,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -14409,6 +14811,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -14752,6 +15158,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -14768,7 +15181,7 @@
       "software_version": "5.4.2"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -14784,6 +15197,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -15206,6 +15623,13 @@
           "timeout"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "timeout"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -15607,6 +16031,13 @@
       },
       {
         "date": "2026-12-31",
+        "kinds": [
+          "timeout"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "timeout"
         ],
@@ -16025,6 +16456,25 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
+      }
+    ]
+  },
+  "healthfirst-provider-directory": {
+    "first_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "unclassified"
+        ],
+        "up": false
       }
     ]
   },
@@ -16106,7 +16556,7 @@
       "software_version": "5.3.36"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -16423,6 +16873,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -16485,7 +16939,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -16501,6 +16955,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -16536,6 +16994,12 @@
           "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -16546,10 +17010,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -16858,6 +17322,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -16880,6 +17348,10 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -17218,6 +17690,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -17559,6 +18035,13 @@
           "forbidden"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "forbidden"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -17895,6 +18378,13 @@
       },
       {
         "date": "2026-12-31",
+        "kinds": [
+          "redirect_refused"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "redirect_refused"
         ],
@@ -18301,6 +18791,13 @@
           "dns"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "dns"
+        ],
+        "up": false
       }
     ]
   },
@@ -18366,7 +18863,7 @@
       "software_version": "5.3.36"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-19",
@@ -18635,6 +19132,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -18685,6 +19186,13 @@
           "not_found"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
       }
     ]
   },
@@ -18701,7 +19209,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -19018,6 +19526,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -19040,10 +19552,14 @@
       "software_version": "2024.02.R05"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19067,10 +19583,14 @@
       "software_version": "2026.02.R02"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19103,7 +19623,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -19119,6 +19639,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19146,7 +19670,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -19162,6 +19686,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19201,7 +19729,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -19533,6 +20061,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19563,8 +20095,8 @@
         ],
         "digest": "b4924cf854242db6",
         "first_return": "2026-08-08",
-        "last_return": "2026-10-23",
-        "returns": 28,
+        "last_return": "2027-01-01",
+        "returns": 29,
         "state_first_seen": "2026-08-08"
       },
       {
@@ -19594,10 +20126,10 @@
       "resource_count": 24,
       "resources_with_interactions": 24,
       "software_name": "HAPI FHIR Server",
-      "software_version": "5.4.1.11_edfx"
+      "software_version": "5.4.1.13_edfx"
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -19905,6 +20437,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -19939,7 +20475,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -19956,6 +20492,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -19966,6 +20506,60 @@
       {
         "digest": "0ade5a6bc074c189",
         "first_seen": "2026-12-31"
+      }
+    ]
+  },
+  "mcs-classicare-patient-access": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 37,
+      "profile_digest": "ddeec79541ef2a78",
+      "resource_count": 144,
+      "resources_with_interactions": 144,
+      "software_name": "1up FHIR Server",
+      "software_version": "4.0.1 1.11.0"
+    },
+    "first_seen": "2027-01-01",
+    "last_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "562255e14e9e2563",
+        "first_seen": "2027-01-01"
+      }
+    ]
+  },
+  "mcs-classicare-provider-directory": {
+    "events": [],
+    "fingerprint": {
+      "declares_oauth_security": true,
+      "fhir_version": "4.0.1",
+      "profile_count": 37,
+      "profile_digest": "ddeec79541ef2a78",
+      "resource_count": 144,
+      "resources_with_interactions": 144,
+      "software_name": "1up FHIR Server",
+      "software_version": "4.0.1 1.11.0"
+    },
+    "first_seen": "2027-01-01",
+    "last_seen": "2027-01-01",
+    "observations": [
+      {
+        "date": "2027-01-01",
+        "up": true
+      }
+    ],
+    "states": [
+      {
+        "digest": "562255e14e9e2563",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -19982,7 +20576,7 @@
       "software_version": "5.4.1.14_edfx"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -20187,6 +20781,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -20198,12 +20796,6 @@
   },
   "medplum": {
     "events": [
-      {
-        "changes": [
-          "software_version: '5.2.0-30b2a62' -> '5.2.0-4e9a937'"
-        ],
-        "date": "2026-10-02"
-      },
       {
         "changes": [
           "software_version: '5.2.0-4e9a937' -> '5.2.1-e0db1fc'"
@@ -20317,6 +20909,12 @@
           "software_version: '5.3.1-61b6a6f' -> '5.3.1-3d7ef28'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '5.3.1-3d7ef28' -> '5.3.1-c3d437e'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -20327,10 +20925,10 @@
       "resource_count": 146,
       "resources_with_interactions": 146,
       "software_name": "medplum",
-      "software_version": "5.3.1-3d7ef28"
+      "software_version": "5.3.1-c3d437e"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -20647,13 +21245,13 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
-      {
-        "digest": "cc84021168e6f6db",
-        "first_seen": "2026-09-28"
-      },
       {
         "digest": "2d9b7ee3273d81be",
         "first_seen": "2026-09-29"
@@ -20745,6 +21343,10 @@
       {
         "digest": "b6233e4620090015",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "90d7dc308b1c9c45",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -20761,7 +21363,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -20777,6 +21379,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -20800,7 +21406,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -21004,6 +21610,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21027,7 +21637,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -21232,6 +21842,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -21254,7 +21868,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21270,6 +21884,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21302,7 +21920,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21318,6 +21936,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21345,10 +21967,14 @@
       "software_version": "2023"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21372,10 +21998,14 @@
       "software_version": "2023"
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21408,7 +22038,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -21612,6 +22242,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -21955,6 +22589,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -21978,7 +22619,7 @@
       "software_version": "5.0.1.709"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -21994,6 +22635,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22021,7 +22666,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22037,6 +22682,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22069,7 +22718,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22085,6 +22734,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22121,7 +22774,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22137,6 +22790,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22164,7 +22821,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22180,6 +22837,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22203,7 +22864,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -22520,6 +23181,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -22534,6 +23199,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "not_found"
         ],
@@ -22554,10 +23226,14 @@
       "software_version": null
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22613,7 +23289,7 @@
       "software_version": null
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -22818,6 +23494,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -22844,7 +23524,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22860,6 +23540,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22883,7 +23567,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22899,6 +23583,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22922,7 +23610,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -22938,6 +23626,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -22970,7 +23662,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -23118,6 +23810,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -23145,7 +23841,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-18",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-18",
@@ -23293,6 +23989,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -23328,6 +24028,12 @@
           "software_version: '4.0.1 3.11.3 main c68e2e1' -> '4.0.1 3.13.1 main e9efd7a'"
         ],
         "date": "2026-12-31"
+      },
+      {
+        "changes": [
+          "software_version: '4.0.1 3.13.1 main e9efd7a' -> '4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a'"
+        ],
+        "date": "2027-01-01"
       }
     ],
     "fingerprint": {
@@ -23338,10 +24044,10 @@
       "resource_count": 144,
       "resources_with_interactions": 144,
       "software_name": "1up FHIR Server",
-      "software_version": "4.0.1 3.13.1 main e9efd7a"
+      "software_version": "4.0.1 3.13.1 v1.0.0-rc+202612311300 e9efd7a"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -23546,6 +24252,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -23568,6 +24278,10 @@
       {
         "digest": "c1cf158d46a350eb",
         "first_seen": "2026-12-31"
+      },
+      {
+        "digest": "ae65a3a972e88b09",
+        "first_seen": "2027-01-01"
       }
     ]
   },
@@ -23900,6 +24614,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -23923,7 +24644,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -23939,6 +24660,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -23973,7 +24698,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -24177,6 +24902,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -24204,7 +24933,7 @@
       "software_version": "v1"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -24408,6 +25137,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -24438,7 +25171,7 @@
       "software_version": "1.2.24"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -24454,6 +25187,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -24490,7 +25227,7 @@
       "software_version": "August 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -24506,6 +25243,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -24533,7 +25274,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -24841,6 +25582,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -24872,7 +25617,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-08",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-08",
@@ -25181,6 +25926,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -25207,7 +25956,7 @@
       "software_version": "HealthShare Unified Care Record 2024.1.1 Build: 1004 Adhoc: 24053 [HealthShare Modules: Core:27.0 + Patient Index:27.0] - IRIS for Windows (x86-64) 2023.1.2 (Build 450_0_23727U) Thu Oct 17 2024 13:08:07 EDT"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -25411,6 +26160,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -25434,7 +26187,7 @@
       "software_version": "2020.2"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -25639,6 +26392,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -25657,6 +26414,13 @@
           "server_error"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "server_error"
+        ],
+        "up": false
       }
     ]
   },
@@ -25665,6 +26429,13 @@
     "observations": [
       {
         "date": "2026-12-31",
+        "kinds": [
+          "not_found"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "not_found"
         ],
@@ -26098,6 +26869,13 @@
       },
       {
         "date": "2026-12-31",
+        "kinds": [
+          "dns"
+        ],
+        "up": false
+      },
+      {
+        "date": "2027-01-01",
         "kinds": [
           "dns"
         ],
@@ -26541,6 +27319,13 @@
           "dns"
         ],
         "up": false
+      },
+      {
+        "date": "2027-01-01",
+        "kinds": [
+          "dns"
+        ],
+        "up": false
       }
     ],
     "states": [
@@ -26563,7 +27348,7 @@
       "software_version": "2019.08.PRE"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -26888,6 +27673,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -26911,7 +27700,7 @@
       "software_version": "2019.08.PRE"
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -27236,6 +28025,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27266,7 +28059,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27282,6 +28075,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27309,10 +28106,14 @@
       "software_version": null
     },
     "first_seen": "2026-12-31",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27336,7 +28137,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27352,6 +28153,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27375,7 +28180,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27391,6 +28196,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27414,7 +28223,7 @@
       "software_version": "February 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27430,6 +28239,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27453,7 +28266,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27469,6 +28282,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27511,7 +28328,7 @@
       "software_version": "4.8.2.17"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-19",
@@ -27783,6 +28600,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -27817,7 +28638,7 @@
       "software_version": null
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27833,6 +28654,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27856,7 +28681,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -27872,6 +28697,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -27895,7 +28724,7 @@
       "software_version": null
     },
     "first_seen": "2026-08-05",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-05",
@@ -28212,6 +29041,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -28234,7 +29067,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -28250,6 +29083,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -28280,7 +29117,7 @@
       "software_version": "4.23.0.77"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -28296,6 +29133,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],
@@ -28323,7 +29164,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-09-04",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-09-04",
@@ -28528,6 +29369,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -28550,7 +29395,7 @@
       "software_version": "1.0.0"
     },
     "first_seen": "2026-08-19",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-08-19",
@@ -28941,6 +29786,10 @@
       {
         "date": "2026-12-31",
         "up": true
+      },
+      {
+        "date": "2027-01-01",
+        "up": true
       }
     ],
     "states": [
@@ -28970,7 +29819,7 @@
       "software_version": "May 2026"
     },
     "first_seen": "2026-10-21",
-    "last_seen": "2026-12-31",
+    "last_seen": "2027-01-01",
     "observations": [
       {
         "date": "2026-10-21",
@@ -28986,6 +29835,10 @@
       },
       {
         "date": "2026-12-31",
+        "up": true
+      },
+      {
+        "date": "2027-01-01",
         "up": true
       }
     ],

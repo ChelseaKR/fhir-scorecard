@@ -121,12 +121,15 @@ WORDS = {
     21: "twenty-one",
     22: "twenty-two",
     23: "twenty-three",
+    24: "twenty-four",
     27: "twenty-seven",
     30: "thirty",
     31: "thirty-one",
+    32: "thirty-two",
     40: "forty",
     45: "forty-five",
     51: "fifty-one",
+    52: "fifty-two",
     53: "fifty-three",
     57: "fifty-seven",
     62: "sixty-two",
@@ -145,9 +148,11 @@ WORDS = {
     114: "one hundred and fourteen",
     122: "one hundred and twenty-two",
     125: "one hundred and twenty-five",
+    126: "one hundred and twenty-six",
     131: "one hundred and thirty-one",
     132: "one hundred and thirty-two",
     144: "one hundred and forty-four",
+    150: "one hundred and fifty",
     160: "one hundred and sixty",
     176: "one hundred and seventy-six",
     180: "one hundred and eighty",
@@ -345,10 +350,12 @@ def test_the_roadmap_counts_are_the_registry_and_cohort_counts() -> None:
     ffe_states = sum(1 for cid in cohorts if cid.endswith("-marketplace"))
     sbe_members = sum(len(c.members) for cid, c in cohorts.items() if cid.endswith("-sbe"))
     sbe_states = sum(1 for cid in cohorts if cid.endswith("-sbe"))
+    ma = cohorts["medicare-advantage"]
     assert (
         f"California's {len(ca.members)} organizations, {ffe_members} federal-marketplace roster "
-        f"organizations across {WORDS[ffe_states]} states, and {sbe_members} state-based-exchange "
-        f"roster organizations across {WORDS[sbe_states]} jurisdictions" in ROADMAP
+        f"organizations across {WORDS[ffe_states]} states, {sbe_members} state-based-exchange "
+        f"roster organizations across {WORDS[sbe_states]} jurisdictions, and {len(ma.members)} "
+        "national Medicare Advantage parent organizations" in ROADMAP
     )
     assert f"{WORDS[len(eps)].capitalize()} endpoints with a defensible method" in ROADMAP
     # The stale figure this test exists to prevent from returning.
@@ -437,8 +444,8 @@ def test_the_coverage_populations_are_the_ones_the_docs_print() -> None:
     assert tally[NOT_YET_REVIEWED] == 0
 
     assert sbe_tally[VERIFIED] == 63
-    assert sbe_tally[DOCUMENTED_UNREACHABLE] == 6
-    assert sbe_tally[NO_PUBLIC_URL_FOUND] == 62
+    assert sbe_tally[DOCUMENTED_UNREACHABLE] == 8
+    assert sbe_tally[NO_PUBLIC_URL_FOUND] == 60
     assert sbe_tally[NOT_YET_REVIEWED] == 0
     assert (
         f"({len(read_frame(SBE_FRAME_CSV))} state-issuer organizations: {sbe_tally[VERIFIED]} verified"

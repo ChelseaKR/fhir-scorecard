@@ -840,7 +840,9 @@ healthcare implementation guide tracks. Data from the run of {_e(as_of)}.</p>
 canonical URLs, operations, or SMART Backend Services scopes for a track. Nothing here exercises
 an authenticated endpoint, makes a regulatory determination, or changes any grade. Unretrieved
 and unreadable documents stay in their own columns rather than counting as undeclared. For the
-payer-side regulatory scope report, see <a href="/cms-0057-f/">the readiness report</a>.</p>
+payer-side regulatory scope report, see <a href="/cms-0057-f/">the readiness report</a>; for
+shared hosting domains and declared software vendors, see <a href="/platforms/">the platform
+concentration report</a>.</p>
 </div></div>
 <h2>Summary across all listed endpoints</h2>
 {_ig_summary_table(cards, declared, smart_declared)}

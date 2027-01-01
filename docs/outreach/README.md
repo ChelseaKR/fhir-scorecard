@@ -104,9 +104,11 @@ at <https://chelseakr.github.io/fhir-scorecard/coverage/>.
 Hello [Organization Name] Interoperability / Developer Relations team,
 
 I maintain `fhir-scorecard` (<https://chelseakr.github.io/fhir-scorecard/>), an independent open-source observatory
- covering **144 public FHIR endpoints** across **51 curated cohorts** covering all 50 US states
-and the District of Columbia (California's Medi-Cal / Covered California plans, all 30
-HealthCare.gov states, and all 20 State-Based Exchange jurisdictions for Plan Year 2026).
+ covering **150 public FHIR endpoints** across **52 curated cohorts** covering all 50 US states,
+the District of Columbia, and national Medicare Advantage (California's Medi-Cal / Covered
+California plans, all 30 HealthCare.gov states, all 20 State-Based Exchange jurisdictions for Plan
+Year 2026, and the 32 Medicare Advantage parent organizations enrolling at least 100,000
+beneficiaries).
 
 The tool touches **zero patient data and performs no authentication** — it makes at most two
 unauthenticated `GET` requests (`[base]/metadata` and `[base]/.well-known/smart-configuration`)

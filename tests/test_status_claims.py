@@ -24,6 +24,7 @@ Not checked here: the tag and the GitHub Release, which need the network and a f
 
 from __future__ import annotations
 
+import json
 import re
 import tomllib
 from pathlib import Path
@@ -62,16 +63,20 @@ NUMBER_WORDS = {
     "one hundred and fourteen": 114,
     "one hundred and twenty-two": 122,
     "one hundred and twenty-five": 125,
+    "one hundred and twenty-six": 126,
     "one hundred and thirty-one": 131,
     "one hundred and forty-four": 144,
+    "one hundred and fifty": 150,
     "thirteen": 13,
     "seventeen": 17,
     "twenty": 20,
     "twenty-one": 21,
     "twenty-two": 22,
+    "twenty-four": 24,
     "thirty": 30,
     "thirty-one": 31,
     "fifty-one": 51,
+    "fifty-two": 52,
 }
 """Only the words this paragraph actually uses, plus enough neighbors that a changed count
 fails on the number rather than on a missing dictionary entry."""
@@ -150,6 +155,9 @@ class TestTheStatusParagraphNamesTheReleasedVersion:
         )
         assert cited is not None, "CITATION.cff declares no version"
         assert cited.group(1).strip("\"'") == self.packaged_version()
+        zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+        assert zenodo["version"] == self.packaged_version()
+        assert zenodo["license"] == "Apache-2.0"
 
     def test_the_status_line_does_not_call_a_released_version_a_draft(self) -> None:
         """``v0.1.0-dev`` was the wrong word for a version that had shipped.

@@ -1818,6 +1818,86 @@
         "observed": "HTTP 404 to an unauthenticated GET of /metadata on 2026-12-31, matching the HTTP 404 observed on sibling Sentara subsidiary AvMed's Provider Directory surface (avmed-provider-directory)."
       },
       "enabled": true
+    },
+    {
+      "id": "bcbsma-patient-access",
+      "name": "Blue Cross Blue Shield of Massachusetts Patient Access API",
+      "kind": "payer",
+      "base_url": "https://api.bluecrossma.com/fhir/v4",
+      "verification": {
+        "method": "base URL rendered publicly without login in the Angular SPA DOM of Blue Cross Blue Shield of Massachusetts's Interoperability FHIR page under 'Getting the Access Token for Production Integration' ('Paste the Request URL: https://api.bluecrossma.com/fhir/v4/Patient', alongside production OAuth URLs https://api.bluecrossma.com/oauth/authorize and https://api.bluecrossma.com/member/web/v1/interop/oauth/token; sibling /apis and Practitioner API /docs/* routes require sign-in). robots.txt on api.bluecrossma.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://developer.bluecrossma.com/interops-fhir",
+        "observed": "HTTP 404 to an unauthenticated GET of /metadata (and HTTP 404 on /.well-known/smart-configuration) on 2026-12-31."
+      },
+      "enabled": true
+    },
+    {
+      "id": "healthfirst-provider-directory",
+      "name": "Healthfirst Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://developer-portal-provider-directory-api.healthfirst.org",
+      "verification": {
+        "method": "base URL rendered publicly without login in the single-page documentation DOM of Healthfirst's Interoperability Developer Portal under 'Provider Directory API -> Endpoint' (while 'Patient Access API -> FHIR Server Endpoints' prints only a test1.apirt.hyphencare.com sandbox URL and states production details are emailed after approval). robots.txt on developer-portal-provider-directory-api.healthfirst.org returned HTTP 400 with no rules.",
+        "date": "2026-12-31",
+        "basis": "publisher_documented",
+        "source": "https://devportal.healthfirst.org/",
+        "observed": "HTTP 400 (AWS API Gateway stage 'prod', MissingAuthenticationTokenException: 'Invalid Resource') to an unauthenticated GET of /metadata (and HTTP 400 on /.well-known/smart-configuration) on 2026-12-31 across standard FHIR+JSON and wildcard Accept headers."
+      },
+      "enabled": true
+    },
+    {
+      "id": "devoted-health-provider-directory",
+      "name": "Devoted Health Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://fhir.devoted.com/fhir",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 15 Plan-Net and Formulary resource types, software 'HAPI FHIR Server' 8.12.0) from the davis-ca residential vantage; the document carries generic HAPI metadata ('publisher: Not provided'), so attribution rests on Devoted Health printing https://fhir.devoted.com/fhir and https://fhir.devoted.com/fhir/metadata verbatim on its own Provider Directory & Formulary APIs page. robots.txt on fhir.devoted.com returned HTTP 404 with no rules (Devoted Health's separate Patient Access host, api.prod.devoted.com, serves robots.txt 'User-agent: * / Disallow: /' and is held out of automated daily probing under the Wave 16 rule).",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.devoted.com/developers/provider-directory-api"
+      },
+      "enabled": true
+    },
+    {
+      "id": "mcs-classicare-patient-access",
+      "name": "MCS Classicare Patient Access API",
+      "kind": "payer",
+      "base_url": "https://gateway.1up.health/v1/mcs/r4",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 144 resource types, software '1up FHIR Server' 4.0.1 1.11.0, publisher '1upHealth') from the davis-ca residential vantage; attribution rests on MCS Classicare (Medical Card System, Inc., Medicare Advantage subsidiary of MHH Healthcare, L.P.) printing https://gateway.1up.health/v1/mcs/r4/Patient verbatim on its public Interoperability Developer page. robots.txt on gateway.1up.health returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://mcsclassicare.com/en/Pages/InteroperabilityDeveloper.aspx"
+      },
+      "enabled": true
+    },
+    {
+      "id": "mcs-classicare-provider-directory",
+      "name": "MCS Classicare Provider Directory API",
+      "kind": "payer_provider_directory",
+      "base_url": "https://gateway.1up.health/v1/mcs/r4/public",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.0.1, 144 resource types, software '1up FHIR Server' 4.0.1 1.11.0, publisher '1upHealth') from the davis-ca residential vantage; attribution rests on MCS Classicare printing https://gateway.1up.health/v1/mcs/r4/public/Practitioner verbatim on its public Interoperability Developer page. robots.txt on gateway.1up.health returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://mcsclassicare.com/en/Pages/InteroperabilityDeveloper.aspx"
+      },
+      "enabled": true
+    },
+    {
+      "id": "clover-health-patient-access",
+      "name": "Clover Health Patient Access API",
+      "kind": "payer",
+      "base_url": "https://interop-api.cloverhealth.com/fhir/patient-access",
+      "verification": {
+        "method": "live CapabilityStatement fetch (fhirVersion 4.3.0, 10 resource types, implementation.description 'Counterpart Health FHIR API') and HTTP 200 SMART discovery document from the davis-ca residential vantage; publisher confirmed via the cloverhealth.com domain and Clover Health printing https://interop-api.cloverhealth.com/fhir/patient-access verbatim on its public Developer Guidelines page (Counterpart Health is Clover Health's technology subsidiary). robots.txt on interop-api.cloverhealth.com returned HTTP 404 with no rules.",
+        "date": "2026-12-31",
+        "basis": "live_capability",
+        "source": "https://www.cloverhealth.com/developers"
+      },
+      "enabled": true
     }
   ]
 }

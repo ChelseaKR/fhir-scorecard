@@ -80,10 +80,11 @@ class VantageProbe:
     # silence. Every probe this repository writes sets it True, because
     # ``cli._grade_endpoint`` requests both documents unconditionally.
     smart_requested: bool = False
-    #: Observed ``Access-Control-Allow-Origin`` headers on ``/metadata`` and SMART discovery, and
-    #: whether live HTTP headers were captured on this probe.
+    #: Observed ``Access-Control-Allow-Origin`` and ``Strict-Transport-Security`` headers on
+    #: ``/metadata`` and SMART discovery, and whether live HTTP headers were captured on this probe.
     capability_cors: str | None = None
     smart_cors: str | None = None
+    capability_hsts: str | None = None
     headers_captured: bool = False
 
     @property
@@ -239,10 +240,11 @@ class Consensus:
     # that it exists to make reproducible: a vantage that could not complete a connection asked
     # for nothing it can report on.
     smart_requested: bool = False
-    #: Observed ``Access-Control-Allow-Origin`` headers on ``/metadata`` and SMART discovery, and
-    #: whether live HTTP headers were captured on this probe.
+    #: Observed ``Access-Control-Allow-Origin`` and ``Strict-Transport-Security`` headers on
+    #: ``/metadata`` and SMART discovery, and whether live HTTP headers were captured on this probe.
     capability_cors: str | None = None
     smart_cors: str | None = None
+    capability_hsts: str | None = None
     headers_captured: bool = False
     network_split: NetworkSplit | None = None
     # How many vantages got an HTTP answer of any status, including the ones whose answer was a
@@ -328,6 +330,9 @@ def collapse_by_vantage(probes: list[VantageProbe]) -> list[VantageProbe]:
                     ),
                     smart_cors=next(
                         (p.smart_cors for p in reached if p.smart_cors is not None), None
+                    ),
+                    capability_hsts=next(
+                        (p.capability_hsts for p in reached if p.capability_hsts is not None), None
                     ),
                     headers_captured=any(p.headers_captured for p in reached),
                 )
@@ -500,6 +505,9 @@ def reconcile(raw_probes: list[VantageProbe]) -> Consensus:
             (p.capability_cors for p in reached if p.capability_cors is not None), None
         ),
         smart_cors=next((p.smart_cors for p in reached if p.smart_cors is not None), None),
+        capability_hsts=next(
+            (p.capability_hsts for p in reached if p.capability_hsts is not None), None
+        ),
         headers_captured=any(p.headers_captured for p in reached),
         network_split=compute_network_split(probes),
         # Over `probes`, not `reached`: a vantage that failed while others succeeded is exactly
@@ -786,6 +794,11 @@ def load_probe_files(paths: list[Path]) -> dict[str, list[VantageProbe]]:
                     smart_cors=(
                         entry.get("smart_cors")
                         if isinstance(entry.get("smart_cors"), str)
+                        else None
+                    ),
+                    capability_hsts=(
+                        entry.get("capability_hsts")
+                        if isinstance(entry.get("capability_hsts"), str)
                         else None
                     ),
                     headers_captured=entry.get("headers_captured") is True,

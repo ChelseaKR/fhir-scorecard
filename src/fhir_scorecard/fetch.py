@@ -157,9 +157,11 @@ class FetchResult:
     #: result that is not ``ok``; a successful fetch has no failure to classify and carries None
     #: rather than a placeholder, so "no failure" and "a failure nobody classified" stay apart.
     failure_kind: str | None = None
-    #: Value of the ``Access-Control-Allow-Origin`` response header when an HTTP response arrived,
-    #: and whether response headers were captured at all (False on offline fixtures).
+    #: Value of the ``Access-Control-Allow-Origin`` and ``Strict-Transport-Security`` response
+    #: headers when an HTTP response arrived, and whether response headers were captured at all
+    #: (False on offline fixtures).
     access_control_allow_origin: str | None = None
+    strict_transport_security: str | None = None
     headers_captured: bool = False
 
 
@@ -307,6 +309,21 @@ def fetch_bytes(url: str, *, max_bytes: int, timeout: float = TIMEOUT_S) -> byte
         return b"".join(chunks)
 
 
+def _clean_header(value: object) -> str | None:
+    return str(value).strip() if isinstance(value, str) and value.strip() else None
+
+
+def _extract_response_headers(response: object) -> tuple[bool, str | None, str | None]:
+    resp_headers = getattr(response, "headers", None)
+    if resp_headers is None or not hasattr(resp_headers, "get"):
+        return False, None, None
+    return (
+        True,
+        _clean_header(resp_headers.get("Access-Control-Allow-Origin")),
+        _clean_header(resp_headers.get("Strict-Transport-Security")),
+    )
+
+
 def build_default_opener() -> urllib.request.OpenerDirector:
     """The opener :func:`fetch_json` uses when the caller injects none.
 
@@ -368,14 +385,7 @@ def fetch_json(
                     failure_kind=UNCLASSIFIED,
                 )
             ok = 200 <= status < 300
-            resp_headers = getattr(response, "headers", None)
-            if resp_headers is not None and hasattr(resp_headers, "get"):
-                has_headers = True
-                acao_raw = resp_headers.get("Access-Control-Allow-Origin")
-            else:
-                has_headers = False
-                acao_raw = None
-            acao = str(acao_raw).strip() if isinstance(acao_raw, str) and acao_raw.strip() else None
+            has_headers, acao, hsts = _extract_response_headers(response)
             return FetchResult(
                 url=url,
                 ok=ok,
@@ -389,6 +399,7 @@ def fetch_json(
                 # rather than left None, which would read as "no failure occurred".
                 failure_kind=None if ok else failure_kind_for_status(status),
                 access_control_allow_origin=acao,
+                strict_transport_security=hsts,
                 headers_captured=has_headers,
             )
     except RedirectRefused as exc:

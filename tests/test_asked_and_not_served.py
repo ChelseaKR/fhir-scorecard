@@ -339,6 +339,7 @@ def test_every_probe_field_has_a_stated_fate_in_the_collapse() -> None:
         "status",
         "capability_cors",
         "smart_cors",
+        "capability_hsts",
     }
     dropped_when_reached = {"error", "failure_kind"}
     decided = carried | dropped_when_reached | {"smart_requested", "headers_captured"}
@@ -360,6 +361,7 @@ def test_every_probe_field_has_a_stated_fate_in_the_collapse() -> None:
         smart_requested=True,
         capability_cors="*",
         smart_cors="*",
+        capability_hsts="max-age=31536000",
         headers_captured=True,
     )
     collapsed = collapse_by_vantage([rich, rich])[0]

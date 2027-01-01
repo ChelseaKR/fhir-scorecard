@@ -16,7 +16,7 @@ import pytest
 
 from fhir_scorecard.archive import records
 from fhir_scorecard.grading import Scorecard
-from fhir_scorecard.over_time import OVER_TIME_PATH, page, sections
+from fhir_scorecard.over_time import OVER_TIME_PATH, page, page_path, pages_for, sections
 from fhir_scorecard.site import DEFAULT_ORIGIN
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -368,3 +368,40 @@ def test_the_report_satisfies_every_gate(site: Path) -> None:
     assert audit_site(site, DEFAULT_ORIGIN) == []
     assert audit_accessibility(site) == []
     assert audit_weight(site) == []
+
+
+def test_pages_for_splits_between_months_when_window_outgrows_one_page() -> None:
+    """When accumulated months exceed the per-page section budget, pages_for splits between
+    calendar months onto /over-time/, /over-time/2/, ... without cutting a month in half."""
+    built = _two_month_records()
+    # Under the real budget two tiny months stay on one page byte-for-byte with page().
+    single = pages_for(built, DEFAULT_ORIGIN)
+    assert len(single) == 1
+    assert single[0] == page(built, DEFAULT_ORIGIN)
+
+    # Under a tight 1-byte budget each calendar month gets its own linked page.
+    split = pages_for(built, DEFAULT_ORIGIN, budget=1)
+    assert [p.path for p in split] == [page_path(1), page_path(2)]
+    assert "page 1 of 2" in split[0].title
+    assert "page 2 of 2" in split[1].title
+    assert 'href="/over-time/2/"' in split[0].body
+    assert 'href="/over-time/"' in split[1].body
+    assert "<h3>2026-07</h3>" in split[0].body
+    assert "<h3>2026-08</h3>" not in split[0].body
+    assert "<h3>2026-08</h3>" in split[1].body
+
+
+def test_pages_for_handles_empty_record_and_collapses_oversized_month_changes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import fhir_scorecard.over_time as over_time_mod
+
+    empty_pages = pages_for(records({}, [_card("a", "A")]), DEFAULT_ORIGIN)
+    assert len(empty_pages) == 1
+    assert "holds no observations, so there is no window to report over" in empty_pages[0].body
+
+    monkeypatch.setattr(over_time_mod, "CHANGE_BYTE_CEILING", 1)
+    bounded = pages_for(_two_month_records(), DEFAULT_ORIGIN)
+    assert "1 declared field change (every field diff is on the endpoint's observation record)" in (
+        bounded[0].body
+    )

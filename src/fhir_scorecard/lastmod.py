@@ -83,6 +83,8 @@ def lastmod_for(
         return None
     if parts[0] == "history" and len(parts) == 2:
         return observed.get(parts[1])
+    if parts[0] == "over-time" and len(parts) == 2 and parts[1].isdigit():
+        return latest(observed.values())
     if path in groups:
         return latest(observed.get(i) for i in groups[path])
     if path in AGGREGATE_PATHS:

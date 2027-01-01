@@ -528,8 +528,8 @@ def test_committed_sbe_frame_and_sbe_coverage_surface() -> None:
     tally = counts(sbe_orgs)
     assert tally == {
         VERIFIED: 63,
-        DOCUMENTED_UNREACHABLE: 6,
-        NO_PUBLIC_URL_FOUND: 62,
+        DOCUMENTED_UNREACHABLE: 8,
+        NO_PUBLIC_URL_FOUND: 60,
         NOT_YET_REVIEWED: 0,
     }
     rendered = sbe_page(sbe_orgs, DEFAULT_ORIGIN)

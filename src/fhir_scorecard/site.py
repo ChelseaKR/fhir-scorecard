@@ -93,6 +93,7 @@ _PROGRAM_LABELS = {
     "va-sbe": "Virginia's Insurance Marketplace",
     "vt-sbe": "Vermont Health Connect",
     "wa-sbe": "Washington Healthplanfinder",
+    "ma-national": "Medicare Advantage (CMS national contract enrollment frame)",
 }
 
 #: Human-readable name per registry kind. Public because grades and availability are only
@@ -1501,6 +1502,7 @@ def _cohort_section_html(
     *,
     coverage_link: bool,
     sbe_coverage_link: bool,
+    map_link: bool = False,
 ) -> str:
     if not cohorts:
         return ""
@@ -1510,6 +1512,11 @@ def _cohort_section_html(
         for c in cohorts
     )
     notes: list[str] = []
+    if map_link:
+        notes.append(
+            '<p><a href="/map/">50-state + DC interactive coverage map</a> across all 51 US '
+            "jurisdictions (30 FFE states, 20 SBE jurisdictions, and California).</p>"
+        )
     if coverage_link:
         notes.append(
             '<p><a href="/coverage/">Federal marketplace coverage census</a> (30 HealthCare.gov '
@@ -1539,6 +1546,8 @@ def home_page(
     readiness_link: bool = False,
     ig_readiness_link: bool = False,
     sbe_coverage_link: bool = False,
+    platforms_link: bool = False,
+    map_link: bool = False,
 ) -> Page:
     """Landing page: what this is, what it found, where to go next.
 
@@ -1644,10 +1653,16 @@ def home_page(
         if ig_readiness_link
         else ""
     )
+    platforms_item = (
+        '\n<li><a href="/platforms/"><span>PLATFORMS</span>Host &amp; vendor concentration <b>→</b></a></li>'
+        if platforms_link
+        else ""
+    )
     cohort_section = _cohort_section_html(
         cohorts,
         coverage_link=coverage_link,
         sbe_coverage_link=sbe_coverage_link,
+        map_link=map_link,
     )
     body = f"""
 <header class="home-hero">
@@ -1695,10 +1710,10 @@ implementation guides and public behavior that apply to it.</p></div>
 <section class="home-section evidence-callout" id="field-findings">
 <div><p class="eyebrow">Field findings</p>
 <h2>What the committed record and captures show.</h2></div>
-<div><p><strong>Registry coverage (<code>data/registry.json</code>, 51 cohorts):</strong>
-144 enabled endpoints (52 payer Patient Access APIs, 50 payer Provider Directory APIs,
-27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 122 verified from a live
-CapabilityStatement and 22 listed from publisher documentation where the base URL did not
+<div><p><strong>Registry coverage (<code>data/registry.json</code>, 52 cohorts):</strong>
+150 enabled endpoints (55 payer Patient Access APIs, 53 payer Provider Directory APIs,
+27 provider APIs, 8 EHR vendor APIs, and 7 reference servers); 126 verified from a live
+CapabilityStatement and 24 listed from publisher documentation where the base URL did not
 answer.</p>
 <p><strong>Seed observation history (<code>data/history.json</code>, 2026-08-05 to
 2026-08-07):</strong> 19 endpoints across 38 recorded checks (38 of 38 answered), 3 forward
@@ -1725,7 +1740,7 @@ the research note and its corrections →</a></div>
 <li><a href="https://github.com/ChelseaKR/fhir-scorecard"><span>SOURCE</span>Code and registry
 <b>↗</b></a></li>
 <li><a href="/claim/"><span>CORRECT</span>Add or dispute an endpoint
-<b>→</b></a></li>{readiness_item}{ig_readiness_item}
+<b>→</b></a></li>{readiness_item}{ig_readiness_item}{platforms_item}
 </ul>
 </section>
 <div class="usa-alert usa-alert--info usa-alert--slim site-caveat"><div class="usa-alert__body">

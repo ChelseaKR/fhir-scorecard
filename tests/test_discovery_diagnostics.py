@@ -68,10 +68,17 @@ def _sample_capability_bytes(
 def _sample_smart_bytes(
     first_endpoint: str = "https://idp.payer.org/authorize",
     second_endpoint: str = "https://idp.payer.org/token",
+    challenge_methods: object = ("S256",),
 ) -> bytes:
-    return json.dumps(
-        {"authorization_endpoint": first_endpoint, "token_endpoint": second_endpoint}
-    ).encode()
+    payload: dict[str, object] = {
+        "authorization_endpoint": first_endpoint,
+        "token_endpoint": second_endpoint,
+    }
+    if challenge_methods is not None:
+        payload["code_challenge_methods_supported"] = (
+            list(challenge_methods) if isinstance(challenge_methods, tuple) else challenge_methods
+        )
+    return json.dumps(payload).encode()
 
 
 def _map(
@@ -96,7 +103,11 @@ def test_all_green_when_cors_headers_present_and_oauth_uris_match() -> None:
     cap = parse_capability(_sample_capability_bytes(cors=True))
     smart = parse_smart(_sample_smart_bytes())
     hdrs = HeaderFacts(
-        headers_captured=True, metadata_acao="*", smart_acao="*", smart_status_ok=True
+        headers_captured=True,
+        metadata_acao="*",
+        smart_acao="*",
+        metadata_hsts="max-age=31536000; includeSubDomains",
+        smart_status_ok=True,
     )
     res = _map(smart, cap, hdrs)
     assert all(a.answer == VERIFIED for a in res.values())
@@ -209,13 +220,88 @@ def test_unretrieved_and_unreadable_states_stay_distinct() -> None:
     assert unreadable["cors_declaration_agreement"].answer == UNREADABLE
     assert unreadable["oauth_uri_hygiene"].answer == UNREADABLE
     assert unreadable["cross_document_oauth_agreement"].answer == UNREADABLE
+    assert unreadable["pkce_s256"].answer == UNREADABLE
+    assert unreadable["r4_resource_type_hygiene"].answer == UNREADABLE
 
     not_served = _map(SMART_NOT_SERVED, parse_capability(_sample_capability_bytes()))
     assert not_served["smart_cors"].answer == NOT_RETRIEVED
     assert not_served["cross_document_oauth_agreement"].answer == FIELD_ABSENT
+    assert not_served["pkce_s256"].answer == NOT_RETRIEVED
 
     empty_smart = _map(parse_smart(b"{}"), parse_capability(_sample_capability_bytes()))
     assert empty_smart["cross_document_oauth_agreement"].answer == FIELD_ABSENT
+    assert empty_smart["pkce_s256"].answer == FIELD_ABSENT
+
+
+def test_pkce_s256_resource_type_hygiene_and_hsts_diagnostics() -> None:
+    # PKCE omitted, malformed, plain-included, and missing-S256
+    cap = parse_capability(_sample_capability_bytes(cors=True))
+    omitted_pkce = _map(parse_smart(_sample_smart_bytes(challenge_methods=None)), cap)
+    assert omitted_pkce["pkce_s256"].answer == FIELD_ABSENT
+
+    malformed_pkce = _map(parse_smart(_sample_smart_bytes(challenge_methods="S256")), cap)
+    assert malformed_pkce["pkce_s256"].answer == UNREADABLE
+
+    plain_pkce = _map(parse_smart(_sample_smart_bytes(challenge_methods=("S256", "plain"))), cap)
+    assert plain_pkce["pkce_s256"].answer == MISMATCH
+    assert "forbidden 'plain'" in plain_pkce["pkce_s256"].detail
+
+    no_s256 = _map(parse_smart(_sample_smart_bytes(challenge_methods=("plain",))), cap)
+    assert no_s256["pkce_s256"].answer == MISMATCH
+    assert "omits required 'S256'" in no_s256["pkce_s256"].detail
+
+    # Resource-type hygiene: non-R4 string, non-R4 fhirVersion (R5), R4B resource, empty rest
+    bad_res_doc = good_capability()
+    bad_res_doc["rest"][0]["resource"].append(  # type: ignore[index]
+        {"type": "AllergyIntolerance By Id", "interaction": [{"code": "read"}]}
+    )
+    bad_res_cap = parse_capability(json.dumps(bad_res_doc).encode())
+    assert bad_res_cap.non_r4_resource_types == ("AllergyIntolerance By Id",)
+    assert (
+        _map(parse_smart(_sample_smart_bytes()), bad_res_cap)["r4_resource_type_hygiene"].answer
+        == MISMATCH
+    )
+
+    r5_doc = good_capability()
+    r5_doc["fhirVersion"] = "5.0.0"
+    r5_doc["rest"][0]["resource"].append(  # type: ignore[index]
+        {"type": "ActorDefinition", "interaction": [{"code": "read"}]}
+    )
+    r5_cap = parse_capability(json.dumps(r5_doc).encode())
+    assert r5_cap.non_r4_resource_types == ()
+    assert (
+        _map(parse_smart(_sample_smart_bytes()), r5_cap)["r4_resource_type_hygiene"].answer
+        == FIELD_ABSENT
+    )
+
+    r4b_doc = good_capability()
+    r4b_doc["fhirVersion"] = "4.3.0"
+    r4b_doc["rest"][0]["resource"].append(  # type: ignore[index]
+        {"type": "SubscriptionTopic", "interaction": [{"code": "read"}]}
+    )
+    r4b_cap = parse_capability(json.dumps(r4b_doc).encode())
+    assert r4b_cap.non_r4_resource_types == ()
+    assert (
+        _map(parse_smart(_sample_smart_bytes()), r4b_cap)["r4_resource_type_hygiene"].answer
+        == VERIFIED
+    )
+
+    empty_rest_doc = good_capability()
+    empty_rest_doc["rest"] = [{"mode": "server", "resource": []}]
+    empty_rest_cap = parse_capability(json.dumps(empty_rest_doc).encode())
+    assert (
+        _map(parse_smart(_sample_smart_bytes()), empty_rest_cap)["r4_resource_type_hygiene"].answer
+        == FIELD_ABSENT
+    )
+
+    # HSTS: absent header vs zero max-age vs offline headers_not_captured
+    smart_ok = parse_smart(_sample_smart_bytes())
+    no_hsts = _map(smart_ok, cap, HeaderFacts(headers_captured=True, metadata_hsts=None))
+    assert no_hsts["hsts_header"].answer == NOT_PRESENT
+    zero_hsts = _map(smart_ok, cap, HeaderFacts(headers_captured=True, metadata_hsts="max-age=0"))
+    assert zero_hsts["hsts_header"].answer == MISMATCH
+    offline_hsts = _map(smart_ok, cap, HeaderFacts(headers_captured=False))
+    assert offline_hsts["hsts_header"].answer == HEADERS_NOT_CAPTURED
 
 
 def test_html_and_json_blocks_render_every_answer_cleanly() -> None:

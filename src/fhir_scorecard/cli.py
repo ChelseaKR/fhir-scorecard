@@ -50,6 +50,7 @@ from fhir_scorecard.coverage import (
     FrameOrg,
     classify,
     coverage_json,
+    map_page,
     read_frame,
     read_reviewed_rows_by_cohort,
     sbe_page,
@@ -94,6 +95,7 @@ from fhir_scorecard.operator import (
     load_operator_registry,
 )
 from fhir_scorecard.over_time import page as over_time_page
+from fhir_scorecard.platforms import PLATFORMS_API_PATH, platforms_json, platforms_page
 from fhir_scorecard.published import audit_published_grades
 from fhir_scorecard.readiness import ig_block_html, ig_block_json, ig_matrix_page
 from fhir_scorecard.readiness import page as readiness_page
@@ -272,6 +274,7 @@ def _grade_from_probes(
                 headers_captured=consensus.headers_captured,
                 metadata_acao=consensus.capability_cors,
                 smart_acao=consensus.smart_cors,
+                metadata_hsts=consensus.capability_hsts,
                 smart_status_ok=smart_retrieved,
             )
             if consensus is not None
@@ -357,6 +360,7 @@ def _grade_endpoint(
         smart_requested=True,
         capability_cors=metadata.access_control_allow_origin if metadata.ok else None,
         smart_cors=smart.access_control_allow_origin if smart.ok else None,
+        capability_hsts=metadata.strict_transport_security if metadata.ok else None,
         headers_captured=metadata.headers_captured,
     )
     probes_seen[endpoint.endpoint_id] = mine
@@ -418,6 +422,11 @@ def _grade_endpoint(
                 smart.access_control_allow_origin
                 if smart.ok and smart.access_control_allow_origin is not None
                 else (consensus.smart_cors if consensus is not None else None)
+            ),
+            metadata_hsts=(
+                metadata.strict_transport_security
+                if metadata.ok and metadata.strict_transport_security is not None
+                else (consensus.capability_hsts if consensus is not None else None)
             ),
             smart_status_ok=smart.ok or (consensus is not None and consensus.smart is not None),
         )
@@ -514,6 +523,7 @@ def _grade_one(
         headers_captured=metadata.headers_captured,
         metadata_acao=metadata.access_control_allow_origin if metadata.ok else None,
         smart_acao=smart.access_control_allow_origin if smart.ok else None,
+        metadata_hsts=metadata.strict_transport_security if metadata.ok else None,
         smart_status_ok=smart.ok,
     )
     return card, metadata, facts, smart_facts, headers
@@ -1426,6 +1436,7 @@ def _cmd_probe(args: argparse.Namespace) -> int:
             smart_requested=True,
             capability_cors=metadata.access_control_allow_origin if metadata.ok else None,
             smart_cors=smart.access_control_allow_origin if smart.ok else None,
+            capability_hsts=metadata.strict_transport_security if metadata.ok else None,
             headers_captured=metadata.headers_captured,
         )
     stamped = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -2225,6 +2236,7 @@ def _write_site(
         suffix=SBE_ROSTER_SUFFIX,
     )
     coverage = coverage_page(cov_orgs, origin) if cov_orgs else None
+    us_map_pg = map_page(cov_orgs, sbe_orgs, cohorts, origin) if (cov_orgs and sbe_orgs) else None
     sbe_coverage = sbe_page(sbe_orgs, origin) if sbe_orgs else None
     bundle_plan = _load_bundle_plan()
     pages = [
@@ -2236,6 +2248,8 @@ def _write_site(
             readiness_link=True,
             ig_readiness_link=True,
             sbe_coverage_link=sbe_coverage is not None,
+            platforms_link=True,
+            map_link=us_map_pg is not None,
         ),
         how_we_grade_page(origin),
         claim_page(origin),
@@ -2248,7 +2262,7 @@ def _write_site(
     pages.append(index_page(archive, origin, mode_of(history or {})))
     pages.append(availability_page(archive, origin))
     pages.append(over_time_page(archive, origin, grades=grades))
-    pages.extend(_optional_pages(coverage, sbe_coverage))
+    pages.extend(_optional_pages(coverage, sbe_coverage, us_map_pg))
     pages.extend(record_page(record, origin) for record in archive)
     cards_by_id = {card.endpoint_id: card for card in scorecards}
     census_kinds, census_page_list = _cohort_census_pages(cohorts, scorecards, declared)
@@ -2271,6 +2285,15 @@ def _write_site(
     )
     pages.append(
         ig_matrix_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
+    )
+    pages.append(
+        platforms_page(
+            endpoints,
+            history=history,
+            declared=declared,
+            as_of=retrieved_on,
+            origin=origin,
+        )
     )
     by_org, org_of = _organizations(scorecards)
     for card in scorecards:
@@ -2354,6 +2377,18 @@ def _write_site(
         origin=origin,
         api_path=SBE_COVERAGE_API_PATH,
         page_path=SBE_COVERAGE_PATH,
+    )
+    plat_target = out / PLATFORMS_API_PATH
+    plat_target.parent.mkdir(parents=True, exist_ok=True)
+    plat_target.write_text(
+        platforms_json(
+            endpoints,
+            history=history,
+            declared=declared,
+            generated_at=generated_at,
+            origin=origin,
+        ),
+        encoding="utf-8",
     )
     write_not_found(out, origin, generated_at)
     (out / "sitemap.xml").write_text(sitemap(pages, origin), encoding="utf-8")

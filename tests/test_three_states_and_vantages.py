@@ -320,6 +320,7 @@ def test_every_probe_and_report_field_has_a_stated_fate() -> None:
         "status",
         "capability_cors",
         "smart_cors",
+        "capability_hsts",
     }
     probe_dropped_when_reached = {"error", "failure_kind"}
     probe_decided = (

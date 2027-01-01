@@ -1,0 +1,331 @@
+{
+  "as_of": "2026-12-31",
+  "jurisdictions_covered": 51,
+  "curated_cohorts": 52,
+  "registry": {
+    "enabled_endpoints": 150,
+    "by_kind": {
+      "ehr": 8,
+      "payer": 55,
+      "payer_provider_directory": 53,
+      "provider": 27,
+      "reference": 7
+    },
+    "by_verification_basis": {
+      "live_capability": 126,
+      "publisher_documented": 24
+    }
+  },
+  "frames": {
+    "federal_marketplace_ffe": {
+      "states": 30,
+      "organizations": 176,
+      "populations": {
+        "verified": 94,
+        "documented_unreachable": 9,
+        "no_public_url_found": 73,
+        "not_yet_reviewed": 0
+      },
+      "verified_publishing_share": {
+        "outcome": "estimated",
+        "numerator": 94,
+        "denominator": 176,
+        "point": 0.5340909090909091,
+        "interval_low": 0.46045340169232507,
+        "interval_high": 0.6062720356939689,
+        "method": "wilson-score",
+        "confidence": 0.95,
+        "universe_size": 176,
+        "finite_population_correction": false,
+        "suppressed": false
+      }
+    },
+    "state_based_exchanges_sbe": {
+      "jurisdictions": 20,
+      "organizations": 131,
+      "populations": {
+        "verified": 63,
+        "documented_unreachable": 8,
+        "no_public_url_found": 60,
+        "not_yet_reviewed": 0
+      },
+      "verified_publishing_share": {
+        "outcome": "estimated",
+        "numerator": 63,
+        "denominator": 131,
+        "point": 0.48091603053435117,
+        "interval_low": 0.39712645951809417,
+        "interval_high": 0.5657929567821346,
+        "method": "wilson-score",
+        "confidence": 0.95,
+        "universe_size": 131,
+        "finite_population_correction": false,
+        "suppressed": false
+      },
+      "verified_surface_mix": {
+        "both_patient_access_and_provider_directory_live": 14,
+        "patient_access_only_live": 14,
+        "provider_directory_only_live": 35
+      },
+      "by_jurisdiction": {
+        "CO": {
+          "frame_organizations": 6,
+          "verified": 4,
+          "documented_unreachable": 0,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "CT": {
+          "frame_organizations": 3,
+          "verified": 1,
+          "documented_unreachable": 0,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "DC": {
+          "frame_organizations": 3,
+          "verified": 1,
+          "documented_unreachable": 0,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "GA": {
+          "frame_organizations": 9,
+          "verified": 7,
+          "documented_unreachable": 0,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "ID": {
+          "frame_organizations": 8,
+          "verified": 2,
+          "documented_unreachable": 0,
+          "no_public_url_found": 6,
+          "not_yet_reviewed": 0
+        },
+        "IL": {
+          "frame_organizations": 7,
+          "verified": 4,
+          "documented_unreachable": 1,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "KY": {
+          "frame_organizations": 3,
+          "verified": 2,
+          "documented_unreachable": 0,
+          "no_public_url_found": 1,
+          "not_yet_reviewed": 0
+        },
+        "MA": {
+          "frame_organizations": 8,
+          "verified": 2,
+          "documented_unreachable": 1,
+          "no_public_url_found": 5,
+          "not_yet_reviewed": 0
+        },
+        "MD": {
+          "frame_organizations": 6,
+          "verified": 3,
+          "documented_unreachable": 0,
+          "no_public_url_found": 3,
+          "not_yet_reviewed": 0
+        },
+        "ME": {
+          "frame_organizations": 4,
+          "verified": 1,
+          "documented_unreachable": 0,
+          "no_public_url_found": 3,
+          "not_yet_reviewed": 0
+        },
+        "MN": {
+          "frame_organizations": 6,
+          "verified": 4,
+          "documented_unreachable": 0,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "NJ": {
+          "frame_organizations": 5,
+          "verified": 2,
+          "documented_unreachable": 0,
+          "no_public_url_found": 3,
+          "not_yet_reviewed": 0
+        },
+        "NM": {
+          "frame_organizations": 4,
+          "verified": 1,
+          "documented_unreachable": 1,
+          "no_public_url_found": 2,
+          "not_yet_reviewed": 0
+        },
+        "NV": {
+          "frame_organizations": 9,
+          "verified": 6,
+          "documented_unreachable": 0,
+          "no_public_url_found": 3,
+          "not_yet_reviewed": 0
+        },
+        "NY": {
+          "frame_organizations": 12,
+          "verified": 5,
+          "documented_unreachable": 3,
+          "no_public_url_found": 4,
+          "not_yet_reviewed": 0
+        },
+        "PA": {
+          "frame_organizations": 14,
+          "verified": 6,
+          "documented_unreachable": 0,
+          "no_public_url_found": 8,
+          "not_yet_reviewed": 0
+        },
+        "RI": {
+          "frame_organizations": 2,
+          "verified": 1,
+          "documented_unreachable": 0,
+          "no_public_url_found": 1,
+          "not_yet_reviewed": 0
+        },
+        "VA": {
+          "frame_organizations": 8,
+          "verified": 4,
+          "documented_unreachable": 1,
+          "no_public_url_found": 3,
+          "not_yet_reviewed": 0
+        },
+        "VT": {
+          "frame_organizations": 2,
+          "verified": 1,
+          "documented_unreachable": 0,
+          "no_public_url_found": 1,
+          "not_yet_reviewed": 0
+        },
+        "WA": {
+          "frame_organizations": 12,
+          "verified": 6,
+          "documented_unreachable": 1,
+          "no_public_url_found": 5,
+          "not_yet_reviewed": 0
+        }
+      }
+    },
+    "california_combined": {
+      "jurisdictions": 1,
+      "organizations": 27,
+      "included_verified": 8,
+      "excluded": 19,
+      "verified_publishing_share": {
+        "outcome": "estimated",
+        "numerator": 8,
+        "denominator": 27,
+        "point": 0.2962962962962963,
+        "interval_low": 0.15853040469779758,
+        "interval_high": 0.4848068296414815,
+        "method": "wilson-score",
+        "confidence": 0.95,
+        "universe_size": null,
+        "finite_population_correction": false,
+        "suppressed": false
+      }
+    },
+    "medicare_advantage_national": {
+      "national_part_422_enrollment": 36043400,
+      "enrollment_floor": 100000,
+      "frame_parent_organizations": 32,
+      "frame_enrollment": 33042927,
+      "frame_share_of_national_pct": 91.68,
+      "live_verified_parents": 19,
+      "live_verified_enrollment": 29342136,
+      "live_verified_share_of_frame_enr_pct": 88.8,
+      "live_verified_share_of_national_enr_pct": 81.41,
+      "documented_unreachable_parents": 2,
+      "documented_unreachable_enrollment": 1278197,
+      "no_public_url_parents": 11,
+      "no_public_url_enrollment": 2422594,
+      "live_verified_parent_share": {
+        "outcome": "estimated",
+        "numerator": 19,
+        "denominator": 32,
+        "point": 0.59375,
+        "interval_low": 0.4226002487538287,
+        "interval_high": 0.7448036515733456,
+        "method": "wilson-score",
+        "confidence": 0.95,
+        "universe_size": null,
+        "finite_population_correction": false,
+        "suppressed": false
+      }
+    }
+  },
+  "payer_platform_concentration": {
+    "payer_endpoints_total": 108,
+    "payer_endpoints_measured": 76,
+    "payer_endpoints_unmeasured": 32,
+    "top_named_platforms": [
+      {
+        "software_name": "1up FHIR Server",
+        "endpoints": 9,
+        "organizations": 7
+      },
+      {
+        "software_name": "HAPI FHIR Server",
+        "endpoints": 9,
+        "organizations": 8
+      },
+      {
+        "software_name": "provider-fhir-service",
+        "endpoints": 6,
+        "organizations": 5
+      },
+      {
+        "software_name": "Epic",
+        "endpoints": 5,
+        "organizations": 5
+      },
+      {
+        "software_name": "AmeriHealth Caritas",
+        "endpoints": 4,
+        "organizations": 3
+      },
+      {
+        "software_name": "hos-fhir-server",
+        "endpoints": 3,
+        "organizations": 3
+      }
+    ],
+    "top_shared_hosts": [
+      {
+        "registrable_domain": "amerihealthcaritas.com",
+        "endpoints": 8,
+        "organizations": 3
+      },
+      {
+        "registrable_domain": "healthsparq.com",
+        "endpoints": 5,
+        "organizations": 5
+      },
+      {
+        "registrable_domain": "1up.health",
+        "endpoints": 3,
+        "organizations": 2
+      },
+      {
+        "registrable_domain": "elevancehealth.com",
+        "endpoints": 3,
+        "organizations": 3
+      },
+      {
+        "registrable_domain": "epichosted.com",
+        "endpoints": 3,
+        "organizations": 2
+      },
+      {
+        "registrable_domain": "safhir.io",
+        "endpoints": 3,
+        "organizations": 2
+      }
+    ]
+  },
+  "pre_cms_0057_f_baseline_ref": "data/baselines/2026-12-31-pre-cms-0057-f-baseline.json"
+}

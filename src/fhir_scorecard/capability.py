@@ -15,6 +15,180 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 
+#: Every resource type code in ``http://hl7.org/fhir/ValueSet/resource-types|4.0.1`` (146 concrete
+#: FHIR R4 resource types plus the two abstract root types ``Resource`` and ``DomainResource``).
+R4_RESOURCE_TYPES: frozenset[str] = frozenset(
+    {
+        "Account",
+        "ActivityDefinition",
+        "AdverseEvent",
+        "AllergyIntolerance",
+        "Appointment",
+        "AppointmentResponse",
+        "AuditEvent",
+        "Basic",
+        "Binary",
+        "BiologicallyDerivedProduct",
+        "BodyStructure",
+        "Bundle",
+        "CapabilityStatement",
+        "CarePlan",
+        "CareTeam",
+        "CatalogEntry",
+        "ChargeItem",
+        "ChargeItemDefinition",
+        "Claim",
+        "ClaimResponse",
+        "ClinicalImpression",
+        "CodeSystem",
+        "Communication",
+        "CommunicationRequest",
+        "CompartmentDefinition",
+        "Composition",
+        "ConceptMap",
+        "Condition",
+        "Consent",
+        "Contract",
+        "Coverage",
+        "CoverageEligibilityRequest",
+        "CoverageEligibilityResponse",
+        "DetectedIssue",
+        "Device",
+        "DeviceDefinition",
+        "DeviceMetric",
+        "DeviceRequest",
+        "DeviceUseStatement",
+        "DiagnosticReport",
+        "DocumentManifest",
+        "DocumentReference",
+        "DomainResource",
+        "EffectEvidenceSynthesis",
+        "Encounter",
+        "Endpoint",
+        "EnrollmentRequest",
+        "EnrollmentResponse",
+        "EpisodeOfCare",
+        "EventDefinition",
+        "Evidence",
+        "EvidenceVariable",
+        "ExampleScenario",
+        "ExplanationOfBenefit",
+        "FamilyMemberHistory",
+        "Flag",
+        "Goal",
+        "GraphDefinition",
+        "Group",
+        "GuidanceResponse",
+        "HealthcareService",
+        "ImagingStudy",
+        "Immunization",
+        "ImmunizationEvaluation",
+        "ImmunizationRecommendation",
+        "ImplementationGuide",
+        "InsurancePlan",
+        "Invoice",
+        "Library",
+        "Linkage",
+        "List",
+        "Location",
+        "Measure",
+        "MeasureReport",
+        "Media",
+        "Medication",
+        "MedicationAdministration",
+        "MedicationDispense",
+        "MedicationKnowledge",
+        "MedicationRequest",
+        "MedicationStatement",
+        "MedicinalProduct",
+        "MedicinalProductAuthorization",
+        "MedicinalProductContraindication",
+        "MedicinalProductIndication",
+        "MedicinalProductIngredient",
+        "MedicinalProductInteraction",
+        "MedicinalProductManufactured",
+        "MedicinalProductPackaged",
+        "MedicinalProductPharmaceutical",
+        "MedicinalProductUndesirableEffect",
+        "MessageDefinition",
+        "MessageHeader",
+        "MolecularSequence",
+        "NamingSystem",
+        "NutritionOrder",
+        "Observation",
+        "ObservationDefinition",
+        "OperationDefinition",
+        "OperationOutcome",
+        "Organization",
+        "OrganizationAffiliation",
+        "Parameters",
+        "Patient",
+        "PaymentNotice",
+        "PaymentReconciliation",
+        "Person",
+        "PlanDefinition",
+        "Practitioner",
+        "PractitionerRole",
+        "Procedure",
+        "Provenance",
+        "Questionnaire",
+        "QuestionnaireResponse",
+        "RelatedPerson",
+        "RequestGroup",
+        "ResearchDefinition",
+        "ResearchElementDefinition",
+        "ResearchStudy",
+        "ResearchSubject",
+        "Resource",
+        "RiskAssessment",
+        "RiskEvidenceSynthesis",
+        "Schedule",
+        "SearchParameter",
+        "ServiceRequest",
+        "Slot",
+        "Specimen",
+        "SpecimenDefinition",
+        "StructureDefinition",
+        "StructureMap",
+        "Subscription",
+        "Substance",
+        "SubstanceNucleicAcid",
+        "SubstancePolymer",
+        "SubstanceProtein",
+        "SubstanceReferenceInformation",
+        "SubstanceSourceMaterial",
+        "SubstanceSpecification",
+        "SupplyDelivery",
+        "SupplyRequest",
+        "Task",
+        "TerminologyCapabilities",
+        "TestReport",
+        "TestScript",
+        "ValueSet",
+        "VerificationResult",
+        "VisionPrescription",
+    }
+)
+
+#: Resource types introduced in FHIR R4B (v4.3.0), accepted alongside :data:`R4_RESOURCE_TYPES`
+#: when ``fhirVersion`` declares ``4.3.*``.
+R4B_ADDED_RESOURCE_TYPES: frozenset[str] = frozenset(
+    {
+        "AdministrableProductDefinition",
+        "Citation",
+        "ClinicalUseDefinition",
+        "EvidenceReport",
+        "Ingredient",
+        "ManufacturedItemDefinition",
+        "NutritionProduct",
+        "PackagedProductDefinition",
+        "RegulatedAuthorization",
+        "SubscriptionStatus",
+        "SubscriptionTopic",
+        "SubstanceDefinition",
+    }
+)
+
 
 @dataclass(frozen=True)
 class CapabilityFacts:
@@ -92,6 +266,7 @@ class CapabilityFacts:
     security_cors: bool | None = None
     oauth_authorize_uris: tuple[str, ...] = field(default=())
     oauth_token_uris: tuple[str, ...] = field(default=())
+    non_r4_resource_types: tuple[str, ...] = field(default=())
 
 
 @dataclass(frozen=True)
@@ -111,6 +286,7 @@ class SmartFacts:
     grant_types: tuple[str, ...] | None = None
     capabilities: tuple[str, ...] | None = None
     scopes: tuple[str, ...] | None = None
+    code_challenge_methods: tuple[str, ...] | None = None
     # A field present with a value that is not a list of strings. Named rather than read as
     # absent or empty, because either of those would be a claim the document did not make.
     malformed_fields: tuple[str, ...] = field(default=())
@@ -364,6 +540,24 @@ def _declarations(rest: dict[str, object], resources: list[dict[str, object]]) -
     )
 
 
+def _non_r4_types(
+    fhir_version: str | None, resource_interactions: tuple[tuple[str, tuple[str, ...]], ...]
+) -> tuple[str, ...]:
+    """Declared ``rest.resource.type`` strings outside the FHIR R4 (or R4B) ``ResourceType`` set.
+
+    Evaluated only when ``fhirVersion`` is omitted or declares R4 (``4.0.*``) or R4B (``4.3.*``);
+    STU3 and R5 documents carry their own value sets and always yield ``()`` here.
+    """
+    if fhir_version is not None and not fhir_version.startswith(("4.0", "4.3")):
+        return ()
+    allowed = (
+        R4_RESOURCE_TYPES | R4B_ADDED_RESOURCE_TYPES
+        if fhir_version is not None and fhir_version.startswith("4.3")
+        else R4_RESOURCE_TYPES
+    )
+    return tuple(name for name, _ in resource_interactions if name not in allowed)
+
+
 def parse_capability(body: bytes) -> CapabilityFacts:
     digest = hashlib.sha256(body).hexdigest()
     try:
@@ -400,10 +594,12 @@ def parse_capability(body: bytes) -> CapabilityFacts:
         c for c in (_canonical(v) for v in _as_list(doc.get("implementationGuide"))) if c
     )
     oauth_auth, oauth_tok = _security_oauth_uris(doc)
+    fhir_ver = _as_str(doc.get("fhirVersion"))
+    res_interactions = _resource_interactions(resources)
     return CapabilityFacts(
         parsed=True,
         resource_type_ok=True,
-        fhir_version=_as_str(doc.get("fhirVersion")),
+        fhir_version=fhir_ver,
         software_name=_as_str(software.get("name")),
         software_version=_as_str(software.get("version")),
         implementation_description=_as_str(implementation.get("description")),
@@ -414,7 +610,7 @@ def parse_capability(body: bytes) -> CapabilityFacts:
         resources_with_interactions=with_interactions,
         supported_profiles=tuple(profiles),
         conformance_profiles=tuple(_conformance_profiles(doc, resources)),
-        resource_interactions=_resource_interactions(resources),
+        resource_interactions=res_interactions,
         declares_oauth_security=_security_declares_oauth(doc),
         document_sha256=digest,
         interaction_entries=declarations.interaction_entries,
@@ -427,6 +623,7 @@ def parse_capability(body: bytes) -> CapabilityFacts:
         security_cors=_security_cors(doc),
         oauth_authorize_uris=oauth_auth,
         oauth_token_uris=oauth_tok,
+        non_r4_resource_types=_non_r4_types(fhir_ver, res_interactions),
     )
 
 
@@ -435,6 +632,7 @@ _SMART_LIST_FIELDS: tuple[tuple[str, str], ...] = (
     ("grant_types_supported", "grant_types"),
     ("capabilities", "capabilities"),
     ("scopes_supported", "scopes"),
+    ("code_challenge_methods_supported", "code_challenge_methods"),
 )
 
 
@@ -483,5 +681,6 @@ def parse_smart(body: bytes) -> SmartFacts:
         grant_types=lists["grant_types"],
         capabilities=lists["capabilities"],
         scopes=lists["scopes"],
+        code_challenge_methods=lists["code_challenge_methods"],
         malformed_fields=malformed,
     )

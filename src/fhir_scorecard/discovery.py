@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import html
 import ipaddress
+import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -40,7 +41,7 @@ NOT_RETRIEVED = "not_retrieved"
 ANSWERS: dict[str, str] = {
     VERIFIED: "verified",
     NOT_PRESENT: "header not present",
-    MISMATCH: "contradiction or unsafe URI",
+    MISMATCH: "contradiction or spec mismatch",
     FIELD_ABSENT: "optional declaration absent",
     HEADERS_NOT_CAPTURED: "HTTP headers not captured (fixture or legacy artifact)",
     UNREADABLE: "could not be read",
@@ -61,11 +62,12 @@ OBSERVATION_NOTE = (
 
 @dataclass(frozen=True)
 class HeaderFacts:
-    """Observed HTTP CORS response headers from the two discovery GETs, when captured."""
+    """Observed HTTP CORS and HSTS response headers from the two discovery GETs, when captured."""
 
     headers_captured: bool = False
     metadata_acao: str | None = None
     smart_acao: str | None = None
+    metadata_hsts: str | None = None
     smart_status_ok: bool = False
 
 
@@ -128,6 +130,24 @@ QUESTIONS: tuple[Question, ...] = (
         "CapabilityStatement oauth-uris extension agrees with SMART discovery endpoints",
         "SMART App Launch & CapabilityStatement: rest.security",
         _SMART_PAGE,
+    ),
+    Question(
+        "pkce_s256",
+        "SMART discovery declares S256 (and excludes plain) in code_challenge_methods_supported",
+        "SMART App Launch: code_challenge_methods_supported (PKCE)",
+        _SMART_PAGE,
+    ),
+    Question(
+        "r4_resource_type_hygiene",
+        "CapabilityStatement rest.resource.type names only valid FHIR R4 ResourceType codes",
+        "CapabilityStatement: rest.resource.type (Required ResourceType binding)",
+        _CAPABILITY_PAGE,
+    ),
+    Question(
+        "hsts_header",
+        "/metadata response carries Strict-Transport-Security (HSTS) with positive max-age",
+        "FHIR R4 HTTP: Transport security (HTTPS)",
+        _HTTP_PAGE,
     ),
 )
 
@@ -350,6 +370,78 @@ def _oauth_agreement(facts: CapabilityFacts, smart: SmartFacts) -> tuple[str, st
     )
 
 
+_HSTS_MAX_AGE_RE = re.compile(r"(?:^|;)\s*max-age\s*=\s*\"?(\d+)\"?(?:\s*;|\s*$)", re.IGNORECASE)
+
+
+def _pkce_s256(smart: SmartFacts) -> tuple[str, str]:
+    if not smart.observed or smart.not_served:
+        return NOT_RETRIEVED, "SMART discovery document was not retrieved on this run"
+    if smart.empty_object:
+        return FIELD_ABSENT, "SMART discovery is an empty JSON object"
+    if not smart.parsed:
+        return UNREADABLE, smart.parse_error or "the SMART document could not be parsed"
+    if "code_challenge_methods_supported" in smart.malformed_fields:
+        return UNREADABLE, "code_challenge_methods_supported is present and not an array of strings"
+    methods = smart.code_challenge_methods
+    if methods is None:
+        return (
+            FIELD_ABSENT,
+            "code_challenge_methods_supported is omitted (required in SMART v2, absent in v1)",
+        )
+    has_s256 = "S256" in methods
+    has_plain = "plain" in methods
+    if has_s256 and not has_plain:
+        return VERIFIED, f"code_challenge_methods_supported declares {list(methods)!r}"
+    reasons: list[str] = []
+    if not has_s256:
+        reasons.append("omits required 'S256'")
+    if has_plain:
+        reasons.append("includes forbidden 'plain'")
+    return MISMATCH, f"code_challenge_methods_supported {list(methods)!r} " + " and ".join(reasons)
+
+
+def _r4_resource_hygiene(facts: CapabilityFacts) -> tuple[str, str]:
+    if not facts.observed:
+        return NOT_RETRIEVED, "no vantage retrieved the CapabilityStatement"
+    if not facts.parsed or not facts.resource_type_ok:
+        return UNREADABLE, facts.parse_error or "the document is not a CapabilityStatement"
+    ver = facts.fhir_version
+    if ver is not None and not ver.startswith(("4.0", "4.3")):
+        return (
+            FIELD_ABSENT,
+            f"CapabilityStatement declares non-R4 fhirVersion {ver!r}; R4 ResourceType check skipped",
+        )
+    if not facts.resource_interactions:
+        return FIELD_ABSENT, "CapabilityStatement declares no readable rest.resource.type entries"
+    if facts.non_r4_resource_types:
+        bad = ", ".join(repr(name) for name in facts.non_r4_resource_types)
+        return MISMATCH, f"non-R4 rest.resource.type code(s): {bad}"
+    return (
+        VERIFIED,
+        f"all {len(facts.resource_interactions)} distinct rest.resource.type code(s) match "
+        f"FHIR {ver or 'R4'} ResourceType",
+    )
+
+
+def _hsts_header(facts: CapabilityFacts, headers: HeaderFacts) -> tuple[str, str]:
+    if not facts.observed:
+        return NOT_RETRIEVED, "no vantage retrieved /metadata on this run"
+    if not headers.headers_captured:
+        return (
+            HEADERS_NOT_CAPTURED,
+            "graded from captured document bytes without live HTTP response headers",
+        )
+    if not headers.metadata_hsts:
+        return NOT_PRESENT, "response omitted Strict-Transport-Security"
+    match = _HSTS_MAX_AGE_RE.search(headers.metadata_hsts)
+    if match is not None and int(match.group(1)) > 0:
+        return VERIFIED, f"Strict-Transport-Security: {headers.metadata_hsts!r}"
+    return (
+        MISMATCH,
+        f"Strict-Transport-Security omits a positive max-age directive: {headers.metadata_hsts!r}",
+    )
+
+
 def answers(
     smart: SmartFacts,
     facts: CapabilityFacts,
@@ -361,6 +453,9 @@ def answers(
         "cors_declaration_agreement": _cors_agreement(facts, headers),
         "oauth_uri_hygiene": _oauth_hygiene(facts, smart),
         "cross_document_oauth_agreement": _oauth_agreement(facts, smart),
+        "pkce_s256": _pkce_s256(smart),
+        "r4_resource_type_hygiene": _r4_resource_hygiene(facts),
+        "hsts_header": _hsts_header(facts, headers),
     }
     return tuple(Answer(question, *pairs[question.key]) for question in QUESTIONS)
 

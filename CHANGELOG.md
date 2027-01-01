@@ -14,6 +14,34 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- **National Medicare Advantage enrollment frame (`/medicare-advantage/`), client-rendered JS
+  portal verification (Wave nineteen), platform concentration report (`/platforms/`), 51-state US
+  coverage map (`/map/`), PKCE/R4-hygiene/HSTS discovery diagnostics, Zenodo metadata, and
+  `2026-12-31` pre–CMS-0057-F baseline.**
+  - *Wave nineteen & Medicare Advantage frame:* Frozen CMS's December 2026 Monthly Enrollment by
+    Contract PUF (`Monthly_Report_By_Contract_2026_12.csv`, Part 422 Medicare Advantage contracts)
+    at `>= 100,000` enrolled beneficiaries (`data/frames/medicare-advantage-parent-orgs-2026-12.csv`:
+    `32` parent organizations covering `33,042,927` of `36,043,400` US MA enrollees, `91.68%`),
+    added `data/cohorts/medicare-advantage.json` (`19` live-verified parents covering `29,342,136`
+    enrollees — `81.41%` of all US MA enrollment, `2` `publisher_documented`, `11` excluded), and
+    inspected client-rendered JavaScript portals in an unauthenticated browser. Added `6` registry
+    endpoints (`4` `live_capability`: `devoted-health-provider-directory`,
+    `mcs-classicare-patient-access`, `mcs-classicare-provider-directory`,
+    `clover-health-patient-access`; `2` `publisher_documented`: `bcbsma-patient-access`,
+    `healthfirst-provider-directory`), bringing `data/registry.json` to **150** enabled endpoints
+    (**126** `live_capability`, **24** `publisher_documented`) across **52** curated cohorts.
+  - *Discovery diagnostics (`discovery.py`, `capability.py`, `fetch.py`):* Added passive
+    `Strict-Transport-Security` header capture and three ungraded, corpus-cited discovery checks
+    (`pkce_s256` on `code_challenge_methods_supported`, `r4_resource_type_hygiene` against the
+    148 FHIR R4 `ResourceType` codes and 12 R4B additions, and `hsts_header`), catching non-R4
+    pseudo-types (`bcbsri-patient-access`) and leaked engine tables (`paramount-interoperability`)
+    in the wild without touching grades or `scorecards.json`.
+  - *Platform concentration & 51-jurisdiction US SVG map:* Published `/platforms/` and
+    `api/platforms.json` (`platforms.py`), `/map/` and
+    `docs/assets/us-51-jurisdiction-fhir-map-2026.svg` (`coverage.us_map_svg`), the unified
+    national findings brief (`docs/findings/2026-12-31-fifty-state-plus-dc-fhir-census.md` +
+    `.json`), `.zenodo.json`, `scripts/publish-external-probe.sh`, and the pre–CMS-0057-F baseline
+    receipt (`data/baselines/2026-12-31-pre-cms-0057-f-baseline.json`).
 - **Expanded curated cohort coverage to all 50 US states and the District of Columbia (Wave
   eighteen: 20 State-Based Exchange jurisdictions, 131 state-issuer organizations, 13 registry
   endpoints, `/sbe-coverage/`).** Joined CMS/CCIIO's PY2026 State-Based Exchange QHP Public Use

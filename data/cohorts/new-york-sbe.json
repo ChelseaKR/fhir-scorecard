@@ -86,15 +86,9 @@
         "ny-sbe"
       ],
       "obligation_basis": "none-through-this-roster",
-      "excluded": {
-        "reason": "Healthfirst's developer portal (devportal.healthfirst.org) and interoperability landing page (interoperability.healthfirst.org) serve client-rendered JavaScript shells carrying no FHIR base URL in the HTML returned to an unauthenticated client.",
-        "basis": "portal_reviewed",
-        "reviewed": {
-          "method": "retrieved https://devportal.healthfirst.org/ and https://interoperability.healthfirst.org/ (both HTTP 200) on this date from the davis-ca residential vantage; confirmed neither response body prints a FHIR server hostname or base path",
-          "date": "2026-12-31",
-          "source": "https://devportal.healthfirst.org/"
-        }
-      }
+      "endpoints": [
+        "healthfirst-provider-directory"
+      ]
     },
     {
       "id": "highmark-bluecross-blueshield-of-western-and-northeast-ny",

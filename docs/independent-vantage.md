@@ -51,6 +51,16 @@ without exposing secrets to the `grade` job or mutating `main`.
    (vantage-local TLS interception)—and publishes the structured `network_split` record in
    `api/endpoint/<id>.json` and `network_splits_count` in `api/index.json`.
 
+## One-command publish script (`scripts/publish-external-probe.sh`)
+
+Run `scripts/publish-external-probe.sh` directly or from `launchd` / `cron` to probe all enabled
+registry endpoints (including CORS and HSTS response headers) and push the timestamped
+`probes-davis-ca-residential.json` artifact onto `origin/external-probes`:
+
+```bash
+./scripts/publish-external-probe.sh
+```
+
 ## macOS `launchd` schedule (`~/Library/LaunchAgents/com.chelseakr.fhir-scorecard-probe.plist`)
 
 ```xml

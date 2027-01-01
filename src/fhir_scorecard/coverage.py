@@ -75,6 +75,7 @@ COVERAGE_PATH = "coverage"
 COVERAGE_API_PATH = "api/coverage.json"
 SBE_COVERAGE_PATH = "sbe-coverage"
 SBE_COVERAGE_API_PATH = "api/sbe-coverage.json"
+US_MAP_PATH = "map"
 
 #: Small-cell suppression floor for named-organization publishing shares (ADR 0010, matching
 #: mrf-honest ADR 0007). Below 20 reviewed organizations a 95% Wilson interval spans more than
@@ -621,7 +622,261 @@ def _headline_and_tail(orgs: list[FrameOrg]) -> tuple[str, str]:
     return headline, unreviewed_tail
 
 
-def sbe_page(orgs: list[FrameOrg], origin: str) -> Page:
+#: 12x8 US cartogram grid coordinates ``(col, row)`` for all 50 US states and DC (51 total).
+US_TILE_GRID: dict[str, tuple[int, int]] = {
+    "AK": (0, 0),
+    "ME": (11, 0),
+    "VT": (10, 1),
+    "NH": (11, 1),
+    "WA": (1, 2),
+    "ID": (2, 2),
+    "MT": (3, 2),
+    "ND": (4, 2),
+    "MN": (5, 2),
+    "IL": (6, 2),
+    "WI": (7, 2),
+    "MI": (8, 2),
+    "NY": (9, 2),
+    "RI": (10, 2),
+    "MA": (11, 2),
+    "OR": (1, 3),
+    "NV": (2, 3),
+    "WY": (3, 3),
+    "SD": (4, 3),
+    "IA": (5, 3),
+    "IN": (6, 3),
+    "OH": (7, 3),
+    "PA": (8, 3),
+    "NJ": (9, 3),
+    "CT": (10, 3),
+    "CA": (1, 4),
+    "UT": (2, 4),
+    "CO": (3, 4),
+    "NE": (4, 4),
+    "MO": (5, 4),
+    "KY": (6, 4),
+    "WV": (7, 4),
+    "VA": (8, 4),
+    "MD": (9, 4),
+    "DE": (10, 4),
+    "AZ": (2, 5),
+    "NM": (3, 5),
+    "KS": (4, 5),
+    "AR": (5, 5),
+    "TN": (6, 5),
+    "NC": (7, 5),
+    "SC": (8, 5),
+    "DC": (9, 5),
+    "OK": (4, 6),
+    "LA": (5, 6),
+    "MS": (6, 6),
+    "AL": (7, 6),
+    "GA": (8, 6),
+    "HI": (0, 7),
+    "TX": (4, 7),
+    "FL": (8, 7),
+}
+
+
+def _tile_fill(verified: int, total: int) -> str:
+    if total <= 0:
+        return "#64748b"
+    if verified == 0:
+        return "#92400e"
+    ratio = verified / total
+    if ratio >= 0.60:
+        return "#1e3a8a"
+    if ratio >= 0.35:
+        return "#1d4ed8"
+    return "#334155"
+
+
+def _state_cohort_map(cohorts: Sequence[Cohort]) -> dict[str, str]:
+    by_state: dict[str, str] = {}
+    for c in cohorts:
+        if c.cohort_id == "california":
+            by_state["CA"] = "california"
+        for m in c.members:
+            for prog in m.programs:
+                if (prog.endswith("-marketplace") and len(prog) == 14) or (
+                    prog.endswith("-sbe") and len(prog) == 6
+                ):
+                    by_state.setdefault(prog[:2].upper(), c.cohort_id)
+    return by_state
+
+
+def _jurisdiction_cells(
+    ffe_orgs: Sequence[FrameOrg],
+    sbe_orgs: Sequence[FrameOrg],
+    cohorts: Sequence[Cohort],
+) -> dict[str, tuple[str, int, int, str]]:
+    """Map state code -> ``(frame_tag, verified_count, total_count, cohort_id)``."""
+    cohort_of = _state_cohort_map(cohorts)
+    cells: dict[str, tuple[str, int, int, str]] = {}
+    for tag, group in (("FFE", ffe_orgs), ("SBE", sbe_orgs)):
+        by_st: dict[str, list[FrameOrg]] = {}
+        for org in group:
+            by_st.setdefault(org.state, []).append(org)
+        for st, rows in by_st.items():
+            ver = sum(1 for r in rows if r.population == VERIFIED)
+            cells[st] = (tag, ver, len(rows), cohort_of.get(st, ""))
+    for c in cohorts:
+        if c.cohort_id == "california":
+            cells["CA"] = ("CA", len(c.included), len(c.members), "california")
+    return cells
+
+
+def us_map_svg(
+    ffe_orgs: Sequence[FrameOrg],
+    sbe_orgs: Sequence[FrameOrg],
+    cohorts: Sequence[Cohort],
+    *,
+    standalone: bool = False,
+) -> str:
+    """Zero-JS 51-jurisdiction US cartogram tile map across FFE (30), SBE (20), and CA (1)."""
+    cells = _jurisdiction_cells(ffe_orgs, sbe_orgs, cohorts)
+    if len(cells) < 51:
+        return ""
+    tot_ver = sum(v for _, v, _, _ in cells.values())
+    tot_orgs = sum(n for _, _, n, _ in cells.values())
+    tiles: list[str] = []
+    for st, (col, row) in sorted(US_TILE_GRID.items()):
+        tag, ver, total, cid = cells[st]
+        x = 18 + col * 60
+        y = 64 + row * 50
+        fill = _tile_fill(ver, total)
+        stroke = "#fcd34d" if tag != "FFE" else "#93c5fd"
+        inner = (
+            f'<rect x="{x}" y="{y}" width="54" height="44" rx="5" fill="{fill}" stroke="{stroke}"/>'
+            f'<text x="{x + 27}" y="{y + 18}" fill="#fff" font-size="12" font-weight="700">'
+            f"{st}</text>"
+            f'<text x="{x + 27}" y="{y + 34}" fill="#e2e8f0" font-size="10.5">{ver}/{total}</text>'
+        )
+        if not standalone and cid:
+            tiles.append(
+                f'<a href="/{html.escape(cid)}/" aria-label="{st} ({tag}): {ver}/{total} verified">'
+                f"{inner}</a>"
+            )
+        else:
+            tiles.append(inner)
+    summary = (
+        f"51-jurisdiction US public FHIR endpoint census map (all 50 states and DC): "
+        f"{tot_ver} of {tot_orgs} state-program organizations verified across 30 FFE states, "
+        "20 SBE jurisdictions, and California."
+    )
+    xmlns = ' xmlns="http://www.w3.org/2000/svg"' if standalone else ""
+    style = "" if standalone else ' style="max-width:100%;height:auto;margin:0.75rem 0 1.25rem;"'
+    return (
+        f'<svg{xmlns} viewBox="0 0 750 496" role="img" aria-label="{html.escape(summary)}"{style} '
+        'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+        '<rect x="1" y="1" width="748" height="494" rx="8" fill="#0f172a" stroke="#334155"/>'
+        '<text x="18" y="26" fill="#f8fafc" font-size="15" font-weight="700">'
+        "50-State + DC Public Payer FHIR Discovery Census (Verified / Frame Orgs)</text>"
+        '<text x="18" y="45" fill="#cbd5e1" font-size="11.5">'
+        f"All 51 US jurisdictions reviewed ({tot_ver} of {tot_orgs} state-program rows verified; "
+        "blue border = FFE, gold border = SBE / CA)</text>"
+        f'<g text-anchor="middle" stroke-width="1.5">{"".join(tiles)}</g>'
+        '<rect x="18" y="472" width="12" height="12" rx="2" fill="#1e3a8a"/>'
+        '<text x="35" y="482" fill="#cbd5e1" font-size="11">&gt;=60% verified</text>'
+        '<rect x="135" y="472" width="12" height="12" rx="2" fill="#1d4ed8"/>'
+        '<text x="152" y="482" fill="#cbd5e1" font-size="11">35%-59%</text>'
+        '<rect x="225" y="472" width="12" height="12" rx="2" fill="#334155"/>'
+        '<text x="242" y="482" fill="#cbd5e1" font-size="11">1%-34%</text>'
+        '<rect x="308" y="472" width="12" height="12" rx="2" fill="#92400e"/>'
+        '<text x="325" y="482" fill="#cbd5e1" font-size="11">0% live-verified</text>'
+        "</svg>"
+    )
+
+
+def map_page(
+    ffe_orgs: Sequence[FrameOrg],
+    sbe_orgs: Sequence[FrameOrg],
+    cohorts: Sequence[Cohort],
+    origin: str,
+) -> Page | None:
+    """Dedicated 50-state + DC interactive zero-JS SVG map page at ``/map/``."""
+    cells = _jurisdiction_cells(ffe_orgs, sbe_orgs, cohorts)
+    if len(cells) < 51:
+        return None
+    svg = us_map_svg(ffe_orgs, sbe_orgs, cohorts)
+    tot_ver = sum(v for _, v, _, _ in cells.values())
+    tot_orgs = sum(n for _, _, n, _ in cells.values())
+    rows = "".join(
+        f'<tr><th scope="row">{st}</th><td>{tag}</td><td>{ver}</td><td>{total}</td>'
+        f'<td><a href="/{html.escape(cid)}/"><code>/{html.escape(cid)}/</code></a></td></tr>'
+        for st, (tag, ver, total, cid) in sorted(cells.items())
+    )
+    ma_note = (
+        ' See also the <a href="/medicare-advantage/">national Medicare Advantage '
+        "parent-organization cohort</a>."
+        if any(c.cohort_id == "medicare-advantage" for c in cohorts)
+        else ""
+    )
+    body = f"""
+<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
+<li class="usa-breadcrumb__list-item">
+<a href="/" class="usa-breadcrumb__link"><span>Home</span></a></li>
+<li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+<span>50-state + DC coverage map</span></li>
+</ol></nav>
+<p class="eyebrow">51-jurisdiction national overview</p>
+<h1>50-state and District of Columbia public FHIR discovery map</h1>
+<p class="lede">Every US state and DC is covered by a fixed public issuer roster: 30
+HealthCare.gov states (<a href="/{COVERAGE_PATH}/">federal-marketplace census</a>), 20
+State-Based Exchange jurisdictions (<a href="/{SBE_COVERAGE_PATH}/">SBE census</a>), and
+<a href="/california/">California</a> ({tot_ver} of {tot_orgs} state-program rows verified from a
+retrieved CapabilityStatement).{ma_note}</p>
+<div class="usa-alert usa-alert--info usa-alert--slim"><div class="usa-alert__body">
+<p class="usa-alert__text">Select any tile below to open that jurisdiction's curated cohort page.
+The three frames have distinct regulatory hooks (45 CFR 156.221 on HealthCare.gov, Medicaid
+managed care in Medi-Cal, and <code>none-through-this-roster</code> on State-Based Exchanges) and
+keep their formal statistical intervals separate on <a href="/{COVERAGE_PATH}/">/{
+        COVERAGE_PATH
+    }/</a>
+and <a href="/{SBE_COVERAGE_PATH}/">/{SBE_COVERAGE_PATH}/</a>.</p>
+</div></div>
+{svg}
+<h2>All 51 jurisdictions</h2>
+<table class="usa-table usa-table--striped">
+<caption>50 US states and DC by exchange frame and verified public FHIR discovery count</caption>
+<thead><tr><th scope="col">Jurisdiction</th><th scope="col">Frame</th>
+<th scope="col">Verified</th><th scope="col">Roster orgs</th>
+<th scope="col">Cohort page</th></tr></thead>
+<tbody>{rows}</tbody></table>
+{
+        json_ld(
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "50-state and DC public payer FHIR discovery census map",
+                "description": (
+                    "Zero-JS 51-jurisdiction US map of verified public FHIR endpoint discovery "
+                    "across 30 HealthCare.gov states, 20 State-Based Exchanges, and California."
+                ),
+                "url": f"{origin}/{US_MAP_PATH}/",
+                "isAccessibleForFree": True,
+            }
+        )
+    }
+"""
+    return Page(
+        path=US_MAP_PATH,
+        title="50-state + DC public payer FHIR discovery map",
+        description=(
+            f"All 50 US states and DC mapped across fixed public issuer rosters ({tot_ver} of "
+            f"{tot_orgs} state-program rows verified from a live CapabilityStatement)."
+        ),
+        body=body,
+        priority="0.8",
+    )
+
+
+def sbe_page(
+    orgs: list[FrameOrg],
+    origin: str,
+    *,
+    us_map_html: str = "",
+) -> Page:
     """Coverage tracker for the 20 non-California State-Based Exchange jurisdictions."""
     tally = counts(orgs)
     reviewed = [org for org in orgs if org.reviewed]
@@ -663,6 +918,7 @@ populations below are never summed.</p>
 </div></div>
 <h2>The four populations</h2>
 {svg}
+{f"<h2>All 50 states and DC at a glance</h2>{us_map_html}" if us_map_html else ""}
 <table class="usa-table usa-table--striped">
 <caption>Organizations on the CMS PY2026 State-Based Exchange QHP + URR Individual Medical frame</caption>
 <thead><tr><th scope="col">Population</th><th scope="col">Organizations</th>

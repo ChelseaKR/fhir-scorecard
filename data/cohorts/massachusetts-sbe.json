@@ -31,15 +31,9 @@
         "ma-sbe"
       ],
       "obligation_basis": "none-through-this-roster",
-      "excluded": {
-        "reason": "Blue Cross Blue Shield of Massachusetts's developer portal (developer.bluecrossma.com/interops-fhir) serves a client-rendered JavaScript shell carrying no FHIR base URL in the HTML returned to an unauthenticated automated client.",
-        "basis": "portal_reviewed",
-        "reviewed": {
-          "method": "retrieved https://developer.bluecrossma.com/ and https://developer.bluecrossma.com/interops-fhir (both HTTP 200) on this date from the davis-ca residential vantage; neither response body contains a FHIR server hostname or base path",
-          "date": "2026-12-31",
-          "source": "https://developer.bluecrossma.com/interops-fhir"
-        }
-      }
+      "endpoints": [
+        "bcbsma-patient-access"
+      ]
     },
     {
       "id": "fallon-community-health-plan-ma",

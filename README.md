@@ -10,6 +10,8 @@
 **Live site: [chelseakr.github.io/fhir-scorecard](https://chelseakr.github.io/fhir-scorecard/)** - every endpoint in the registry
 rescored daily, each grade with the findings and spec citations behind it, plus the machine-readable
 [dataset](https://chelseakr.github.io/fhir-scorecard/dataset.csv), [API](https://chelseakr.github.io/fhir-scorecard/api/),
+[50-state + DC coverage map](https://chelseakr.github.io/fhir-scorecard/map/),
+[platform concentration report](https://chelseakr.github.io/fhir-scorecard/platforms/),
 and [IG readiness matrix](https://chelseakr.github.io/fhir-scorecard/ig-readiness/).
 Published by `.github/workflows/pages.yml`; `tools/verify_live_site.py` fails if what is
 served stops matching what this checkout builds, unless no publish has run since the change,
@@ -35,19 +37,21 @@ flowchart LR
 
 | Operational boundary | Enforced invariant |
 |---|---|
-| **Registry scale** | `144` enabled endpoints across `5` categories (`52` Payer Patient Access APIs, `50` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `51` curated cohorts covering all `50` US states and the District of Columbia |
+| **Registry scale** | `150` enabled endpoints across `5` categories (`55` Payer Patient Access APIs, `53` Payer Provider Directory APIs, `27` Provider APIs, `8` EHR vendor APIs, `7` reference servers) and `52` curated cohorts covering all `50` US states, the District of Columbia, and national Medicare Advantage (`91.68%` of US Part 422 MA enrollment) |
 | **Discovery requests** | `2` unauthenticated GET discovery paths per endpoint (`[base]/metadata` and `[base]/.well-known/smart-configuration`); redirect-guarded ceiling of `8` GETs/run and `24`/day across `3` probing vantages (`0` probes during publish) |
 | **Zero PHI / zero auth** | Zero patient data, zero authentication headers or cookies, HTTPS enforced on every hop, and fail-closed redirect confinement (`DiscoveryRedirectHandler`) |
-| **IG & discovery diagnostics** | Ungraded detection across `CapabilityStatement`, SMART discovery, and HTTP headers for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, FHIR Bulk Data (`$export` and SMART `system/` Backend Services), browser-launch CORS headers, and cross-document OAuth URI consistency |
+| **IG & discovery diagnostics** | Ungraded detection across `CapabilityStatement`, SMART discovery, and HTTP headers for Da Vinci Drug Formulary, Da Vinci PAS / PDex / CRD / DTR, CARIN Blue Button, FHIR Bulk Data (`$export` and SMART `system/` Backend Services), browser-launch CORS headers, cross-document OAuth URI consistency, PKCE (`S256`), FHIR R4 `ResourceType` hygiene, and HSTS (`Strict-Transport-Security`) |
 | **Publishing gates** | `12` mechanical accessibility checks (`7` WCAG 2.2 Level A + `5` project rules), `2` transfer-weight budgets (`65,536` B per page, `655,360` B shared assets), site-contract and cross-surface grade audits, 95% Wilson score intervals with small-cell suppression, and `95%` branch-coverage floor |
 
 ## Field findings
 
-Every figure below is computed directly from committed artifacts in this repository (`data/registry.json`, `data/cohorts/`, `data/frames/qhp-landscape-py2026-individual-medical.csv`, `data/history.json`, and `tests/fixtures/`) and gated by `tests/test_field_findings.py` and `tests/test_national_census_findings.py` so no count or claim can drift silently.
+Every figure below is computed directly from committed artifacts in this repository (`data/registry.json`, `data/cohorts/`, `data/frames/`, `data/history.json`, and `tests/fixtures/`) and gated by `tests/test_field_findings.py`, `tests/test_national_census_findings.py`, and `tests/test_fifty_state_census_findings.py` so no count or claim can drift silently.
+
+![50-State + DC Public Payer FHIR Discovery Census](docs/assets/us-51-jurisdiction-fhir-map-2026.svg)
 
 ![PY2026 Federal Marketplace Public FHIR Endpoint Census](docs/assets/national-marketplace-census-2026.svg)
 
-- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `144` enabled endpoints (`52` `payer`, `50` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `122` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `22` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `30` marketplace cohorts have reviewed `176` organizations (`94` verified live — `53.4%`, 95% Wilson score interval `46.0%` to `60.6%`; `9` documented unreachable; `73` publishing no public base URL to an unregistered visitor) and `0` remain explicitly marked not yet reviewed (see the [national census findings brief](docs/findings/2026-12-31-national-marketplace-fhir-census.md) and [`/coverage/`](https://chelseakr.github.io/fhir-scorecard/coverage/)). Across the `131` state-issuer organizations in the PY2026 State-Based Exchange individual-market frame (`20` non-California SBE jurisdictions), `20` SBE cohorts have reviewed `131` organizations (`63` verified live — `48.1%`, 95% Wilson score interval `39.7%` to `56.6%`; `6` documented unreachable; `62` publishing no public base URL) and `0` are not yet reviewed ([`/sbe-coverage/`](https://chelseakr.github.io/fhir-scorecard/sbe-coverage/)). Together with California's `27`-organization payer cohort, curated rosters cover all `50` US states and the District of Columbia (`51` cohorts, `334` state-program roster organizations).
+- **Registry and national frame coverage (`data/registry.json`, `data/cohorts/`, `data/frames/`):** `150` enabled endpoints (`55` `payer`, `53` `payer_provider_directory`, `27` `provider`, `8` `ehr`, `7` `reference`), of which `126` were verified from a retrieved live `CapabilityStatement` (`live_capability`) and `24` are listed from the organization's own published materials where the base URL did not answer (`publisher_documented`). Across the `176` state-issuer organizations in the PY2026 HealthCare.gov individual-market frame (`30` FFE states), `30` marketplace cohorts have reviewed `176` organizations (`94` verified live — `53.4%`, 95% Wilson score interval `46.0%` to `60.6%`; `9` documented unreachable; `73` publishing no public base URL to an unregistered visitor) and `0` remain explicitly marked not yet reviewed (see the [national census findings brief](docs/findings/2026-12-31-national-marketplace-fhir-census.md) and [`/coverage/`](https://chelseakr.github.io/fhir-scorecard/coverage/)). Across the `131` state-issuer organizations in the PY2026 State-Based Exchange individual-market frame (`20` non-California SBE jurisdictions), `20` SBE cohorts have reviewed `131` organizations (`63` verified live — `48.1%`, 95% Wilson score interval `39.7%` to `56.6%`; `8` documented unreachable; `60` publishing no public base URL) and `0` are not yet reviewed ([`/sbe-coverage/`](https://chelseakr.github.io/fhir-scorecard/sbe-coverage/)). Across the `32` national Medicare Advantage parent organizations enrolling at least `100,000` Part 422 beneficiaries in CMS's December 2026 Monthly Enrollment by Contract PUF (`33,042,927` of `36,043,400` US MA enrollees, `91.68%`), `19` publish a live-verified public FHIR endpoint covering `29,342,136` enrollees (`81.41%` of all US MA enrollment), `2` are documented unreachable, and `11` publish no unauthenticated production base URL ([`/medicare-advantage/`](https://chelseakr.github.io/fhir-scorecard/medicare-advantage/) and the [unified 50-state + DC + Medicare Advantage brief](docs/findings/2026-12-31-fifty-state-plus-dc-fhir-census.md)). Together with California's `27`-organization payer cohort, curated rosters cover all `50` US states, the District of Columbia, and national Medicare Advantage (`52` cohorts, `334` state-program roster organizations plus `32` national Medicare Advantage parent organizations).
 - **Seed availability and capability-drift history (`data/history.json`, observations `2026-08-05` to `2026-08-07`):** Across the `2026-08-05` to `2026-08-07` seed window covering `19` endpoints and `38` recorded checks (`38` of `38` answering `/metadata`), `2` surfaces recorded `3` forward software-version drift events (`cms-blue-button-2` moving `2.259.0 -> 2.260.0` on `2026-08-07`; `medplum` advancing `5.1.27-042f741 -> 5.1.28-9e40e9c -> 5.1.28-cc10540` across `2026-08-05` and `2026-08-07`). In those `2026-08-07` fingerprints, `5` of `19` surfaces declare `0` `rest.resource.supportedProfile` canonicals and `8` of `19` omit `software.name` or `software.version`.
 - **Dated production discovery captures (`tests/fixtures/`, captured `2026-08-14` and `2026-09-12`; dated fixture snapshots, not live claims about today):**
   - `oracle-health-open` (captured `2026-08-14`): answers `/metadata` with a `42`-resource R4 `CapabilityStatement` (`48` `supportedProfile` canonicals, `1` `instantiates` canonical, `6` operations) while returning HTTP `404` on `/.well-known/smart-configuration` and omitting OAuth security declarations (`declares_oauth_security: false`).
@@ -380,8 +384,16 @@ cohorts (with `0` not yet reviewed) and tracked separately at `/sbe-coverage/`, 
 
 `docs/findings/` holds dated write-ups of what pointing this tool at real endpoints produced,
 with the evidence beside each one and every published figure recomputed from that evidence by
-`tests/test_findings_evidence.py` and `tests/test_national_census_findings.py` rather than typed.
+`tests/test_findings_evidence.py`, `tests/test_national_census_findings.py`, and
+`tests/test_fifty_state_census_findings.py` rather than typed.
 
+- [Public payer FHIR endpoint discovery across all 50 US states, the District of Columbia, and national Medicare Advantage](docs/findings/2026-12-31-fifty-state-plus-dc-fhir-census.md)
+  (unified census and pre–CMS-0057-F baseline completed 2026-12-31): covers all 51 US
+  jurisdictions across three statistically separate state/exchange frames (`176` FFE + `131` SBE +
+  `27` California) alongside all `32` Medicare Advantage parent organizations enrolling `>= 100k`
+  Part 422 beneficiaries (`91.68%` of US MA enrollment, where `81.41%` of all US MA enrollees sit
+  under a live-verified publisher), two-axis platform concentration (`/platforms/`), and the
+  `2026-12-31` pre–CMS-0057-F baseline.
 - [What 176 HealthCare.gov issuers across all 30 federal-marketplace states publish about their FHIR endpoints](docs/findings/2026-12-31-national-marketplace-fhir-census.md)
   (national census completed 2026-12-31): all 30 states and 176 state-issuer organizations on
   CMS's PY2026 HealthCare.gov frame reviewed (`0` not yet reviewed). 94 (`53.4%`, 95% Wilson
@@ -437,9 +449,11 @@ Wilson score confidence interval with a 20-organization small-cell suppression f
 ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)), also exported at
 `api/coverage.json`. `/sbe-coverage/` (`api/sbe-coverage.json`) applies the identical
 four-population classification across the 20 non-California State-Based Exchange jurisdictions
-(131 state-issuer organizations: 63 verified, 6 documented-unreachable, 62 with no public base
+(131 state-issuer organizations: 63 verified, 8 documented-unreachable, 60 with no public base
 URL found, and 0 not yet reviewed), kept separate from `/coverage/` so the federal-exchange prong
-and state-based exchanges are never silently pooled.
+and state-based exchanges are never silently pooled, while `/map/` renders a zero-JS clickable
+tile map across all 50 states and DC and `/platforms/` (`api/platforms.json`) reports two-axis
+registrable-domain and declared-software concentration.
 
 `/availability/` orders the endpoints that have enough recorded observations to state a share,
 within each kind and never across one, and names the endpoints that do not with their counts
@@ -579,7 +593,8 @@ and registry size is gated on payers publishing base URLs.
 | `api/index.json` counts | `endpoints_listed` is how many endpoints the registry carries and the run graded; `answered_on_this_run` is how many answered a probe during it. Never one standing in for the other |
 | `dataset.schema.json` | Column names, types, and meanings |
 | `api/index.json` | Every endpoint with links to its detail and its page |
-| `api/endpoint/<id>.json` | Full scorecard: dimensions, findings, citations, drift, `network_split`, `app_to_server`, and `discovery_diagnostics` (zero-extra-request CORS header and cross-document OAuth URI checks), observed and never graded |
+| `api/endpoint/<id>.json` | Full scorecard: dimensions, findings, citations, drift, `network_split`, `app_to_server`, `ig_readiness`, and `discovery_diagnostics` (eight zero-extra-request checks: CORS headers and agreement, OAuth URI hygiene and cross-document agreement, PKCE `S256`, R4 `ResourceType` hygiene, and HSTS), observed and never graded |
+| `api/platforms.json` | Two-axis concentration report across payer-side and all listed endpoints: registrable `base_url` domain (`host`) and declared `CapabilityStatement.software.name` (`platform`), keeping documents omitting `software.name` and unretrieved endpoints apart |
 | `api/coverage.json`, `api/sbe-coverage.json` | Machine-readable federal-marketplace (`30` HealthCare.gov states, `176` state-issuer rows) and State-Based Exchange (`20` SBE jurisdictions, `131` state-issuer rows) coverage censuses and per-jurisdiction populations, with 95% Wilson score intervals and 20-organization small-cell suppression ([ADR 0010](docs/adr/0010-statistical-intervals-and-small-cell-suppression.md)) |
 | `api/history/<id>.json` | Every recorded observation for one endpoint, with its date and whether it answered, plus its declaration timeline and `answered_estimate` (95% Wilson interval at or above the 14-observation floor; `answered_percent` is `null`, never `0`, below it, and `declaration_returns` is never merged into `declaration_changes`) |
 | `scorecards.json` | The complete graded payload in one file |
@@ -686,17 +701,18 @@ v0.3.0, the version this tree declares and the one a consumer pins; it is on
 [PyPI](https://pypi.org/project/fhir-scorecard/0.3.0/). Changes
 merged after a tag are collected under Unreleased in
 [CHANGELOG.md](CHANGELOG.md); what a version names is the composite
-GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and forty-four
+GitHub Action and the distribution behind it, not the daily site rebuild. One hundred and fifty
 endpoints across payers, payer provider directories, large health systems, a federal provider
-API, EHR vendor endpoints, and reference servers, in fifty-one curated cohorts (California payers,
+API, EHR vendor endpoints, and reference servers, in fifty-two curated cohorts (California payers,
+the national Medicare Advantage parent-organization cohort,
 the federal-marketplace issuers of Alabama, Alaska, Arizona, Arkansas, Delaware, Florida, Hawaii,
 Indiana, Iowa, Kansas, Louisiana, Michigan, Mississippi, Missouri, Montana, Nebraska, New
 Hampshire, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, South Carolina, South Dakota,
 Tennessee, Texas, Utah, West Virginia, Wisconsin and Wyoming, and the State-Based Exchange
 issuers of Colorado, Connecticut, District of Columbia, Georgia, Idaho, Illinois, Kentucky,
 Maine, Maryland, Massachusetts, Minnesota, Nevada, New Jersey, New Mexico, New York,
-Pennsylvania, Rhode Island, Vermont, Virginia and Washington). One hundred and twenty-two were
-verified from a retrieved conformance document; twenty-two are listed on the organization's own
+Pennsylvania, Rhode Island, Vermont, Virginia and Washington). One hundred and twenty-six were
+verified from a retrieved conformance document; twenty-four are listed on the organization's own
 publication of a base URL that does not answer, which is a finding about the public record rather
 than a gap in this one. Registry
 curation continues one roster at a time - see [docs/SAMPLING-FRAME.md](docs/SAMPLING-FRAME.md) -

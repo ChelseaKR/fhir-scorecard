@@ -84,6 +84,7 @@ PROGRAMS = {
     "va-sbe",
     "vt-sbe",
     "wa-sbe",
+    "ma-national",
 }
 
 # How far the review behind an exclusion went. Same two strengths as the registry's candidate
@@ -101,6 +102,7 @@ EXCLUSION_BASES = {"portal_reviewed", "not_located"}
 #: has reviewed.
 OBLIGATION_BASES = {
     "medicaid-managed-care",
+    "medicare-advantage",
     "qhp-federally-facilitated-exchange",
     "none-through-this-roster",
 }

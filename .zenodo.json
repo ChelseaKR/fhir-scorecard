@@ -1,0 +1,38 @@
+{
+  "title": "fhir-scorecard: grades for publicly observable FHIR endpoints",
+  "description": "Deterministic grades and national public-discovery censuses for HL7 FHIR endpoint discovery surfaces across US health payers (all 50 states, DC, and national Medicare Advantage), providers, EHR vendors, and reference servers. Derived strictly from unauthenticated CapabilityStatement (/metadata) and SMART discovery (/.well-known/smart-configuration) documents with spec-cited findings, capability drift tracking, and multi-vantage availability observations. Observational; not an audit, a ranking of care quality, or a regulatory compliance determination.",
+  "upload_type": "dataset",
+  "license": "Apache-2.0",
+  "version": "0.3.0",
+  "creators": [
+    {
+      "name": "Kelly-Reif, Chelsea"
+    }
+  ],
+  "keywords": [
+    "FHIR",
+    "FHIR R4",
+    "SMART on FHIR",
+    "CapabilityStatement",
+    "health information exchange",
+    "interoperability",
+    "CMS-9115-F",
+    "CMS-0057-F",
+    "Patient Access API",
+    "Provider Directory API",
+    "Medicare Advantage",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ChelseaKR/fhir-scorecard",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://chelseakr.github.io/fhir-scorecard/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

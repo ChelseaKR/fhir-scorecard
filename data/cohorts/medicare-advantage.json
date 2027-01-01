@@ -1,0 +1,487 @@
+{
+  "policy": "A cohort is a named view over the registry whose membership list comes from a public roster rather than from what happened to be easy to find. Every member either points at registry endpoints or carries an exclusion with a reason, a review record, and a source, and the loader refuses a member that carries neither or both. Endpoint references are validated against the graded registry, so the verification burden stays in data/registry.json and a cohort only ever points at it. Every member here carries obligation_basis 'medicare-advantage': Medicare Advantage organizations are directly subject to both the Patient Access API prong (42 CFR 422.119) and the publicly accessible Provider Directory API prong (42 CFR 422.120) of CMS-9115-F.",
+  "cohort": {
+    "id": "medicare-advantage",
+    "name": "National Medicare Advantage parent-organization cohort",
+    "description": "The Patient Access and Provider Directory APIs of all 32 Medicare Advantage parent organizations enrolling at least 100,000 Part 422 Medicare Advantage beneficiaries in CMS's December 2026 Monthly Enrollment by Contract file (33,042,927 of 36,043,400 national Medicare Advantage enrollees, 91.68%), graded on the same public discovery surfaces as every other endpoint here."
+  },
+  "notes": [
+    "Membership is drawn from CMS's official December 2026 Monthly Enrollment by Contract Public Use File (Monthly_Report_By_Contract_2026_12.csv), filtered to Part 422 Medicare Advantage contract types (Local CCP, Regional CCP, PFFS, and MSA: 36,043,400 enrolled beneficiaries across 165 parent organizations, excluding stand-alone Part D PDP, National PACE, and Section 1833/1876 Cost contracts), aggregated by CMS's verbatim Parent Organization column, and cut at the stated floor of >= 100,000 enrolled Medicare Advantage beneficiaries before any URL was probed. The frozen 32-parent frame is committed at data/frames/medicare-advantage-parent-orgs-2026-12.csv.",
+    "Unlike Qualified Health Plan issuers on the exchanges (covered only by the Patient Access API rule on federally-facilitated exchanges under 45 CFR 156.221, and carrying 'none-through-this-roster' on State-Based Exchanges), Medicare Advantage organizations are directly in scope for both CMS-9115-F's Patient Access API rule (42 CFR 422.119) and its publicly accessible Provider Directory API rule (42 CFR 422.120). Publishing a base URL to unregistered visitors on a public webpage remains optional for Patient Access, so an excluded parent organization is not out of compliance with any rule this project reads.",
+    "Across the 32 parent organizations (33,042,927 Medicare Advantage beneficiaries, 91.68% of the national Part 422 total), 21 parent organizations (29,517,058 beneficiaries, 89.33% of frame enrollment and 81.89% of all US Medicare Advantage enrollment) publish at least one FHIR base URL listed in data/registry.json (19 with a live-verified CapabilityStatement covering 28,238,861 beneficiaries, plus 2 publisher_documented), and 11 parent organizations (3,525,869 beneficiaries) publish no unauthenticated production FHIR base URL (Devoted Health is included via its live Provider Directory host fhir.devoted.com, while its separate Patient Access host api.prod.devoted.com serves robots.txt 'Disallow: /' and is held out of daily automated probing)."
+  ],
+  "sources": [
+    {
+      "label": "CMS: Monthly Enrollment by Contract (December 2026, Monthly_Report_By_Contract_2026_12.csv)",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/monthly-enrollment-contract/enrollment-contract-2026-12",
+      "date": "2026-12-31"
+    },
+    {
+      "label": "CMS: Monthly Enrollment by Contract December 2026 ZIP archive",
+      "url": "https://www.cms.gov/files/zip/monthly-enrollment-contract-december-2026.zip",
+      "date": "2026-12-31"
+    }
+  ],
+  "members": [
+    {
+      "id": "unitedhealth-group-inc-ma",
+      "name": "UnitedHealth Group, Inc. (UnitedHealthcare Medicare Advantage)",
+      "roster_name": "UnitedHealth Group, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "unitedhealthcare-provider-directory"
+      ]
+    },
+    {
+      "id": "humana-inc-ma",
+      "name": "Humana Inc.",
+      "roster_name": "Humana Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "humana"
+      ]
+    },
+    {
+      "id": "cvs-health-corporation-ma",
+      "name": "CVS Health Corporation (Aetna Medicare)",
+      "roster_name": "CVS Health Corporation",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "aetna-demo"
+      ]
+    },
+    {
+      "id": "kaiser-foundation-health-plan-inc-ma",
+      "name": "Kaiser Foundation Health Plan, Inc. (Kaiser Permanente)",
+      "roster_name": "Kaiser Foundation Health Plan, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "kaiser-permanente-health-plan"
+      ]
+    },
+    {
+      "id": "elevance-health-inc-ma",
+      "name": "Elevance Health, Inc. (Anthem / Wellpoint Medicare Advantage)",
+      "roster_name": "Elevance Health, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "elevance-anthem-bcbs-patient-access",
+        "wellpoint-patient-access",
+        "elevance-shared-provider-directory"
+      ]
+    },
+    {
+      "id": "health-care-service-corporation-ma",
+      "name": "Health Care Service Corporation (BCBS IL, MT, NM, OK, TX)",
+      "roster_name": "Health Care Service Corporation",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "hcsc-provider-directory"
+      ]
+    },
+    {
+      "id": "centene-corporation-ma",
+      "name": "Centene Corporation (Wellcare / Ascension Complete)",
+      "roster_name": "Centene Corporation",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "ambetter-centene-provider-directory"
+      ]
+    },
+    {
+      "id": "blue-cross-blue-shield-of-michigan-mutual-ins-co-ma",
+      "name": "Blue Cross Blue Shield of Michigan Mutual Ins. Co. (BCBSM / Blue Care Network)",
+      "roster_name": "Blue Cross Blue Shield of Michigan Mutual Ins. Co.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "bcbsm-provider-directory"
+      ]
+    },
+    {
+      "id": "devoted-health-inc-ma",
+      "name": "Devoted Health, Inc.",
+      "roster_name": "Devoted Health, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "devoted-health-provider-directory"
+      ]
+    },
+    {
+      "id": "scan-group-ma",
+      "name": "SCAN Group (SCAN Health Plan)",
+      "roster_name": "SCAN Group",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "SCAN Health Plan's OAuth Application Registration page for its Patient Access API requires third-party developers to submit a registration application and prints no production FHIR R4 base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.scanhealthplan.com/en/providers/joining-the-scan-network/prior-authorizations/oauth-api-application (HTTP 200) on this date from the davis-ca residential vantage; confirmed no FHIR server base URL is printed on the public page",
+          "date": "2026-12-31",
+          "source": "https://www.scanhealthplan.com/en/providers/joining-the-scan-network/prior-authorizations/oauth-api-application"
+        }
+      }
+    },
+    {
+      "id": "highmark-health-ma",
+      "name": "Highmark Health (Highmark Blue Cross Blue Shield / Highmark Wholecare)",
+      "roster_name": "Highmark Health",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Highmark's Interoperability Developer Portal (cmsapiportal.hmhs.com) returned HTTP 503 Service Unavailable across its landing and Getting Started URLs on 2026-12-31 (and during earlier HTTP 200 checks rendered 'Host:' and 'Base path:' only via client-side JavaScript).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "requested https://cmsapiportal.hmhs.com/ and https://cmsapiportal.hmhs.com/highmark-getting-started on this date from the davis-ca residential vantage (both HTTP 503)",
+          "date": "2026-12-31",
+          "source": "https://cmsapiportal.hmhs.com/highmark-getting-started"
+        }
+      }
+    },
+    {
+      "id": "mhh-healthcare-l-p-ma",
+      "name": "MHH Healthcare, L.P. (MCS Classicare / GlobalHealth)",
+      "roster_name": "MHH Healthcare, L.P.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "mcs-classicare-patient-access",
+        "mcs-classicare-provider-directory"
+      ]
+    },
+    {
+      "id": "healthfirst-inc-ma",
+      "name": "Healthfirst, Inc. (Healthfirst Medicare Plan)",
+      "roster_name": "Healthfirst, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "healthfirst-provider-directory"
+      ]
+    },
+    {
+      "id": "lifetime-healthcare-inc-ma",
+      "name": "Lifetime Healthcare, Inc. (Excellus BlueCross BlueShield / CDPHP Medicare Advantage)",
+      "roster_name": "Lifetime Healthcare, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "excellus-bcbs-fhir-api",
+        "cdphp-provider-directory"
+      ]
+    },
+    {
+      "id": "alignment-healthcare-usa-llc-ma",
+      "name": "Alignment Healthcare USA, LLC (Alignment Health Plan)",
+      "roster_name": "Alignment Healthcare USA, LLC",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Alignment Healthcare's ADAS Developer Portal (adas.alignmenthealth.com) requires developer account sign-up and sign-in to obtain API keys and view technical API endpoints, printing no production FHIR R4 base URL on its public landing page.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://adas.alignmenthealth.com/ (HTTP 200) on this date from the davis-ca residential vantage; confirmed the public portal shell prints no FHIR server hostname or base path",
+          "date": "2026-12-31",
+          "source": "https://adas.alignmenthealth.com/"
+        }
+      }
+    },
+    {
+      "id": "aware-integrated-inc-ma",
+      "name": "Aware Integrated, Inc. (Blue Cross and Blue Shield of Minnesota / Blue Plus)",
+      "roster_name": "Aware Integrated, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "bcbs-mn-patient-access-production",
+        "bcbs-mn"
+      ]
+    },
+    {
+      "id": "corewell-health-ma",
+      "name": "Corewell Health (Priority Health Medicare)",
+      "roster_name": "Corewell Health",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "priority-health-patient-access",
+        "priority-health-provider-directory"
+      ]
+    },
+    {
+      "id": "guidewell-mutual-holding-corporation-ma",
+      "name": "Guidewell Mutual Holding Corporation (Florida Blue / Capital Health Plan)",
+      "roster_name": "Guidewell Mutual Holding Corporation",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "florida-blue-patient-access",
+        "florida-blue-provider-directory"
+      ]
+    },
+    {
+      "id": "upmc-health-system-ma",
+      "name": "UPMC Health System (UPMC for Life / UPMC Health Plan)",
+      "roster_name": "UPMC Health System",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "upmc-health-plan-fhir"
+      ]
+    },
+    {
+      "id": "bluecross-blueshield-of-tennessee-ma",
+      "name": "BlueCross BlueShield of Tennessee",
+      "roster_name": "BlueCross BlueShield of Tennessee",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "BlueCross BlueShield of Tennessee's developer resources page delegates its FHIR platform to 1upHealth (app.1up.health/login) without printing a BCBST FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.bcbst.com/developer-resources on this date from the davis-ca residential vantage; confirmed no BCBST FHIR base URL is printed on the public page",
+          "date": "2026-12-31",
+          "source": "https://www.bcbst.com/developer-resources"
+        }
+      }
+    },
+    {
+      "id": "molina-healthcare-inc-ma",
+      "name": "Molina Healthcare, Inc.",
+      "roster_name": "Molina Healthcare, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Molina's Azure API Management interoperability developer portal (developer.interop.molinahealthcare.com) prints no production FHIR base URL that an unregistered visitor can read without signing in.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://developer.interop.molinahealthcare.com/ on this date from the davis-ca residential vantage; confirmed no unauthenticated production FHIR base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://developer.interop.molinahealthcare.com/"
+        }
+      }
+    },
+    {
+      "id": "curacor-solutions-corp-ma",
+      "name": "CuraCor Solutions Corp. (Blue Cross and Blue Shield of North Carolina)",
+      "roster_name": "CuraCor Solutions Corp.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "bcbsnc-patient-access",
+        "bcbsnc-provider-directory"
+      ]
+    },
+    {
+      "id": "clover-health-holdings-inc-ma",
+      "name": "Clover Health Holdings, Inc. (Clover Health)",
+      "roster_name": "Clover Health Holdings, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "clover-health-patient-access"
+      ]
+    },
+    {
+      "id": "independence-health-group-inc-ma",
+      "name": "Independence Health Group, Inc. (Independence Blue Cross / AmeriHealth)",
+      "roster_name": "Independence Health Group, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Independence Blue Cross's public developer-resources page routes FHIR API developers to a login-gated portal (devportal.ibx.com/login) without printing a production Medicare Advantage FHIR base URL (existing amerihealth-caritas-next-* registry entries are state-exchange paths rather than Medicare Advantage surfaces).",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.ibx.com/developer-resources/index.html and https://devportal.ibx.com/ (both HTTP 200) on this date from the davis-ca residential vantage; confirmed FHIR documentation sits behind devportal.ibx.com/login",
+          "date": "2026-12-31",
+          "source": "https://www.ibx.com/developer-resources/index.html"
+        }
+      }
+    },
+    {
+      "id": "point32health-inc-ma",
+      "name": "Point32Health, Inc. (Tufts Health Plan / Harvard Pilgrim)",
+      "roster_name": "Point32Health, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Point32Health's Tufts Health Plan and Harvard Pilgrim interoperability pages route third-party developers to Onyx Health's generic developer documentation (docs.onyxos.io) without printing a production FHIR base URL.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.tuftshealthplan.com/legal-notices/interoperability on this date from the davis-ca residential vantage; confirmed only docs.onyxos.io and web portals are linked",
+          "date": "2026-12-31",
+          "source": "https://www.tuftshealthplan.com/legal-notices/interoperability"
+        }
+      }
+    },
+    {
+      "id": "medica-holding-company-ma",
+      "name": "Medica Holding Company (Medica / Dean Advantage)",
+      "roster_name": "Medica Holding Company",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Medica's public interoperability pages delegate third-party app connectivity to 1upHealth without printing a Medica FHIR base URL, and Medica's hosted technical registration document answers HTTP 403 to automated retrieval.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "retrieved https://www.medica.com/find-care/select-your-individual-and-family-plan/wfh/legal/missouri-cms-patient-access-api and checked https://www.medica.com/privacy/third-party-app-registration (HTTP 403) on this date from the davis-ca residential vantage",
+          "date": "2026-12-31",
+          "source": "https://www.medica.com/privacy/third-party-app-registration"
+        }
+      }
+    },
+    {
+      "id": "network-health-inc-ma",
+      "name": "Network Health, Inc.",
+      "roster_name": "Network Health, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "network-health-patient-access",
+        "network-health-provider-directory"
+      ]
+    },
+    {
+      "id": "henry-ford-health-system-ma",
+      "name": "Henry Ford Health System (Health Alliance Plan / HAP)",
+      "roster_name": "Henry Ford Health System",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "hap-patient-access"
+      ]
+    },
+    {
+      "id": "california-physicians-service-ma",
+      "name": "California Physicians' Service (Blue Shield of California)",
+      "roster_name": "California Physicians' Service",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Blue Shield of California's FHIR developer portal requires an account and lists resource paths with no production FHIR base URL readable without registering.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "reviewed https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability and confirmed production connection details require developer account registration",
+          "date": "2026-12-31",
+          "source": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability"
+        }
+      }
+    },
+    {
+      "id": "risant-health-inc-ma",
+      "name": "Risant Health, Inc. (Geisinger Gold / HealthTeam Advantage)",
+      "roster_name": "Risant Health, Inc.",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) displays 'There are no APIs in the portal.' until a developer registers and signs in (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir), and HealthTeam Advantage's developer URL failed TLS intermediate verification.",
+        "basis": "portal_reviewed",
+        "reviewed": {
+          "method": "inspected https://developerhub.geisinger.org/aeh/s/documentation/introduction and /aeh/s/asset-catalog in an unauthenticated browser on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is visible without logging in",
+          "date": "2026-12-31",
+          "source": "https://developerhub.geisinger.org/aeh/s/documentation/introduction"
+        }
+      }
+    },
+    {
+      "id": "bluecross-blueshield-of-alabama-ma",
+      "name": "BlueCross BlueShield of Alabama",
+      "roster_name": "BlueCross BlueShield of Alabama",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "endpoints": [
+        "bcbs-alabama-patient-access",
+        "bcbs-alabama-provider-directory"
+      ]
+    },
+    {
+      "id": "trinity-health-corporation-ma",
+      "name": "Trinity Health Corporation (Trinity Health Plan / MediGold)",
+      "roster_name": "Trinity Health Corporation",
+      "programs": [
+        "ma-national"
+      ],
+      "obligation_basis": "medicare-advantage",
+      "excluded": {
+        "reason": "No public payer FHIR R4 developer page or base URL could be located on Trinity Health Plan's Medicare Advantage site (thpmedicare.org) or sitemap (distinct from Trinity Health's Epic care-delivery surface, trinity-health-fhir).",
+        "basis": "not_located",
+        "reviewed": {
+          "method": "retrieved https://www.thpmedicare.org/ and https://www.thpmedicare.org/sitemap.xml (both HTTP 200) and checked https://www.medigold.com/for-developers (HTTP 404) on this date from the davis-ca residential vantage; no payer FHIR base URL is printed",
+          "date": "2026-12-31",
+          "source": "https://www.thpmedicare.org/sitemap.xml"
+        }
+      }
+    }
+  ]
+}

@@ -56,10 +56,10 @@
       ],
       "obligation_basis": "none-through-this-roster",
       "excluded": {
-        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) serves a Salesforce client-rendered shell printing no payer FHIR base URL in unauthenticated HTML (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
+        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) requires developer registration and login to browse its API catalog; unauthenticated inspection in a browser confirms /aeh/s/asset-catalog renders 'There are no APIs in the portal.' and /aeh/s/documentation/list-of-products prints resource tables with no FHIR base URL (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
         "basis": "portal_reviewed",
         "reviewed": {
-          "method": "retrieved https://developerhub.geisinger.org/aeh/s/ and https://developerhub.geisinger.org/aeh/s/documentation/introduction (HTTP 200) on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is printed in the served HTML",
+          "method": "inspected https://developerhub.geisinger.org/aeh/s/documentation/introduction, /aeh/s/documentation/list-of-products, /aeh/s/documentation/register-with-developer-portal, and /aeh/s/asset-catalog in an unauthenticated browser on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is visible without logging in",
           "date": "2026-12-31",
           "source": "https://developerhub.geisinger.org/aeh/s/documentation/introduction"
         }
@@ -74,10 +74,10 @@
       ],
       "obligation_basis": "none-through-this-roster",
       "excluded": {
-        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) serves a Salesforce client-rendered shell printing no payer FHIR base URL in unauthenticated HTML (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
+        "reason": "Geisinger Health Plan's API Experience Hub (developerhub.geisinger.org) requires developer registration and login to browse its API catalog; unauthenticated inspection in a browser confirms /aeh/s/asset-catalog renders 'There are no APIs in the portal.' and /aeh/s/documentation/list-of-products prints resource tables with no FHIR base URL (distinct from Geisinger's Epic care-delivery surface, geisinger-fhir).",
         "basis": "portal_reviewed",
         "reviewed": {
-          "method": "retrieved https://developerhub.geisinger.org/aeh/s/ and https://developerhub.geisinger.org/aeh/s/documentation/introduction (HTTP 200) on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is printed in the served HTML",
+          "method": "inspected https://developerhub.geisinger.org/aeh/s/documentation/introduction, /aeh/s/documentation/list-of-products, /aeh/s/documentation/register-with-developer-portal, and /aeh/s/asset-catalog in an unauthenticated browser on this date from the davis-ca residential vantage; confirmed no payer FHIR base URL is visible without logging in",
           "date": "2026-12-31",
           "source": "https://developerhub.geisinger.org/aeh/s/documentation/introduction"
         }

@@ -1,0 +1,177 @@
+{
+  "baseline_date": "2026-12-31",
+  "purpose": "Pre-January 1, 2027 CMS-0057-F baseline of public FHIR discovery surfaces across all 150 enabled registry endpoints (probed from davis-ca/residential on 2026-12-31).",
+  "vantage": "davis-ca/residential",
+  "snapshot_manifest": {
+    "files_count": 304,
+    "manifest_sha256": "6e5cc64e2f7c675bea31611f06942bb9373c61b0a411f870be8738260462d36d",
+    "dataset_csv_sha256": "1435605cf2cdf8a22d8e1325a36a56837bf61dc305907a9729480631d7946761",
+    "scorecards_json_sha256": "8d6a1e1caacd7500e3082b577179ac0ba4a26384fa867e4d7bf60a0d4f0325d6",
+    "api_index_json_sha256": "087b1642d5e589a164c4910c8ab02e52a0c3872ddb3236004d6608f3f93a70c9",
+    "archive_branch": "dataset-snapshots (path 2026-12-31/)"
+  },
+  "registry_summary": {
+    "enabled_endpoints": 150,
+    "answered_on_baseline_run": 114,
+    "by_kind": {
+      "ehr": 8,
+      "payer": 55,
+      "payer_provider_directory": 53,
+      "provider": 27,
+      "reference": 7
+    },
+    "by_verification_basis": {
+      "live_capability": 126,
+      "publisher_documented": 24
+    },
+    "grades_by_kind": {
+      "ehr": {
+        "A": 7,
+        "C": 1
+      },
+      "payer": {
+        "A": 14,
+        "B": 22,
+        "C": 3,
+        "F": 1,
+        "not observed": 15
+      },
+      "payer_provider_directory": {
+        "A": 21,
+        "C": 13,
+        "F": 3,
+        "not observed": 16
+      },
+      "provider": {
+        "A": 24,
+        "not observed": 3
+      },
+      "reference": {
+        "A": 1,
+        "C": 3,
+        "D": 1,
+        "not observed": 2
+      }
+    }
+  },
+  "payer_ig_readiness_baseline": {
+    "bulk_data": {
+      "declared": 27,
+      "not_listed": 49,
+      "not_retrieved": 31,
+      "unreadable": 1
+    },
+    "carin_bb": {
+      "declared": 27,
+      "not_listed": 49,
+      "not_retrieved": 31,
+      "unreadable": 1
+    },
+    "davinci_drug_formulary": {
+      "declared": 20,
+      "not_listed": 56,
+      "not_retrieved": 31,
+      "unreadable": 1
+    },
+    "davinci_pas_pdex": {
+      "declared": 18,
+      "not_listed": 58,
+      "not_retrieved": 31,
+      "unreadable": 1
+    }
+  },
+  "payer_app_to_server_baseline": {
+    "bulk_data_guide": {
+      "declared": 12,
+      "not_listed": 64,
+      "not_retrieved": 31,
+      "unreadable": 1
+    },
+    "client_confidential_asymmetric": {
+      "declared": 10,
+      "field_absent": 3,
+      "not_listed": 15,
+      "not_retrieved": 79,
+      "unreadable": 1
+    },
+    "client_credentials": {
+      "declared": 18,
+      "field_absent": 8,
+      "not_listed": 2,
+      "not_retrieved": 79,
+      "unreadable": 1
+    },
+    "export_operation": {
+      "declared": 18,
+      "not_listed": 58,
+      "not_retrieved": 31,
+      "unreadable": 1
+    },
+    "private_key_jwt": {
+      "declared": 12,
+      "field_absent": 12,
+      "not_listed": 4,
+      "not_retrieved": 79,
+      "unreadable": 1
+    },
+    "system_scopes": {
+      "declared": 4,
+      "field_absent": 4,
+      "not_listed": 20,
+      "not_retrieved": 79,
+      "unreadable": 1
+    }
+  },
+  "all_endpoints_discovery_diagnostics_baseline": {
+    "cors_declaration_agreement": {
+      "field_absent": 46,
+      "mismatch": 33,
+      "not_retrieved": 36,
+      "unreadable": 1,
+      "verified": 34
+    },
+    "cross_document_oauth_agreement": {
+      "field_absent": 28,
+      "mismatch": 5,
+      "not_retrieved": 67,
+      "unreadable": 1,
+      "verified": 49
+    },
+    "hsts_header": {
+      "mismatch": 2,
+      "not_present": 27,
+      "not_retrieved": 36,
+      "verified": 85
+    },
+    "metadata_cors": {
+      "not_present": 77,
+      "not_retrieved": 36,
+      "verified": 37
+    },
+    "oauth_uri_hygiene": {
+      "field_absent": 33,
+      "mismatch": 3,
+      "not_retrieved": 36,
+      "unreadable": 1,
+      "verified": 77
+    },
+    "pkce_s256": {
+      "field_absent": 11,
+      "not_retrieved": 89,
+      "unreadable": 1,
+      "verified": 49
+    },
+    "r4_resource_type_hygiene": {
+      "field_absent": 8,
+      "mismatch": 2,
+      "not_retrieved": 36,
+      "unreadable": 1,
+      "verified": 103
+    },
+    "smart_cors": {
+      "not_present": 27,
+      "not_retrieved": 89,
+      "verified": 34
+    }
+  }
+}

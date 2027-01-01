@@ -70,17 +70,17 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
     sbe_states = {org.state for org in sbe_classified}
     sbe_cohorts = [c for c in cohorts if c.cohort_id.endswith("-sbe")]
 
-    assert len(endpoints) == 144
+    assert len(endpoints) == 150
     assert dict(by_kind) == {
-        "payer": 52,
-        "payer_provider_directory": 50,
+        "payer": 55,
+        "payer_provider_directory": 53,
         "provider": 27,
         "ehr": 8,
         "reference": 7,
     }
     assert sum(by_kind.values()) == len(endpoints)
-    assert dict(by_basis) == {"live_capability": 122, "publisher_documented": 22}
-    assert len(cohorts) == 51
+    assert dict(by_basis) == {"live_capability": 126, "publisher_documented": 24}
+    assert len(cohorts) == 52
     assert len(marketplace_cohorts) == 30
     assert len(sbe_cohorts) == 20
     assert len(classified) == 176
@@ -94,8 +94,8 @@ def test_committed_registry_and_frame_counts_match_published_field_findings() ->
     assert len(sbe_classified) == 131
     assert len(sbe_states) == 20
     assert sbe_pop[VERIFIED] == 63
-    assert sbe_pop[DOCUMENTED_UNREACHABLE] == 6
-    assert sbe_pop[NO_PUBLIC_URL_FOUND] == 62
+    assert sbe_pop[DOCUMENTED_UNREACHABLE] == 8
+    assert sbe_pop[NO_PUBLIC_URL_FOUND] == 60
     assert sbe_pop[NOT_YET_REVIEWED] == 0
     assert sbe_pop[VERIFIED] + sbe_pop[DOCUMENTED_UNREACHABLE] + sbe_pop[NO_PUBLIC_URL_FOUND] == 131
 
@@ -245,9 +245,9 @@ def test_captured_fixture_defects_and_honest_capture_dates_match_published_findi
 
 def test_negative_control_drifted_count_or_missing_capture_disclaimer_fails() -> None:
     front = _plain_html(home_page([], DEFAULT_ORIGIN).body)
-    sabotaged_count = front.replace("144 enabled endpoints", "143 enabled endpoints", 1)
+    sabotaged_count = front.replace("150 enabled endpoints", "149 enabled endpoints", 1)
     assert sabotaged_count != front
-    assert "144 enabled endpoints" not in sabotaged_count
+    assert "150 enabled endpoints" not in sabotaged_count
 
     sabotaged_disclaimer = front.replace(", not live claims today", "", 1)
     assert sabotaged_disclaimer != front

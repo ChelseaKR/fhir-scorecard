@@ -8,7 +8,7 @@ get there, and the honest constraints on it.
 
 `gtfs-scorecard` earns organic search because **1,128 agencies means 1,128 indexable pages**,
 each answering a real query ("is my transit agency's GTFS feed any good"). `fhir-scorecard` has
-**144 endpoints** across **fifty-one cohort pages**. One hundred and forty-four pages is still not an SEO surface,
+**150 endpoints** across **fifty-two cohort pages**. One hundred and fifty pages is still not an SEO surface,
 so the conclusion this section used to draw from a smaller number survives on the real one.
 
 Where the numbers in this document come from: they are measured from `data/registry.json`,
@@ -20,10 +20,10 @@ document once argued from 19 endpoints while the registry held 30.
 So the sequencing below is deliberate: build the page infrastructure early because it is cheap
 and shapes everything after it, but understand that **search traffic is gated on registry
 growth, and registry growth is gated on payers publishing base URLs**. That gate is now
-measured with fixed denominators instead of anecdotes: across the fifty-one published cohorts -
-California's 27 organizations, 176 federal-marketplace roster organizations across thirty states, and 131 state-based-exchange roster organizations across twenty jurisdictions - **180 of 334 roster
+measured with fixed denominators instead of anecdotes: across the fifty-two published cohorts -
+California's 27 organizations, 176 federal-marketplace roster organizations across thirty states, 131 state-based-exchange roster organizations across twenty jurisdictions, and 32 national Medicare Advantage parent organizations - **203 of 366 roster
 organizations publish a base URL this project could verify from the organization's own
-documentation**, and every one of the other 154 carries a dated exclusion record saying exactly
+documentation**, and every one of the other 163 carries a dated exclusion record saying exactly
 what its review found. That is a curation problem and partly an industry problem, not a build problem, and no
 amount of markup fixes it.
 
@@ -47,7 +47,7 @@ Two ways the registry can realistically grow:
    is how `gtfs-scorecard` grows without the maintainer doing all the work, and it only becomes
    possible once the site is worth landing on.
 
-One hundred and forty-four endpoints with a defensible method beats two hundred with a guessed registry. The
+One hundred and fifty endpoints with a defensible method beats two hundred with a guessed registry. The
 project's credibility is the asset; the page count follows it, not the other way round.
 
 ---

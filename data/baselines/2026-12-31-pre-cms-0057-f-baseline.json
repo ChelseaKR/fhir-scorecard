@@ -4,10 +4,10 @@
   "vantage": "davis-ca/residential",
   "snapshot_manifest": {
     "files_count": 304,
-    "manifest_sha256": "6e5cc64e2f7c675bea31611f06942bb9373c61b0a411f870be8738260462d36d",
-    "dataset_csv_sha256": "1435605cf2cdf8a22d8e1325a36a56837bf61dc305907a9729480631d7946761",
-    "scorecards_json_sha256": "8d6a1e1caacd7500e3082b577179ac0ba4a26384fa867e4d7bf60a0d4f0325d6",
-    "api_index_json_sha256": "087b1642d5e589a164c4910c8ab02e52a0c3872ddb3236004d6608f3f93a70c9",
+    "manifest_digest": "sha256:6e5cc64e2f7c675bea31611f06942bb9373c61b0a411f870be8738260462d36d",
+    "dataset_csv_digest": "sha256:1435605cf2cdf8a22d8e1325a36a56837bf61dc305907a9729480631d7946761",
+    "scorecards_json_digest": "sha256:8d6a1e1caacd7500e3082b577179ac0ba4a26384fa867e4d7bf60a0d4f0325d6",
+    "endpoint_index_digest": "sha256:087b1642d5e589a164c4910c8ab02e52a0c3872ddb3236004d6608f3f93a70c9",
     "archive_branch": "dataset-snapshots (path 2026-12-31/)"
   },
   "registry_summary": {

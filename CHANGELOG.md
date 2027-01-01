@@ -22,8 +22,8 @@ Merged changes land here until the next tag.
     Contract PUF (`Monthly_Report_By_Contract_2026_12.csv`, Part 422 Medicare Advantage contracts)
     at `>= 100,000` enrolled beneficiaries (`data/frames/medicare-advantage-parent-orgs-2026-12.csv`:
     `32` parent organizations covering `33,042,927` of `36,043,400` US MA enrollees, `91.68%`),
-    added `data/cohorts/medicare-advantage.json` (`19` live-verified parents covering `28,238,861`
-    enrollees — `78.35%` of all US MA enrollment, `2` `publisher_documented`, `11` excluded), and
+    added `data/cohorts/medicare-advantage.json` (`19` live-verified parents covering `29,342,136`
+    enrollees — `81.41%` of all US MA enrollment, `2` `publisher_documented`, `11` excluded), and
     inspected client-rendered JavaScript portals in an unauthenticated browser. Added `6` registry
     endpoints (`4` `live_capability`: `devoted-health-provider-directory`,
     `mcs-classicare-patient-access`, `mcs-classicare-provider-directory`,

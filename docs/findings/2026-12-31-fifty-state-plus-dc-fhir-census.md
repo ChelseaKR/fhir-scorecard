@@ -114,9 +114,9 @@ parents (`UnitedHealth Group`, `Humana`, `CVS Health / Aetna`, `Kaiser Permanent
 `Devoted Health`, `MHH Healthcare / MCS Classicare`, `Lifetime Healthcare`, `Aware / BCBSMN`,
 `Corewell / Priority Health`, `Guidewell / Florida Blue`, `UPMC`, `CuraCor / BCBSNC`, `Clover
 Health`, `Network Health`, `Henry Ford / HAP`, and `BCBS Alabama`) all expose at least one
-live-answering public FHIR discovery surface, **78.35% of all US Medicare Advantage
-beneficiaries (`28,238,861` of `36,043,400`)** sit under a parent organization with at least one
-publicly verifiable FHIR endpoint (`81.89%` including `publisher_documented`).
+live-answering public FHIR discovery surface, **81.41% of all US Medicare Advantage
+beneficiaries (`29,342,136` of `36,043,400`)** sit under a parent organization with at least one
+publicly verifiable FHIR endpoint (`84.95%` including `publisher_documented`).
 
 *(Ethical boundary note: Devoted Health enters via its live Provider Directory host
 `fhir.devoted.com`, whose `robots.txt` returns HTTP 404; its separate Patient Access host
@@ -165,8 +165,8 @@ Frozen in [`data/baselines/2026-12-31-pre-cms-0057-f-baseline.json`](../../data/
 (with the full 304-file `fhir-scorecard snapshot` archive hashed by SHA-256) across all `150`
 enabled endpoints (`114` reached live from `davis-ca/residential` on `2026-12-31`):
 
-- **Healthcare IG declarations across `108` payer-side surfaces (`72` read, `1` unreadable, `35` not retrieved):**
-  `CARIN Blue Button` declared on **26**, `Da Vinci Drug Formulary` on **5**, `Da Vinci PAS / PDex / CRD / DTR` on **4**, and `FHIR Bulk Data ($export)` on **4**—establishing the exact pre-deadline public-declaration baseline before CMS-0057-F's January 1, 2027 API compliance dates take effect.
+- **Healthcare IG declarations across `108` payer-side surfaces (`76` read, `1` unreadable, `31` not retrieved):**
+  `CARIN Blue Button` declared on **27**, `FHIR Bulk Data ($export)` on **27**, `Da Vinci Drug Formulary` on **20**, and `Da Vinci PAS / PDex / CRD / DTR` on **18**—establishing the exact pre-deadline public-declaration baseline before CMS-0057-F's January 1, 2027 API compliance dates take effect.
 - **Zero-extra-request discovery diagnostics across `150` surfaces (`114` `/metadata` read, `61` SMART discovery read):**
   - **PKCE (`pkce_s256`):** **49 of 61** readable SMART discovery documents declare `S256` (and exclude `plain`) in `code_challenge_methods_supported`; **11** omit the field; **1** is unreadable.
   - **R4 `ResourceType` hygiene (`r4_resource_type_hygiene`):** **103** R4/R4B CapabilityStatements declare exclusively valid HL7 `ResourceType` codes, while **2** production payer servers publish non-conformant resource type names in `rest.resource[].type`: `bcbsri-patient-access` (`24` pseudo-types such as `'AllergyIntolerance By Id'` and `'Patient By Id'`) and `paramount-interoperability` (`18` internal Aidbox engine tables such as `'CronJob'`, `'Hl7v2Config'`, and `'ProdRequestLog'`).

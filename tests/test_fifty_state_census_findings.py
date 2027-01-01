@@ -175,4 +175,12 @@ def test_fifty_state_markdown_tables_and_pre_cms_0057_f_baseline_agree() -> None
     baseline = json.loads(BASELINE_JSON.read_text(encoding="utf-8"))
     assert baseline["baseline_date"] == "2026-12-31"
     assert baseline["registry_summary"]["enabled_endpoints"] == len(endpoints)
-    assert re.fullmatch(r"[0-9a-f]{64}", baseline["snapshot_manifest"]["manifest_sha256"])
+    assert re.fullmatch(r"sha256:[0-9a-f]{64}", baseline["snapshot_manifest"]["manifest_digest"])
+    assert re.fullmatch(
+        r"sha256:[0-9a-f]{64}", baseline["snapshot_manifest"]["endpoint_index_digest"]
+    )
+    ig = baseline["payer_ig_readiness_baseline"]
+    assert f"`CARIN Blue Button` declared on **{ig['carin_bb']['declared']}**" in flat
+    assert f"`FHIR Bulk Data ($export)` on **{ig['bulk_data']['declared']}**" in flat
+    assert f"`Da Vinci Drug Formulary` on **{ig['davinci_drug_formulary']['declared']}**" in flat
+    assert f"`Da Vinci PAS / PDex / CRD / DTR` on **{ig['davinci_pas_pdex']['declared']}**" in flat

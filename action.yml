@@ -1,18 +1,18 @@
 name: "FHIR endpoint check"
-description: "Grade one public FHIR endpoint's own discovery documents and fail the build when it falls below a grade you set."
+description: "Grade public FHIR endpoints' discovery documents (single URL or multi-endpoint registry), emit SARIF/JUnit, and optionally gate on grade or capability regressions."
 author: "fhir-scorecard"
 branding:
   icon: "activity"
   color: "blue"
 
-# Intended for the operator of the endpoint being checked: point it at your own FHIR base URL
-# in your own CI and catch a CapabilityStatement regression before it ships. It publishes
-# nothing, writes to no shared record, and reads only the two public discovery documents this
-# project already reads. See docs/ci-action.md.
+# Intended for the operator of the endpoint(s) being checked: point it at your own FHIR base URL
+# or operator registry JSON in your own CI and catch a CapabilityStatement regression before it
+# ships. It publishes nothing, writes to no shared record, and reads only the two public discovery
+# documents this project already reads. See docs/ci-action.md.
 
 outputs:
   grade:
-    description: "A, B, C, D, F, or the string 'not observed' when nothing was retrieved. Never compare 'not observed' against a letter."
+    description: "A, B, C, D, F, or the string 'not observed' when nothing was retrieved (first endpoint when checking a registry). Never compare 'not observed' against a letter."
     value: ${{ steps.gate.outputs.grade }}
   observed:
     description: "true when the run retrieved the endpoint's documents and produced a letter."
@@ -21,22 +21,36 @@ outputs:
     description: "true when the endpoint answered this run's request for /metadata."
     value: ${{ steps.gate.outputs.reachable }}
   passed:
-    description: "true when the check ran and every threshold the caller set was met."
+    description: "true when the check ran and every threshold (and optional regression check) the caller set was met."
     value: ${{ steps.gate.outputs.passed }}
   result-json:
     description: "Path to the complete result artifact, written before the threshold is applied."
     value: ${{ steps.gate.outputs.result-json }}
+  sarif-file:
+    description: "Path to the SARIF 2.1.0 artifact when the sarif input was provided; empty otherwise."
+    value: ${{ steps.gate.outputs.sarif-file }}
+  junit-file:
+    description: "Path to the JUnit XML artifact when the junit input was provided; empty otherwise."
+    value: ${{ steps.gate.outputs.junit-file }}
+  regressions:
+    description: "Number of spec-cited regressions detected against baseline-json when provided; empty otherwise."
+    value: ${{ steps.gate.outputs.regressions }}
 
 inputs:
   base-url:
-    description: "FHIR base URL to check. HTTPS only; /metadata and /.well-known/smart-configuration are appended."
-    required: true
+    description: "FHIR base URL to check. HTTPS only; /metadata and /.well-known/smart-configuration are appended. Omit when passing registry."
+    required: false
+    default: ""
+  registry:
+    description: "Path to an operator's multi-endpoint JSON registry (same shape as data/registry.json minus verification blocks). Mutually exclusive with base-url."
+    required: false
+    default: ""
   min-grade:
     description: "Fail if the measured grade is below this letter (A, B, C, D, or F). Leave blank for an informational check that always passes. An endpoint no vantage reached fails a set threshold because the threshold cannot be evaluated, and is reported as 'not observed', never as F."
     required: false
     default: ""
   name:
-    description: "Display name for the report (default: the host in base-url)."
+    description: "Display name for the report (single-endpoint mode; default: the host in base-url)."
     required: false
     default: ""
   kind:
@@ -51,6 +65,22 @@ inputs:
     description: "Path for the complete result JSON. Defaults to a runner temporary file."
     required: false
     default: ""
+  sarif:
+    description: "Optional path to write SARIF 2.1.0 findings (ready for github/codeql-action/upload-sarif)."
+    required: false
+    default: ""
+  junit:
+    description: "Optional path to write JUnit XML testcases (one testsuite per kind)."
+    required: false
+    default: ""
+  baseline-json:
+    description: "Optional path to a prior result-json artifact to diff against via 'fhir-scorecard diff'."
+    required: false
+    default: ""
+  fail-on-regression:
+    description: "When 'true' alongside baseline-json, fail the step if any previously declared resource, interaction, profile, or passing check regressed."
+    required: false
+    default: "false"
   summary:
     description: "Write a plain-language result to the GitHub job summary (true or false)."
     required: false
@@ -72,11 +102,16 @@ runs:
       shell: bash
       env:
         BASE_URL: ${{ inputs.base-url }}
+        REGISTRY_PATH: ${{ inputs.registry }}
         MIN_GRADE: ${{ inputs.min-grade }}
         ENDPOINT_NAME: ${{ inputs.name }}
         ENDPOINT_KIND: ${{ inputs.kind }}
         ENDPOINT_EXPECTS: ${{ inputs.expects }}
         JSON_OUT: ${{ inputs.json }}
+        SARIF_OUT: ${{ inputs.sarif }}
+        JUNIT_OUT: ${{ inputs.junit }}
+        BASELINE_JSON: ${{ inputs.baseline-json }}
+        FAIL_ON_REGRESSION: ${{ inputs.fail-on-regression }}
         WRITE_SUMMARY: ${{ inputs.summary }}
         # Keep the downloaded Action tree immutable: the virtualenv and every scratch file
         # live under the runner's temporary directory.
@@ -89,18 +124,45 @@ runs:
         # nothing to lock: the checker that runs is the one bundled with this Action release.
         "$py" -m pip install --quiet --disable-pip-version-check "${GITHUB_ACTION_PATH}"
         result_json="${JSON_OUT:-${RUNNER_TEMP}/fhir-scorecard-result.json}"
-        args=("$BASE_URL" --kind "$ENDPOINT_KIND" --expects "$ENDPOINT_EXPECTS")
+        args=()
+        if [ -n "$REGISTRY_PATH" ]; then
+          args+=(--registry "$REGISTRY_PATH")
+        elif [ -n "$BASE_URL" ]; then
+          args+=("$BASE_URL" --kind "$ENDPOINT_KIND" --expects "$ENDPOINT_EXPECTS")
+          if [ -n "$ENDPOINT_NAME" ]; then args+=(--name "$ENDPOINT_NAME"); fi
+        fi
         args+=(--vantage "github-actions/${RUNNER_OS}")
-        if [ -n "$ENDPOINT_NAME" ]; then args+=(--name "$ENDPOINT_NAME"); fi
         if [ -n "$MIN_GRADE" ]; then args+=(--min-grade "$MIN_GRADE"); fi
+        if [ -n "$SARIF_OUT" ]; then args+=(--sarif "$SARIF_OUT"); fi
+        if [ -n "$JUNIT_OUT" ]; then args+=(--junit "$JUNIT_OUT"); fi
         args+=(--json-out "$result_json")
         set +e
         "$py" -m fhir_scorecard.cli check "${args[@]}"
         gate_rc=$?
+        diff_json=""
+        if [ -n "$BASELINE_JSON" ] && [ -f "$result_json" ]; then
+          diff_json="${RUNNER_TEMP}/fhir-scorecard-diff.json"
+          diff_args=("$BASELINE_JSON" "$result_json" --format json)
+          if [ "$FAIL_ON_REGRESSION" = "true" ]; then
+            diff_args+=(--fail-on-regression)
+          fi
+          "$py" -m fhir_scorecard.cli diff "${diff_args[@]}" > "$diff_json"
+          diff_rc=$?
+          if [ "$gate_rc" -eq 0 ] && [ "$diff_rc" -ne 0 ]; then
+            gate_rc=$diff_rc
+          fi
+        fi
         set -e
-        "$py" "${GITHUB_ACTION_PATH}/action/render_result.py" \
-          --json "$result_json" \
-          --gate-rc "$gate_rc" \
-          --min-grade "$MIN_GRADE" \
+        render_args=(
+          --json "$result_json"
+          --gate-rc "$gate_rc"
+          --min-grade "$MIN_GRADE"
           --write-summary "$WRITE_SUMMARY"
+          --sarif "$SARIF_OUT"
+          --junit "$JUNIT_OUT"
+        )
+        if [ -n "$diff_json" ]; then
+          render_args+=(--diff-json "$diff_json")
+        fi
+        "$py" "${GITHUB_ACTION_PATH}/action/render_result.py" "${render_args[@]}"
         exit "$gate_rc"

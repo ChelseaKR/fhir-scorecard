@@ -450,3 +450,38 @@ li.unanswered .finding-copy { color: var(--usa-ink); }
 .report-dimension { margin-bottom: 2rem; }
 .report-print-note { font-size: .9rem; color: #4d5867; }
 .report-summary .facts { margin-bottom: 0; }
+
+/* Baseline delta indicators */
+.delta-pos { font-family: var(--font-mono); font-weight: 700; color: var(--usa-success-dark); }
+.delta-neg { font-family: var(--font-mono); font-weight: 700; color: var(--usa-error-dark); }
+.delta-flat { font-family: var(--font-mono); color: var(--usa-base-dark); }
+
+/* Progressive-enhancement table filter, interactive map readout, and compare form */
+.table-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem 0 .5rem;
+}
+.table-filter-bar .usa-label { margin-top: 0; font-weight: 600; }
+.table-filter-input { max-width: 22rem; margin-top: 0; }
+.table-filter-status { font-size: .9rem; color: var(--usa-base-dark); font-family: var(--font-mono); }
+.map-tooltip {
+  margin: .75rem 0 .25rem;
+  padding: .5rem .75rem;
+  border-left: 4px solid var(--usa-primary);
+  background: var(--usa-info-lighter);
+  font-size: .95rem;
+}
+.compare-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  align-items: end;
+  margin: 1.25rem 0 1.5rem;
+}
+.compare-form .usa-button { width: auto; justify-self: start; }
+@media print {
+  .table-filter-bar, .map-tooltip { display: none; }
+}

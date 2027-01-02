@@ -57,17 +57,22 @@ exists; that was not true before 2026-08-16, and this page used to say so.
 
 | Input | Required | Default | Meaning |
 |-------|----------|---------|---------|
-| `base-url` | yes | | FHIR base URL. HTTPS only; the two discovery paths are appended. |
+| `base-url` | no* | | Single FHIR base URL. HTTPS only; the two discovery paths are appended. (*Provide either `base-url` or `registry`.) |
+| `registry` | no* | | Path to an operator's multi-endpoint JSON registry (same shape as `data/registry.json` minus verification blocks). Mutually exclusive with `base-url`. |
 | `min-grade` | no | _(skip)_ | Fail if the measured grade is below this letter: A, B, C, D, or F. |
-| `name` | no | the host | Display name in the report. |
+| `name` | no | the host | Display name in the report (single-endpoint mode). |
 | `kind` | no | `reference` | `reference`, `payer`, `payer_provider_directory`, `ehr`, or `provider`. Selects the interop expectations; grades are comparable within a kind only. |
 | `expects` | no | `r4` | Declared-intent release the CapabilityStatement should carry: `stu3`, `r4`, or `r5`. A deliberately-R5 server is not marked down for not being R4. |
 | `json` | no | runner temp file | Path for the complete result artifact. |
+| `sarif` | no | _(skip)_ | Path to write SARIF 2.1.0 findings (uploadable to GitHub Code Scanning). |
+| `junit` | no | _(skip)_ | Path to write JUnit XML testcases (one testsuite per kind; unreached endpoints are `skipped`). |
+| `baseline-json` | no | _(skip)_ | Path to a prior `result-json` artifact to diff against via `fhir-scorecard diff`. |
+| `fail-on-regression` | no | `false` | When `true` alongside `baseline-json`, exit 1 if any previously declared resource, interaction, profile, or passing check regressed. |
 | `summary` | no | `true` | Write a plain-language result to the job summary. |
 | `python-version` | no | `3.12` | Python used to run the bundled checker. |
 
-Leave `min-grade` blank and the step is informational: it reports what it saw and always
-passes.
+Leave `min-grade` blank and `fail-on-regression` false and the step is informational: it reports
+what it saw and always passes.
 
 ## Exit codes
 
@@ -76,9 +81,9 @@ status straight through.
 
 | Code | Meaning |
 |------|---------|
-| `0` | The check ran, and every threshold the caller set was met. With no threshold set, this is the outcome whatever the grade was. |
-| `1` | A threshold the caller set was not met. Only ever produced by a threshold the caller asked for. |
-| `2` | Input error: a non-HTTPS base URL, an unknown `kind` or `expects`, an unwritable result path. Never a statement about the endpoint. |
+| `0` | The check ran, and every threshold (and optional regression check) the caller set was met. With no threshold set, this is the outcome whatever the grade was. |
+| `1` | A threshold or regression check the caller set was not met. Only ever produced by a gate the caller asked for. |
+| `2` | Input error: a non-HTTPS base URL, missing/conflicting `base-url` and `registry`, an unknown `kind` or `expects`, an unwritable result path. Never a statement about the endpoint. |
 
 The distinction in the last two rows is the point. Elsewhere in this project a finding is data
 and never an exit code, because a run that observes something about a document someone else
@@ -103,25 +108,38 @@ reports what happened.
 | `grade` | `A`–`F`, or the string `not observed`. Do not compare `not observed` against a letter. |
 | `observed` | `true` when the run retrieved the documents and produced a letter. |
 | `reachable` | `true` when the endpoint answered this run's request for `/metadata`. |
-| `passed` | `true` when the check ran and every threshold was met. |
+| `passed` | `true` when the check ran and every threshold (and optional regression check) was met. |
 | `result-json` | Path to the complete result, written **before** the threshold is applied, so it survives a failing gate. Beside the graded card it carries `app_to_server`: what the endpoint's own documents declare about SMART Backend Services and Bulk Data, observed and never graded. The job summary renders it. |
+| `sarif-file` | Path to the SARIF 2.1.0 file when `sarif` was requested; empty otherwise. |
+| `junit-file` | Path to the JUnit XML file when `junit` was requested; empty otherwise. |
+| `regressions` | Number of spec-cited regressions found against `baseline-json`; empty when no baseline was supplied. |
 
 ```yaml
       - id: fhir
         uses: ChelseaKR/fhir-scorecard@v0.3.0
         with:
-          base-url: https://fhir.example.org/r4
+          registry: ci/endpoints.json
           min-grade: B
           json: artifacts/fhir-check.json
+          sarif: artifacts/fhir.sarif
+          junit: artifacts/fhir-junit.xml
+          baseline-json: ci/last-release-result.json
+          fail-on-regression: "true"
+
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.fhir.outputs.sarif-file }}
 
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: fhir-check
-          path: artifacts/fhir-check.json
+          path: artifacts/
 ```
 
-`if: always()` keeps the evidence for the run that failed, which is the run you want it for.
+`if: always()` keeps the evidence and SARIF findings for the run that failed, which is the run you
+want them for.
 
 ## How it runs
 

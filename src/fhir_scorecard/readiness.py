@@ -37,6 +37,7 @@ years only inside a listed claim or its status, and no other date.
 from __future__ import annotations
 
 import html
+import json
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -61,6 +62,9 @@ READINESS_PATH = "cms-0057-f"
 
 #: Site path of the full implementation guide readiness matrix across all endpoint categories.
 IG_READINESS_PATH = "ig-readiness"
+
+#: Machine-readable JSON artifact for the full implementation guide readiness matrix.
+IG_READINESS_API_PATH = "api/ig-readiness.json"
 
 #: States an implementation guide readiness check can report, never merged.
 IG_STATES: tuple[str, ...] = (DECLARED, NOT_LISTED, UNREADABLE, NOT_RETRIEVED)
@@ -799,6 +803,61 @@ def _ig_kind_table(
     )
 
 
+def ig_matrix_json(
+    cards: Sequence[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+    *,
+    as_of: str,
+    generated_at: str,
+    origin: str,
+) -> str:
+    """Machine-readable IG readiness matrix across all listed endpoints."""
+    summary: dict[str, dict[str, int]] = {
+        track.key: {state: 0 for state in IG_STATES} for track in IG_TRACKS
+    }
+    endpoint_rows: list[dict[str, object]] = []
+    for card in sorted(cards, key=lambda c: (c.kind, c.name.casefold(), c.endpoint_id)):
+        if card.endpoint_id not in declared or card.endpoint_id not in smart_declared:
+            raise ValueError(
+                f"no SMART or CapabilityStatement facts were kept for {card.endpoint_id!r}"
+            )
+        sigs = ig_signals(declared[card.endpoint_id], smart_declared[card.endpoint_id])
+        track_map: dict[str, dict[str, str]] = {}
+        for sig in sigs:
+            summary[sig.track.key][sig.state] += 1
+            track_map[sig.track.key] = sig.as_json()
+        endpoint_rows.append(
+            {
+                "endpoint_id": card.endpoint_id,
+                "name": card.name,
+                "kind": card.kind,
+                "grade": card.grade,
+                "tracks": track_map,
+            }
+        )
+    payload = {
+        "generated_at": generated_at,
+        "as_of": as_of,
+        "page": f"{origin.rstrip('/')}/{IG_READINESS_PATH}/",
+        "note": _IG_OBSERVATION_NOTE,
+        "count": len(endpoint_rows),
+        "tracks": [
+            {
+                "key": track.key,
+                "title": track.title,
+                "short_label": track.short_label,
+                "where": track.where,
+                "citation": track.citation,
+                "counts": summary[track.key],
+            }
+            for track in IG_TRACKS
+        ],
+        "endpoints": endpoint_rows,
+    }
+    return json.dumps(payload, indent=2) + "\n"
+
+
 def ig_matrix_page(
     cards: Sequence[Scorecard],
     declared: Mapping[str, CapabilityFacts],
@@ -806,6 +865,7 @@ def ig_matrix_page(
     *,
     as_of: str,
     origin: str,
+    baseline_summary_html: str = "",
 ) -> Page:
     """Full IG Readiness Matrix page across all endpoint categories, grouped within kind."""
     by_kind: dict[str, list[Scorecard]] = defaultdict(list)
@@ -846,6 +906,7 @@ concentration report</a>.</p>
 </div></div>
 <h2>Summary across all listed endpoints</h2>
 {_ig_summary_table(cards, declared, smart_declared)}
+{baseline_summary_html}
 <h2>Declarations by endpoint category</h2>
 <p>Endpoints are grouped within their category and never ranked across categories.</p>
 {tables or "<p>No endpoints were listed in this build.</p>"}
@@ -869,6 +930,7 @@ def page(
     *,
     as_of: str,
     origin: str,
+    baseline_delta_link: bool = False,
 ) -> Page:
     """The report as a page. A pure function of its arguments: ``as_of`` is the date of the run
     the cards came from, passed in, and nothing here reads a clock."""
@@ -876,6 +938,11 @@ def page(
     by_kind: dict[str, list[Row]] = defaultdict(list)
     for row in built:
         by_kind[row.kind].append(row)
+    baseline_note = (
+        ' <a href="/baseline-delta/">Compare against the frozen pre-rule baseline.</a>'
+        if baseline_delta_link
+        else ""
+    )
     if built:
         data = (
             f"<h2>What the files declare, counted</h2><p>{_e(_documents_sentence(built))} A "
@@ -886,7 +953,8 @@ def page(
             "<p>How many payer-side endpoints declare canonical URLs, operations, or SMART "
             "Backend Services scopes for each healthcare implementation guide track, with "
             "unretrieved and unreadable documents kept apart. "
-            '<a href="/ig-readiness/">Open the full implementation guide readiness matrix.</a></p>'
+            '<a href="/ig-readiness/">Open the full implementation guide readiness matrix.</a>'
+            f"{baseline_note}</p>"
             + _ig_summary_table(
                 cards,
                 declared,

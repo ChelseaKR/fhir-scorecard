@@ -1,6 +1,7 @@
 # fhir-scorecard
 
 [![CI](https://github.com/ChelseaKR/fhir-scorecard/actions/workflows/verify.yml/badge.svg)](https://github.com/ChelseaKR/fhir-scorecard/actions/workflows/verify.yml)
+[![PyPI](https://img.shields.io/pypi/v/fhir-scorecard.svg)](https://pypi.org/project/fhir-scorecard/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ChelseaKR/fhir-scorecard/badge)](https://scorecard.dev/viewer/?uri=github.com/ChelseaKR/fhir-scorecard)
 
@@ -12,10 +13,14 @@ rescored daily, each grade with the findings and spec citations behind it, plus 
 [dataset](https://chelseakr.github.io/fhir-scorecard/dataset.csv), [API](https://chelseakr.github.io/fhir-scorecard/api/),
 [50-state + DC coverage map](https://chelseakr.github.io/fhir-scorecard/map/),
 [platform concentration report](https://chelseakr.github.io/fhir-scorecard/platforms/),
-and [IG readiness matrix](https://chelseakr.github.io/fhir-scorecard/ig-readiness/).
+[IG readiness matrix](https://chelseakr.github.io/fhir-scorecard/ig-readiness/),
+[pre- vs. post–CMS-0057-F baseline delta tracker](https://chelseakr.github.io/fhir-scorecard/baseline-delta/),
+and [side-by-side endpoint comparison](https://chelseakr.github.io/fhir-scorecard/compare/).
 Published by `.github/workflows/pages.yml`; `tools/verify_live_site.py` fails if what is
 served stops matching what this checkout builds, unless no publish has run since the change,
 which it reports as pending rather than as a fault.
+
+> **Jump to:** [Architecture](#architecture-and-operational-scale) · [Field findings](#field-findings) · [Install](#install) · [Quick start & CI](#quick-start) · [Methodology](#what-it-grades) · [MCP & Data API](#use-the-data) · [Status](#status)
 
 CMS interoperability rules require regulated payers to stand up FHIR R4 APIs (Patient Access,
 Provider Directory, and, under CMS-0057-F, more to come). Whether those endpoints are *actually
@@ -23,6 +28,15 @@ reachable, honestly documented, and interop-ready* is publicly observable today,
 it in language a non-engineer can act on. This project does for FHIR endpoints what transit
 data-quality tooling did for GTFS feeds: fetch what is public, run deterministic checks, and
 publish a letter grade with a short, prioritized list of findings and spec citations.
+
+```console
+$ uvx --from fhir-scorecard fhir-scorecard check https://fhir.example.org/r4 --kind payer --min-grade B
+fhir.example.org: grade B (reachability 100, transparency 92, interop 78)
+  [pass] R1  /metadata answered HTTP 200 over HTTPS (184 ms)        [hl7.org/fhir/R4/http.html]
+  [pass] T1  CapabilityStatement declares FHIR 4.0.1 and 18 resources [hl7.org/fhir/R4/capabilitystatement.html]
+  [miss] I2  /.well-known/smart-configuration returned HTTP 404      [hl7.org/fhir/smart-app-launch/conformance.html]
+  [diag] PKCE S256: not retrieved · CORS: * · HSTS: max-age=31536000
+```
 
 ## Architecture and operational scale
 
@@ -194,7 +208,7 @@ with whole-network WAF/address-space disagreements surfaced automatically as `ne
 whenever a build holds probes from only one provider network, the published wording stays
 "one network."
 
-## What it grades (v0.1)
+## What it grades
 
 | Dimension | What it asks |
 |---|---|
@@ -659,13 +673,18 @@ package. From a checkout, `fhir-scorecard mcp --site site` starts the same serve
 
 It reads only the published dataset files. There is deliberately no tool that probes an endpoint:
 a model deciding to fetch arbitrary URLs is a much larger security surface than one reading a
-file this project already publishes. Its `grading_method` tool returns the documented limits, so
-an assistant can be told what the numbers do not mean. Its `cited_passages` tool returns, for
-one endpoint, each finding with the verbatim passages of the specification page it cites, quoted
-from the copies retained under [`corpus/`](corpus/SOURCES.json); no model is called, and an
-assistant that explains a grade can quote the specification rather than recall it. Its `declared_capabilities` tool returns one endpoint's published declaration (#102)
-exactly as `api/capabilities/<id>.json` serves it, including the state that says when there was
-no readable declaration at all.
+file this project already publishes. It exposes ten strictly read-only tools (`list_endpoints`,
+`get_endpoint`, `cited_passages`, `declared_capabilities`, `get_endpoint_history`, `get_coverage`,
+`get_platform_concentration`, `get_ig_readiness`, `get_baseline_delta`, and `grading_method`),
+closed-whitelist `resources/list` + `resources/read` (`fhir-scorecard://` URIs), and grounded
+`prompts/list` + `prompts/get` templates (`endpoint-review`, `cms-0057-f-brief`). Its
+`grading_method` tool returns the documented limits, so an assistant can be told what the numbers
+do not mean. Its `cited_passages` tool returns, for one endpoint, each finding with the verbatim
+passages of the specification page it cites, quoted from the copies retained under
+[`corpus/`](corpus/SOURCES.json); no model is called, and an assistant that explains a grade can
+quote the specification rather than recall it. Its `declared_capabilities` tool returns one
+endpoint's published declaration (#102) exactly as `api/capabilities/<id>.json` serves it,
+including the state that says when there was no readable declaration at all.
 
 The one command that does call a model is `narrate`
 ([ADR 0003](docs/adr/0003-ai-narration-outside-the-graded-path.md)):

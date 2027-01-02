@@ -27,6 +27,15 @@ from fhir_scorecard.archive import (
 )
 from fhir_scorecard.audit import audit_site
 from fhir_scorecard.backend import block_html, block_json, check_lines
+from fhir_scorecard.baseline_delta import (
+    BASELINE_DELTA_API_PATH,
+    BASELINE_FILENAME,
+    baseline_delta_json,
+    baseline_delta_page,
+    baseline_delta_summary_html,
+    compute_delta,
+    load_baseline,
+)
 from fhir_scorecard.capability import (
     NO_CAPABILITY_RETRIEVED,
     NO_SMART_RETRIEVED,
@@ -97,7 +106,13 @@ from fhir_scorecard.operator import (
 from fhir_scorecard.over_time import pages_for as over_time_pages
 from fhir_scorecard.platforms import PLATFORMS_API_PATH, platforms_json, platforms_page
 from fhir_scorecard.published import audit_published_grades
-from fhir_scorecard.readiness import ig_block_html, ig_block_json, ig_matrix_page
+from fhir_scorecard.readiness import (
+    IG_READINESS_API_PATH,
+    ig_block_html,
+    ig_block_json,
+    ig_matrix_json,
+    ig_matrix_page,
+)
 from fhir_scorecard.readiness import page as readiness_page
 from fhir_scorecard.registry import EXPECTS, KINDS, Endpoint, load_registry, version_prefix
 from fhir_scorecard.report import to_json
@@ -120,6 +135,7 @@ from fhir_scorecard.site import (
     bundle_trust_page,
     claim_page,
     cohort_page,
+    compare_page,
     endpoint_page,
     home_page,
     how_we_grade_page,
@@ -966,6 +982,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "fails the build. Defaults to data/cohorts for a live run, and to "
         "no cohorts under --offline, whose fixture registry is a subset the "
         "shipped cohorts do not match",
+    )
+    grade.add_argument(
+        "--baseline",
+        type=Path,
+        default=None,
+        help="frozen baseline receipt JSON for longitudinal delta tracking (/baseline-delta/); "
+        "defaults to <cohorts>/../baselines/2026-12-31-pre-cms-0057-f-baseline.json when present",
     )
     mcp = sub.add_parser("mcp", help="serve the published dataset over MCP (stdio, read-only)")
     mcp.add_argument(
@@ -1827,6 +1850,8 @@ def main(argv: list[str] | None = None) -> int:
             smart_declared=smart_declared,
             header_declared=header_declared,
             grades=grades,
+            baseline_path=args.baseline,
+            vantage=run_vantage,
         )
         write_dataset(
             args.out,
@@ -2201,6 +2226,50 @@ def _optional_pages(*maybe_pages: Page | None) -> list[Page]:
     return [p for p in maybe_pages if p is not None]
 
 
+def _resolve_baseline(
+    baseline_path: Path | None, cohorts_dir: Path | None
+) -> dict[str, Any] | None:
+    if baseline_path is not None:
+        return load_baseline(baseline_path)
+    if cohorts_dir is not None:
+        candidate = cohorts_dir.parent / "baselines" / BASELINE_FILENAME
+        return load_baseline(candidate)
+    return None
+
+
+def _write_json_file(out: Path, rel_path: str, payload: str) -> None:
+    target = out / rel_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(payload, encoding="utf-8")
+
+
+def _build_baseline_delta(
+    baseline_path: Path | None,
+    cohorts_dir: Path | None,
+    scorecards: list[Scorecard],
+    declared: Mapping[str, CapabilityFacts],
+    smart_declared: Mapping[str, SmartFacts],
+    header_declared: Mapping[str, HeaderFacts] | None,
+    *,
+    as_of: str,
+    vantage: str,
+    origin: str,
+) -> tuple[dict[str, Any] | None, Page | None]:
+    raw = _resolve_baseline(baseline_path, cohorts_dir)
+    if raw is None:
+        return None, None
+    delta = compute_delta(
+        raw,
+        scorecards,
+        declared,
+        smart_declared,
+        header_declared,
+        as_of=as_of,
+        vantage=vantage,
+    )
+    return delta, baseline_delta_page(delta, origin=origin)
+
+
 def _write_site(
     scorecards: list[Scorecard],
     endpoints: list[Endpoint],
@@ -2216,6 +2285,8 @@ def _write_site(
     smart_declared: dict[str, SmartFacts],
     header_declared: Mapping[str, HeaderFacts] | None = None,
     grades: GradeHistory | None = None,
+    baseline_path: Path | None = None,
+    vantage: str = "",
 ) -> _Written:
     """One indexable page per endpoint, organization, category, cohort and observation
     record, plus each endpoint's declared-capability pages, the sitemap, the Atom feeds, and
@@ -2238,6 +2309,17 @@ def _write_site(
     coverage = coverage_page(cov_orgs, origin) if cov_orgs else None
     us_map_pg = map_page(cov_orgs, sbe_orgs, cohorts, origin) if (cov_orgs and sbe_orgs) else None
     sbe_coverage = sbe_page(sbe_orgs, origin) if sbe_orgs else None
+    delta, delta_pg = _build_baseline_delta(
+        baseline_path,
+        cohorts_dir,
+        scorecards,
+        declared,
+        smart_declared,
+        header_declared,
+        as_of=retrieved_on,
+        vantage=vantage,
+        origin=origin,
+    )
     bundle_plan = _load_bundle_plan()
     pages = [
         home_page(
@@ -2250,6 +2332,8 @@ def _write_site(
             sbe_coverage_link=sbe_coverage is not None,
             platforms_link=True,
             map_link=us_map_pg is not None,
+            baseline_delta_link=delta_pg is not None,
+            compare_link=bool(scorecards),
         ),
         how_we_grade_page(origin),
         claim_page(origin),
@@ -2258,11 +2342,12 @@ def _write_site(
         bundle_setup_page(origin, bundle_plan),
         bundle_trust_page(origin),
     ]
+    compare_pg = compare_page(scorecards, origin) if scorecards else None
     archive = records(history or {}, scorecards)
     pages.append(index_page(archive, origin, mode_of(history or {})))
     pages.append(availability_page(archive, origin))
     pages.extend(over_time_pages(archive, origin, grades=grades))
-    pages.extend(_optional_pages(coverage, sbe_coverage, us_map_pg))
+    pages.extend(_optional_pages(coverage, sbe_coverage, us_map_pg, delta_pg, compare_pg))
     pages.extend(record_page(record, origin) for record in archive)
     cards_by_id = {card.endpoint_id: card for card in scorecards}
     census_kinds, census_page_list = _cohort_census_pages(cohorts, scorecards, declared)
@@ -2281,10 +2366,24 @@ def _write_site(
     ig_blocks = _ig_readiness_blocks(scorecards, declared, smart_declared)
     disc_blocks = _discovery_blocks(scorecards, declared, smart_declared, header_declared)
     pages.append(
-        readiness_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
+        readiness_page(
+            scorecards,
+            declared,
+            smart_declared,
+            as_of=retrieved_on,
+            origin=origin,
+            baseline_delta_link=delta_pg is not None,
+        )
     )
     pages.append(
-        ig_matrix_page(scorecards, declared, smart_declared, as_of=retrieved_on, origin=origin)
+        ig_matrix_page(
+            scorecards,
+            declared,
+            smart_declared,
+            as_of=retrieved_on,
+            origin=origin,
+            baseline_summary_html=baseline_delta_summary_html(delta) if delta is not None else "",
+        )
     )
     pages.append(
         platforms_page(
@@ -2378,9 +2477,9 @@ def _write_site(
         api_path=SBE_COVERAGE_API_PATH,
         page_path=SBE_COVERAGE_PATH,
     )
-    plat_target = out / PLATFORMS_API_PATH
-    plat_target.parent.mkdir(parents=True, exist_ok=True)
-    plat_target.write_text(
+    _write_json_file(
+        out,
+        PLATFORMS_API_PATH,
         platforms_json(
             endpoints,
             history=history,
@@ -2388,8 +2487,25 @@ def _write_site(
             generated_at=generated_at,
             origin=origin,
         ),
-        encoding="utf-8",
     )
+    _write_json_file(
+        out,
+        IG_READINESS_API_PATH,
+        ig_matrix_json(
+            scorecards,
+            declared,
+            smart_declared,
+            as_of=retrieved_on,
+            generated_at=generated_at,
+            origin=origin,
+        ),
+    )
+    if delta is not None:
+        _write_json_file(
+            out,
+            BASELINE_DELTA_API_PATH,
+            baseline_delta_json(delta, generated_at=generated_at, origin=origin),
+        )
     write_not_found(out, origin, generated_at)
     (out / "sitemap.xml").write_text(sitemap(pages, origin), encoding="utf-8")
     (out / "robots.txt").write_text(robots(origin), encoding="utf-8")

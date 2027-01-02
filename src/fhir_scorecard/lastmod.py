@@ -35,7 +35,20 @@ from .site import Page
 _ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 #: Pages whose content is computed from every endpoint this run graded.
-AGGREGATE_PATHS = frozenset({"", "availability", "over-time", "history", "coverage", "cms-0057-f"})
+AGGREGATE_PATHS = frozenset(
+    {
+        "",
+        "availability",
+        "over-time",
+        "history",
+        "coverage",
+        "sbe-coverage",
+        "cms-0057-f",
+        "ig-readiness",
+        "platforms",
+        "baseline-delta",
+    }
+)
 
 
 def valid_date(value: object, *, not_after: str) -> str | None:

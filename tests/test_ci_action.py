@@ -248,22 +248,29 @@ class TestTheActionPreservesTheExitCode:
             "reachable",
             "passed",
             "result-json",
+            "sarif-file",
+            "junit-file",
+            "regressions",
         }
         inputs = _block("inputs")
         assert _keys(inputs) == {
             "base-url",
+            "registry",
             "min-grade",
             "name",
             "kind",
             "expects",
             "json",
+            "sarif",
+            "junit",
+            "baseline-json",
+            "fail-on-regression",
             "summary",
             "python-version",
         }
-        # Only the URL is required, and no threshold is set by default: an Action that gated by
-        # default would be deciding for the caller what counts as a failure about someone's
-        # endpoint.
-        assert _action_text().count("required: true") == 1
+        # Either base-url or registry may be provided (mutually exclusive), and no threshold or
+        # regression failure is enabled by default.
+        assert _action_text().count("required: true") == 0
         assert 'using: "composite"' in _action_text()
 
     def test_the_action_references_a_step_for_the_pin_gate_to_read(self) -> None:
@@ -472,6 +479,85 @@ class TestTheRenderedResult:
         assert "passed=false" in outputs
         assert summary == ""
         assert "could not be checked" in stdout
+
+    def test_multi_endpoint_summary_and_diff_regressions_render_cleanly(
+        self, tmp_path: Path
+    ) -> None:
+        artifact = {
+            "generator": "fhir-scorecard",
+            "generated_at": "2027-01-02 00:00 UTC",
+            "vantage": "github-actions/Linux",
+            "disclaimer": "Observational snapshot.",
+            "scorecards": [
+                {
+                    "endpoint_id": "a",
+                    "name": "Alpha",
+                    "kind": "payer",
+                    "grade": "A",
+                    "reachable": True,
+                },
+                {
+                    "endpoint_id": "b",
+                    "name": "Bravo",
+                    "kind": "payer",
+                    "grade": NOT_OBSERVED,
+                    "reachable": False,
+                },
+            ],
+        }
+        result = tmp_path / "result.json"
+        result.write_text(json.dumps(artifact), encoding="utf-8")
+        diff_file = tmp_path / "diff.json"
+        diff_file.write_text(
+            json.dumps(
+                {
+                    "comparable": True,
+                    "changes": [
+                        {
+                            "subject": "Coverage",
+                            "detail": "search-type removed",
+                            "regression": True,
+                        }
+                    ],
+                    "notes": ["Compared against prior release."],
+                }
+            ),
+            encoding="utf-8",
+        )
+        output = tmp_path / "output.txt"
+        summary = tmp_path / "summary.md"
+        completed = subprocess.run(  # noqa: S603 - fixed interpreter, repository-owned script
+            [
+                sys.executable,
+                str(RENDER),
+                "--json",
+                str(result),
+                "--gate-rc",
+                "1",
+                "--min-grade",
+                "B",
+                "--write-summary",
+                "true",
+                "--sarif",
+                "artifacts/fhir.sarif",
+                "--junit",
+                "artifacts/fhir-junit.xml",
+                "--diff-json",
+                str(diff_file),
+            ],
+            env=os.environ | {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)},
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        out_text = output.read_text(encoding="utf-8")
+        sum_text = summary.read_text(encoding="utf-8")
+        assert "sarif-file=artifacts/fhir.sarif" in out_text
+        assert "junit-file=artifacts/fhir-junit.xml" in out_text
+        assert "regressions=1" in out_text
+        assert "2 endpoints checked (1 observed, 1 not observed)" in sum_text
+        assert "Baseline diff:** 1 change(s) (1 regression(s))" in sum_text
+        assert "Detected 1 spec-cited regression(s)" in completed.stdout
 
 
 def test_the_composite_action_survives_a_real_end_to_end_failing_run(tmp_path: Path) -> None:

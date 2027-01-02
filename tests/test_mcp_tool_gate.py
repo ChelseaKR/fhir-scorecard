@@ -42,6 +42,11 @@ EXPECTED_READ_ONLY_TOOLS = frozenset(
         "get_endpoint",
         "cited_passages",
         "declared_capabilities",
+        "get_endpoint_history",
+        "get_coverage",
+        "get_platform_concentration",
+        "get_ig_readiness",
+        "get_baseline_delta",
         "grading_method",
     }
 )

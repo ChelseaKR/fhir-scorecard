@@ -765,9 +765,10 @@ def us_map_svg(
         "20 SBE jurisdictions, and California."
     )
     xmlns = ' xmlns="http://www.w3.org/2000/svg"' if standalone else ""
+    interactive = "" if standalone else ' data-interactive-map="true"'
     style = "" if standalone else ' style="max-width:100%;height:auto;margin:0.75rem 0 1.25rem;"'
     return (
-        f'<svg{xmlns} viewBox="0 0 750 496" role="img" aria-label="{html.escape(summary)}"{style} '
+        f'<svg{xmlns}{interactive} viewBox="0 0 750 496" role="img" aria-label="{html.escape(summary)}"{style} '
         'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
         '<rect x="1" y="1" width="748" height="494" rx="8" fill="#0f172a" stroke="#334155"/>'
         '<text x="18" y="26" fill="#f8fafc" font-size="15" font-weight="700">'

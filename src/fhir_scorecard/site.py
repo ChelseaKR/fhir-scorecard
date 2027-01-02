@@ -1489,6 +1489,7 @@ government website, and affiliated with no government agency.</p>
 </div>
 </footer>
 <script src="/assets/uswds/js/uswds.min.js"></script>
+<script src="/assets/site-enhance.js" defer></script>
 </body>
 </html>
 """
@@ -1538,6 +1539,28 @@ def _cohort_section_html(
 """
 
 
+def _optional_data_links(
+    *,
+    readiness_link: bool,
+    ig_readiness_link: bool,
+    platforms_link: bool,
+    baseline_delta_link: bool,
+    compare_link: bool,
+) -> str:
+    entries = (
+        (readiness_link, "/cms-0057-f/", "REPORT", "CMS-0057-F readiness"),
+        (ig_readiness_link, "/ig-readiness/", "MATRIX", "IG readiness"),
+        (platforms_link, "/platforms/", "PLATFORMS", "Host &amp; vendor concentration"),
+        (baseline_delta_link, "/baseline-delta/", "DELTA", "Changes since baseline"),
+        (compare_link, "/compare/", "COMPARE", "Compare two endpoints"),
+    )
+    return "".join(
+        f'\n<li><a href="{href}"><span>{tag}</span>{label} <b>→</b></a></li>'
+        for enabled, href, tag, label in entries
+        if enabled
+    )
+
+
 def home_page(
     cards: list[Scorecard],
     origin: str,
@@ -1548,6 +1571,8 @@ def home_page(
     sbe_coverage_link: bool = False,
     platforms_link: bool = False,
     map_link: bool = False,
+    baseline_delta_link: bool = False,
+    compare_link: bool = False,
 ) -> Page:
     """Landing page: what this is, what it found, where to go next.
 
@@ -1643,20 +1668,12 @@ def home_page(
         "url": f"{origin}/",
         "inLanguage": "en-US",
     }
-    readiness_item = (
-        '\n<li><a href="/cms-0057-f/"><span>REPORT</span>CMS-0057-F readiness <b>→</b></a></li>'
-        if readiness_link
-        else ""
-    )
-    ig_readiness_item = (
-        '\n<li><a href="/ig-readiness/"><span>MATRIX</span>IG readiness <b>→</b></a></li>'
-        if ig_readiness_link
-        else ""
-    )
-    platforms_item = (
-        '\n<li><a href="/platforms/"><span>PLATFORMS</span>Host &amp; vendor concentration <b>→</b></a></li>'
-        if platforms_link
-        else ""
+    extra_links = _optional_data_links(
+        readiness_link=readiness_link,
+        ig_readiness_link=ig_readiness_link,
+        platforms_link=platforms_link,
+        baseline_delta_link=baseline_delta_link,
+        compare_link=compare_link,
     )
     cohort_section = _cohort_section_html(
         cohorts,
@@ -1740,7 +1757,7 @@ the research note and its corrections →</a></div>
 <li><a href="https://github.com/ChelseaKR/fhir-scorecard"><span>SOURCE</span>Code and registry
 <b>↗</b></a></li>
 <li><a href="/claim/"><span>CORRECT</span>Add or dispute an endpoint
-<b>→</b></a></li>{readiness_item}{ig_readiness_item}{platforms_item}
+<b>→</b></a></li>{extra_links}
 </ul>
 </section>
 <div class="usa-alert usa-alert--info usa-alert--slim site-caveat"><div class="usa-alert__body">
@@ -1760,6 +1777,78 @@ quality, not statements about anyone's regulatory compliance.</p>
         ),
         body=body,
         priority="1.0",
+    )
+
+
+def compare_page(cards: list[Scorecard], origin: str) -> Page:
+    """Side-by-side endpoint comparison page at ``/compare/``.
+
+    Renders a deterministic static form populated from the graded registry; client-side
+    progressive enhancement (``assets/site-enhance.js``) fetches the two endpoints' static
+    ``/api/endpoint/<id>.json`` files and renders the comparison table in the browser.
+    """
+    ordered = sorted(cards, key=lambda c: (c.kind, c.name.casefold(), c.endpoint_id))
+
+    def _options(default_index: int) -> str:
+        items: list[str] = []
+        for idx, card in enumerate(ordered):
+            sel = " selected" if idx == default_index else ""
+            label = f"{card.name} ({card.kind} — {card.grade})"
+            items.append(
+                f'<option value="{html.escape(card.endpoint_id)}"{sel}>{html.escape(label)}</option>'
+            )
+        return "".join(items)
+
+    second_idx = 1 if len(ordered) > 1 else 0
+    prefix = _site_path_prefix(origin)
+    options_a = _options(0)
+    options_b = _options(second_idx)
+    noscript_notice = (
+        "<noscript>"
+        '<div class="usa-alert usa-alert--info usa-alert--slim"><div class="usa-alert__body">'
+        '<p class="usa-alert__text">Side-by-side comparison reads two static JSON files in the '
+        "browser. With scripting disabled, open any two endpoints directly in "
+        '<a href="/#registry">the registry</a> or download <a href="/dataset.csv">dataset.csv</a>.'
+        "</p></div></div></noscript>"
+    )
+    body = f"""
+<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list">
+<li class="usa-breadcrumb__list-item">
+<a href="/" class="usa-breadcrumb__link"><span>Home</span></a></li>
+<li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+<span>Compare endpoints</span></li>
+</ol></nav>
+<p class="eyebrow">Side-by-side discovery inspector</p>
+<h1>Compare two FHIR endpoints</h1>
+<p class="lede">Inspect grades, dimension scores, implementation guide declarations, and passive
+discovery hygiene checks side by side from the published JSON records. Grades are comparable within
+the same category only.</p>
+<div id="compare-tool" data-site-prefix="{html.escape(prefix)}">
+<form id="compare-form" class="compare-form" action="/compare/" method="get">
+<div>
+<label class="usa-label" for="compare-a">First endpoint</label>
+<select class="usa-select" id="compare-a" name="a">{options_a}</select>
+</div>
+<div>
+<label class="usa-label" for="compare-b">Second endpoint</label>
+<select class="usa-select" id="compare-b" name="b">{options_b}</select>
+</div>
+<button type="submit" class="usa-button">Compare endpoints</button>
+</form>
+{noscript_notice}
+<div id="compare-output" aria-live="polite"></div>
+</div>
+"""
+    return Page(
+        path="compare",
+        title="Compare two FHIR endpoints side by side",
+        description=(
+            "Compare public FHIR discovery grades, dimension scores, implementation guide "
+            "declarations, and passive CORS/OAuth/PKCE/HSTS diagnostics side by side."
+        ),
+        body=body,
+        changefreq="daily",
+        priority="0.5",
     )
 
 

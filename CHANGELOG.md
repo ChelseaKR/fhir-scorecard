@@ -14,6 +14,31 @@ Merged changes land here until the next tag.
 
 ### Added
 
+- **Live pre- vs. post–CMS-0057-F baseline delta tracker (`/baseline-delta/`,
+  `api/baseline-delta.json`), machine-readable IG matrix API (`api/ig-readiness.json`),
+  progressive-enhancement UX (`/compare/`, table search/filtering, interactive map readout),
+  expanded MCP server (10 tools + resources + prompts), and upgraded GitHub Action.**
+  - *Baseline delta tracker (`baseline_delta.py`):* Automatically compares each site build against
+    the frozen `2026-12-31` pre–CMS-0057-F baseline receipt across payer implementation guide
+    declarations, SMART Backend Services / Bulk Data signals, and all-endpoint discovery
+    diagnostics, printing `not_retrieved` deltas and vantage/registry-size caveats beside every
+    row so reachability shifts are never mistaken for server changes. Embedded as a summary table
+    on `/ig-readiness/` and published in full at `/baseline-delta/` and `/api/baseline-delta.json`.
+  - *Progressive-enhancement site UX (`assets/site-enhance.js`, `site.py`, `coverage.py`):* Added a
+    zero-dependency vanilla JS layer (within the 655,360-byte shared asset budget) providing
+    instant row filtering on large tables, hover/focus readouts on the 51-jurisdiction US map, and
+    a shareable side-by-side endpoint comparison page at `/compare/` reading static
+    `/api/endpoint/<id>.json` records.
+  - *Expanded MCP server (`mcp.py`):* Added five read-only observatory tools (`get_coverage`,
+    `get_platform_concentration`, `get_ig_readiness`, `get_endpoint_history`,
+    `get_baseline_delta`), closed-whitelist `resources/list` + `resources/read` (`fhir-scorecard://`
+    URIs), grounded `prompts/list` + `prompts/get` templates (`endpoint-review`,
+    `cms-0057-f-brief`), and updated `grading_method` limits to reflect the 50-state + DC +
+    Medicare Advantage frames.
+  - *Composite GitHub Action (`action.yml`, `action/render_result.py`, `docs/ci-action.md`):*
+    Added multi-endpoint `registry` mode, `sarif` (SARIF 2.1.0 for GitHub Code Scanning) and
+    `junit` XML outputs, and `baseline-json` / `fail-on-regression` diff gating powered by
+    `fhir-scorecard diff`.
 - **National Medicare Advantage enrollment frame (`/medicare-advantage/`), client-rendered JS
   portal verification (Wave nineteen), platform concentration report (`/platforms/`), 51-state US
   coverage map (`/map/`), PKCE/R4-hygiene/HSTS discovery diagnostics, Zenodo metadata, and
